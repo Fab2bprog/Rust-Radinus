@@ -21,8 +21,9 @@ serde_json = "1"
 # des pages ; une base sans mot de passe s'ouvre exactement comme avant.
 # Licence BSD-3. Autorise par Fabrice le 05/08/2026.
 rusqlite = { version = "0.32", features = ["bundled-sqlcipher-vendored-openssl"] }
-# Core-side i18n (approved in 08_ARCHITECTURE.md §2.1).
-fluent = "0.16"
+# Core-side i18n (approved in 08_ARCHITECTURE.md §2.1). `fluent-bundle` seul :
+# la caisse `fluent` n'en était qu'une façade, jamais appelée par le code, et
+# Rust 1.100 la signale comme dépendance inutilisée (08/12/2026).
 fluent-bundle = "0.15"
 unic-langid = "0.9"
 # Zip read/write for the Radinus 1.9.3 backup archive format (strategic
@@ -58,5 +59,9 @@ roxmltree = "0.21"
 # (MNY) » : la bibliothèque du dossier `mny-reader`, dans le même dépôt.
 # Elle n'apporte que `md-5`, autorisée par Fabrice le 05/11/2026.
 mny-reader = { path = "../mny-reader" }
+# L'empreinte SHA-256 des installateurs téléchargés par « Rechercher des mises
+# à jour ». Déjà compilée dans Radinus par `zip` : même version, aucun code
+# nouveau. Autorisée par Fabrice le 22/12/2026.
+sha2 = "0.11"
 
 [dev-dependencies]

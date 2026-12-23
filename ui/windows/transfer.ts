@@ -85,7 +85,7 @@ function fill(menu: HTMLSelectElement, items: Item[], chosen: number): void {
 
 /// Une ligne vide en tête des deux combos de compte : tant qu'on n'a rien
 /// choisi, la fenêtre ne doit pas faire croire qu'un compte l'est.
-function fillAccounts(menu: HTMLSelectElement): void {
+function fillAccounts(menu: HTMLSelectElement, chosen = 0): void {
   menu.replaceChildren();
   const blank = document.createElement("option");
   blank.value = "0";
@@ -97,7 +97,27 @@ function fillAccounts(menu: HTMLSelectElement): void {
     entry.textContent = account.label;
     menu.append(entry);
   }
-  menu.value = "0";
+  // Le compte choisi reste choisi s'il existe encore ; sinon, la ligne vide.
+  menu.value = accounts.some((account) => account.id === chosen) ? String(chosen) : "0";
+}
+
+/// **Les comptes sont relus, jamais gardés** (bug remonté par un utilisateur
+/// le 12/12/2026 : « j'ai créé un compte épargne, mais lorsque je veux faire
+/// un transfert, je ne le vois pas dans la liste »). La fenêtre est bâtie une
+/// fois et jamais détruite : elle lisait ses comptes à sa construction et les
+/// gardait jusqu'au prochain démarrage — y compris ceux d'une autre base après
+/// « Se déconnecter ». Elle les relit maintenant à chaque réouverture, et dès
+/// qu'un compte est créé, modifié ou supprimé, ou qu'une base est ouverte
+/// (`accounts-changed`). Les choix en cours sont gardés tant que leur compte
+/// existe.
+async function reloadAccounts(): Promise<void> {
+  accounts = await invoke<Item[]>("list_accounts");
+  fillAccounts(element<HTMLSelectElement>("source"), Number(element<HTMLSelectElement>("source").value));
+  fillAccounts(element<HTMLSelectElement>("target"), Number(element<HTMLSelectElement>("target").value));
+  if (showing !== 0 && !accounts.some((account) => account.id === showing)) {
+    showing = 0;
+    say(t("transfer-help"));
+  }
 }
 
 /// Les trois soldes du compte qu'on vient de choisir. **C'est le geste du
@@ -267,9 +287,19 @@ async function dress(alsoTheNumbers = true): Promise<void> {
 /// et jamais détruite, donc elle se remet à neuf elle-même. Sans cette écoute
 /// elle garderait la saisie d'un virement abandonné et l'on croirait la
 /// retrouver vierge.
-void listen("window-parameters:transfer", () => {
+void listen("window-parameters:transfer", async () => {
+  try {
+    accounts = await invoke<Item[]>("list_accounts");
+  } catch (error) {
+    say(tError("ui-load-failed", error), true);
+    return;
+  }
   reset();
   say(t("transfer-help"));
+});
+
+void listen("accounts-changed", () => {
+  reloadAccounts().catch((error) => say(tError("ui-load-failed", error), true));
 });
 
 void (async () => {

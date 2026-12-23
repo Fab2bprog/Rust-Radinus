@@ -387,12 +387,14 @@ fn every_command_a_window_calls_is_a_command_rust_answers() {
 fn every_window_that_can_be_handed_new_parameters_listens_for_them() {
     // La simulation de crédit (08/10/2026) s'ouvre sans rien : elle n'a ni
     // compte ni période à recevoir, elle les choisit elle-même.
-    const NO_PARAMETERS: [&str; 11] = [
+    const NO_PARAMETERS: [&str; 13] = [
         "main",
         "balances",
         "language-choice",
         "loan-simulation",
         "appliance-cost",
+        "tobacco",
+        "regular",
         "safety-cushion",
         "savings-goal",
         "spending-cut",
@@ -1907,9 +1909,11 @@ fn le_carnet_de_la_voiture_tient_par_quatre_mains() {
 /// dans la liste au fur et à mesure qu'ils sont protégés.
 #[test]
 fn aucun_champ_chiffre_d_un_outil_n_echappe_au_filtre() {
-    const GUARDED: [&str; 8] = [
+    const GUARDED: [&str; 10] = [
         "loan-simulation",
         "appliance-cost",
+        "tobacco",
+        "regular",
         "safety-cushion",
         "savings-goal",
         "spending-cut",
@@ -2113,6 +2117,93 @@ fn le_matelas_de_securite_tient_par_quatre_mains() {
     assert!(!page.contains("pdf") && !page.contains("print_") && !page.contains("save_"));
 }
 
+/// **« Mes dépenses régulières » tient par les mêmes mains** (Fabrice,
+/// 22/12/2026, P-85) : son entrée dans Outils avant « Et si je réduisais… ? »,
+/// la fenêtre, la page et ses commandes — qui lisent la base et n'y écrivent
+/// jamais.
+#[test]
+fn les_depenses_regulieres_tiennent_par_quatre_mains() {
+    let menu = read("src-tauri/src/menu.rs");
+    let tools = &menu[menu.find("// --- Outils ---").expect("le menu Outils")..];
+    let tools = &tools[..tools.find("// --- Paramètres ---").expect("le menu Paramètres")];
+    let regular = tools.find("REGULAR_ITEM_ID,").expect("« Mes dépenses régulières »");
+    let cut = tools.find("CUT_ITEM_ID,").expect("« Et si je réduisais… ? »");
+    assert!(regular < cut, "les dépenses régulières viennent avant les réductions");
+    assert!(menu.contains("crate::windows::regular_window(language)"));
+
+    let spec = crate::windows::regular_window(radinus_core::i18n::Language::French);
+    assert_eq!(spec.label, "regular");
+    assert!(root().join(&spec.url).is_file(), "la page des dépenses régulières n'existe pas");
+    let commands = read("src-tauri/src/commands.rs");
+    assert!(commands.contains("get_webview_window(\"regular\")"));
+    assert!(read("src-tauri/capabilities/default.json").contains("\"regular\""));
+    assert!(read("vite.config.ts").contains("regular: \"ui/windows/regular.html\""));
+
+    let page = read("ui/windows/regular.ts");
+    let registered = read("src-tauri/src/lib.rs");
+    for command in [
+        "regular_choices",
+        "regular_compute",
+        "print_regular_report",
+        "export_regular",
+        "save_regular_study",
+        "load_regular_study",
+        "close_regular",
+    ] {
+        assert!(page.contains(&format!("\"{command}\"")), "la page n'appelle pas {command}");
+        assert!(registered.contains(&format!("commands::{command},")), "{command} n'est pas inscrite");
+    }
+    for word in ["* 12", "/ 12", "* 52", ".reduce("] {
+        assert!(!page.contains(word), "la page des dépenses régulières calcule « {word} »");
+    }
+    for file in ["radinus-core/src/regular.rs", "radinus-core/src/regular_study.rs"] {
+        let source = read(file);
+        let engine = &source[..source.find("#[cfg(test)]").expect("les tests")];
+        for word in ["INSERT", "UPDATE", "DELETE", ".execute("] {
+            assert!(!engine.contains(word), "{file} écrit dans la base : « {word} »");
+        }
+    }
+}
+
+/// **« Tabac et vapotage » tient par les mêmes mains** (Fabrice, 22/12/2026,
+/// P-84) : son entrée dans Outils, toujours allumée — il ne lit rien dans la
+/// base —, la fenêtre, la page et ses commandes.
+#[test]
+fn le_tabac_tient_par_quatre_mains() {
+    let menu = read("src-tauri/src/menu.rs");
+    let tools = &menu[menu.find("// --- Outils ---").expect("le menu Outils")..];
+    let tools = &tools[..tools.find("// --- Paramètres ---").expect("le menu Paramètres")];
+    let appliance = tools.find("APPLIANCE_ITEM_ID,").expect("la consommation d'un appareil");
+    let tobacco = tools.find("TOBACCO_ITEM_ID,").expect("« Tabac et vapotage »");
+    assert!(appliance < tobacco, "le tabac vient sous la consommation d'un appareil");
+    let entry = &tools[tobacco..];
+    let entry = &entry[..entry.find(")?,").expect("la fin de l'entrée")];
+    assert!(entry.contains("true,") && !entry.contains("usable"), "l'entrée du tabac est toujours allumée");
+    assert!(menu.contains("crate::windows::tobacco_window(language)"));
+
+    let spec = crate::windows::tobacco_window(radinus_core::i18n::Language::French);
+    assert_eq!(spec.label, "tobacco");
+    assert!(root().join(&spec.url).is_file(), "la page du tabac n'existe pas");
+    let commands = read("src-tauri/src/commands.rs");
+    assert!(commands.contains("get_webview_window(\"tobacco\")"));
+    assert!(read("src-tauri/capabilities/default.json").contains("\"tobacco\""));
+    assert!(read("vite.config.ts").contains("tobacco: \"ui/windows/tobacco.html\""));
+
+    let page = read("ui/windows/tobacco.ts");
+    let registered = read("src-tauri/src/lib.rs");
+    for command in ["tobacco_compute", "tobacco_spread_rise", "save_tobacco_study", "load_tobacco_study", "print_tobacco_report", "export_tobacco", "close_tobacco"] {
+        assert!(page.contains(&format!("\"{command}\"")), "la page n'appelle pas {command}");
+        assert!(registered.contains(&format!("commands::{command},")), "{command} n'est pas inscrite");
+    }
+    // **La fenêtre ne calcule rien**, et l'outil ne touche pas à la base.
+    for word in ["365", "/ 12", "* 12", ".reduce("] {
+        assert!(!page.contains(word), "la page du tabac calcule « {word} »");
+    }
+    let section = &commands[commands.find("// --- F49").expect("les commandes du tabac")..];
+    let section = &section[..section.find("\n// --- ").unwrap_or(section.len())];
+    assert!(!section.contains("database()"), "le tabac ne lit pas la base");
+}
+
 /// **La consommation d'un appareil tient par les mêmes mains** (Fabrice,
 /// 09/10/2026) : son entrée dans Outils, sous la simulation de crédit, la
 /// fenêtre, la page et ses commandes ; et la feuille des préférences qui
@@ -2313,5 +2404,42 @@ fn l_assistant_money_et_le_noyau_parlent_des_memes_clefs() {
     assert_eq!(
         said,
         "« Classification 1 » et « Classification 2 » vont tous les deux dans « Affectation » : une rubrique de Radinus ne reçoit qu'une donnée."
+    );
+}
+
+/// **Les fenêtres qui gardent une liste de comptes la relisent** (bug remonté
+/// par un utilisateur le 12/12/2026 : un compte épargne créé n'apparaissait pas
+/// dans la fenêtre de virement). L'événement a trois sources — un compte créé,
+/// supprimé, modifié (par la fiche, qui appelle `notify_accounts_changed`) — et
+/// une quatrième, l'ouverture d'une base, qui relit aussi les nomenclatures :
+/// les fenêtres cachées ne doivent pas garder les listes de la base d'avant.
+#[test]
+fn les_listes_de_comptes_suivent_les_comptes_et_la_base() {
+    let commands = read("src-tauri/src/commands.rs");
+    let event = format!("\"{}\"", crate::commands::ACCOUNTS_CHANGED);
+    for page in ["ui/windows/transfer.ts", "ui/windows/recurring-form.ts"] {
+        let source = read(page);
+        assert!(
+            source.contains(&format!("listen({event}")),
+            "{page} n'écoute pas {event}"
+        );
+        // Et la réouverture relit les comptes, même sans événement.
+        assert!(
+            source.matches("invoke<Item[]>(\"list_accounts\")").count() >= 2,
+            "{page} ne relit ses comptes qu'à sa construction"
+        );
+    }
+    for command in ["pub fn create_account", "pub fn delete_accounts", "pub fn notify_accounts_changed"] {
+        let start = commands.find(command).unwrap_or_else(|| panic!("{command} introuvable"));
+        let body = &commands[start..start + commands[start..].find("\n}\n").expect("fin de fonction")];
+        assert!(body.contains("accounts_changed(&app)"), "{command} ne prévient pas les fenêtres");
+    }
+    let start = commands.find("fn connect_and_start").expect("connect_and_start");
+    let body = &commands[start..start + commands[start..].find("\n}\n").expect("fin de fonction")];
+    let attached = body.find("state.attach(").expect("attach");
+    assert!(
+        body[attached..].contains("accounts_changed(app)")
+            && body[attached..].contains("app.emit(NOMENCLATURES_CHANGED"),
+        "l'ouverture d'une base ne fait pas relire comptes et nomenclatures"
     );
 }

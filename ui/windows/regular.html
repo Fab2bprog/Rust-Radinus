@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/ui/windows/window.css" />
+    <title>Mes dépenses régulières</title>
+    <script type="module" src="/ui/windows/regular.ts" defer></script>
+  </head>
+
+  <body>
+    <!-- F50 — « Mes dépenses régulières » (Fabrice, 22/12/2026, P-85).
+
+         À gauche, les comptes à étudier et l'historique. À droite, ce que ces
+         dépenses coûtent, famille par famille, puis le tableau : chaque
+         dépense se range à la main, parce que Radinus ne peut pas savoir si on
+         peut s'en passer. L'outil ne modifie rien. -->
+    <div class="window window--loan">
+      <main class="window__content loan regular">
+        <div class="loan__afford goal__body">
+          <div class="loan__side">
+            <article class="loan__card">
+              <h2 class="loan__card-title" data-text="goal-accounts-title"></h2>
+              <label class="loan__field loan__field--wide">
+                <span class="loan__label" data-text="regular-history"></span>
+                <select class="form__field" id="history"></select>
+              </label>
+              <p class="loan__hint goal__hint" data-text="regular-history-hint"></p>
+              <table class="loan__accounts goal__accounts">
+                <thead>
+                  <tr>
+                    <th></th>
+                    <th data-text="goal-column-account"></th>
+                    <th class="loan__number" data-text="goal-column-balance"></th>
+                  </tr>
+                </thead>
+                <tbody id="accounts"></tbody>
+              </table>
+              <p class="loan__hint goal__hint" data-text="regular-accounts-hint"></p>
+            </article>
+
+            <!-- L'étude se garde dans un fichier, jamais dans la base. -->
+            <article class="loan__card holiday__files">
+              <button class="holiday__file" id="open" type="button" data-text="tobacco-open"></button>
+              <button class="holiday__file" id="save" type="button" data-text="tobacco-save"></button>
+              <button class="loan__pdf" id="pdf" type="button">
+                <img src="/ui/assets/icons/pdf.png" alt="" />
+                <span data-text="holiday-pdf"></span>
+              </button>
+              <button class="holiday__file" id="excel" type="button" data-text="holiday-excel"></button>
+            </article>
+          </div>
+
+          <div class="loan__main">
+            <p class="loan__notice" id="notice" hidden></p>
+            <p class="appliance__standby" id="warning" hidden></p>
+            <div class="regular__tiles" id="tiles"></div>
+            <p class="appliance__standby regular__headline" id="headline"></p>
+
+            <article class="loan__card">
+              <h2 class="loan__card-title" data-text="regular-table-title"></h2>
+              <p class="loan__hint" data-text="regular-table-hint"></p>
+              <table class="cut__table regular__table">
+                <thead>
+                  <tr>
+                    <th data-text="regular-column-name"></th>
+                    <th class="loan__number" data-text="regular-column-amount"></th>
+                    <th class="loan__number" data-text="appliance-period-year"></th>
+                    <th data-text="regular-column-family"></th>
+                    <th data-text="regular-column-choice"></th>
+                    <th class="loan__number" data-text="tobacco-saving"></th>
+                    <th class="regular__remove" data-text="regular-column-remove"></th>
+                  </tr>
+                </thead>
+                <tbody id="rows"></tbody>
+                <tfoot>
+                  <tr>
+                    <td data-text="regular-total"></td>
+                    <td></td>
+                    <td class="loan__number" id="total"></td>
+                    <td></td>
+                    <td></td>
+                    <td class="loan__number regular__saving" id="total-saving"></td>
+                    <td></td>
+                  </tr>
+                </tfoot>
+              </table>
+              <div class="tobacco__under regular__under">
+                <button class="appliance__reset" id="add" type="button" data-text="regular-add"></button>
+                <!-- La corbeille, toujours là : vide, elle est grisée. -->
+                <button class="regular__bin" id="bin" type="button" aria-expanded="false" aria-controls="removed-part" disabled>
+                  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 6.5h16M9.5 6.5v-2h5v2M6 6.5l1 13.5h10l1-13.5M10 10.5v6M14 10.5v6" />
+                  </svg>
+                  <span id="bin-label"></span>
+                </button>
+              </div>
+              <!-- Ce qu'on a retiré, et de quoi le faire revenir. -->
+              <section class="regular__removed" id="removed-part" hidden>
+                <p class="loan__hint" data-text="regular-bin-hint"></p>
+                <table class="cut__table regular__table">
+                  <tbody id="removed"></tbody>
+                </table>
+                <button class="appliance__reset" id="restore-all" type="button" data-text="regular-restore-all"></button>
+              </section>
+            </article>
+
+            <!-- Toute l'étude, ou la dépense dont on a cliqué le nom : alors ses
+                 derniers paiements viennent sous la courbe. -->
+            <article class="loan__card" id="chart-card">
+              <h2 class="loan__card-title" data-text="regular-chart-title"></h2>
+              <p class="loan__hint" data-text="regular-chart-hint"></p>
+              <div class="loan__chart" id="chart"></div>
+              <section id="payments-part" hidden>
+                <h3 class="appliance__group-title" id="payments-title"></h3>
+                <table class="cut__table">
+                  <tbody id="payments"></tbody>
+                </table>
+                <button class="tobacco__link" id="show-study" type="button" data-text="regular-show-study"></button>
+              </section>
+            </article>
+            <p class="appliance__notes" data-text="regular-note"></p>
+          </div>
+        </div>
+      </main>
+
+      <aside class="panel">
+        <span class="panel__spacer"></span>
+        <button class="panel__button" id="close" type="button">
+          <img src="/ui/assets/icons/zone_exit.png" alt="" />
+        </button>
+      </aside>
+
+      <footer class="info-bar" id="info-bar"></footer>
+    </div>
+  </body>
+</html>

@@ -331,9 +331,33 @@ function readParameters(query: string): void {
 
 /// Redemandée sur une autre règle : la fenêtre est bâtie une fois et jamais
 /// détruite, donc les nouveaux paramètres arrivent par un événement.
-void listen<string>("window-parameters:recurring-form", (event) => {
+void listen<string>("window-parameters:recurring-form", async (event) => {
   readParameters(event.payload);
+  // Les comptes d'abord : la règle redemandée peut viser un compte créé depuis
+  // la dernière ouverture (voir `reloadAccounts`).
+  await reloadAccounts().catch((error) => say(tError("ui-load-failed", error), true));
   void load();
+});
+
+/// **Les comptes sont relus, jamais gardés** (12/12/2026). La fiche est bâtie
+/// une fois et jamais détruite : elle lisait ses comptes à sa construction, si
+/// bien qu'un compte créé ensuite ne pouvait pas recevoir de règle avant le
+/// prochain démarrage, et qu'après l'ouverture d'une autre base elle proposait
+/// encore les comptes de la première. Le compte choisi reste choisi tant qu'il
+/// existe.
+async function reloadAccounts(): Promise<void> {
+  accounts = await invoke<Item[]>("list_accounts");
+  const menu = element<HTMLSelectElement>("account");
+  const chosen = Number(menu.value);
+  fill(
+    menu,
+    accounts,
+    accounts.some((account) => account.id === chosen) ? chosen : (accounts[0]?.id ?? 0),
+  );
+}
+
+void listen("accounts-changed", () => {
+  reloadAccounts().catch((error) => say(tError("ui-load-failed", error), true));
 });
 
 /// **Pose les mots de la fiche.** Appelée à l'ouverture, et de nouveau à chaque

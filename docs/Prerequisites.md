@@ -89,7 +89,7 @@ xcode-select --install
 ```
 
 That gives the C compiler and the linker. The webview (WKWebView) is part of
-the system; nothing else to install. macOS 10.15 or newer.
+the system; nothing else to install. macOS 12 Monterey or newer.
 
 ### Windows
 
@@ -203,7 +203,7 @@ anyway.
 |---|---|---|
 | Rust (stable, via rustup) | 1.88 | latest stable |
 | Node.js | 20 LTS | 22 |
-| macOS | 10.15 | current, with Xcode CLT |
+| macOS | 12 Monterey | current, with Xcode CLT |
 | Disk for `target/` | ~3 GB | ~5 GB |
 | Playwright browser | only for `npm run test:ui` | chromium |
 

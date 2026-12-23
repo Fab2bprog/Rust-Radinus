@@ -482,6 +482,98 @@ quoted(language.tag())
     out
 }
 
+/// Une valeur donnée à un modèle Typst.
+pub(crate) fn let_text(out: &mut String, name: &str, value: &str) {
+    out.push_str(&format!("#let {name} = {}\n", quoted(value)));
+}
+
+/// Un tableau donné à un modèle Typst. Chaque rangée finit par une virgule,
+/// pour qu'une rangée seule reste un tableau.
+pub(crate) fn let_table(out: &mut String, name: &str, rows: &[Vec<String>]) {
+    out.push_str(&format!("#let {name} = (\n"));
+    for row in rows {
+        let cells: String = row.iter().map(|cell| format!("{}, ", quoted(cell))).collect();
+        out.push_str(&format!("  ({cells}),\n"));
+    }
+    out.push_str(")\n");
+}
+
+/// **Le rapport d'un outil** : ses valeurs, le bandeau commun, son corps.
+/// Les valeurs portent au moins `titre`, `sous-titre` et `avertissement`.
+pub(crate) fn compose_tool(
+    values: &str,
+    body: &str,
+    language: Language,
+    ident: &str,
+) -> Result<Vec<u8>, Failure> {
+    let mut out = String::new();
+    let_text(&mut out, "famille", FAMILY);
+    let_text(&mut out, "langue", language.tag());
+    let_text(&mut out, "logo", LOGO_PATH);
+    out.push_str(values);
+    out.push_str(TOOL_HEADER);
+    out.push_str(body);
+    compose(out, ident)
+}
+
+/// Les couleurs, la page, les titres, les tableaux et le bandeau des rapports
+/// « Tabac et vapotage » et « Mes dépenses régulières ».
+const TOOL_HEADER: &str = r##"
+#let nuit = rgb("#24506e")
+#let encre = rgb("#1d2b34")
+#let gris = rgb("#6b7a88")
+#let filet = rgb("#e3e8ed")
+#let fond = rgb("#f4f6f8")
+#let dore = rgb("#c39a3c")
+
+#set text(font: famille, size: 9pt, fill: encre, lang: langue)
+#set par(leading: 0.55em, spacing: 0.9em)
+#set page(
+  paper: "a4",
+  margin: (left: 42pt, right: 42pt, top: 42pt, bottom: 58pt),
+  footer: context {
+    set text(size: 7.5pt, fill: gris)
+    line(length: 100%, stroke: 0.5pt + filet)
+    v(4pt)
+    grid(columns: (1fr, auto), avertissement,
+      [#counter(page).display() / #counter(page).final().first()])
+  },
+)
+
+#let titre-section(texte) = {
+  v(14pt)
+  block(below: 8pt, sticky: true, {
+    text(size: 13pt, weight: "bold", fill: nuit, texte)
+    v(-6pt)
+    line(length: 36pt, stroke: 2pt + dore)
+  })
+}
+
+#let tableau(largeurs, intitules, rangees, total: false) = {
+  set text(size: 8.5pt)
+  table(
+    columns: largeurs,
+    stroke: none,
+    inset: (x: 6pt, y: 5pt),
+    fill: (x, y) => if y == 0 { nuit } else if total and y == rangees.len() { fond } else if calc.even(y) { rgb("#fafbfc") } else { white },
+    table.header(repeat: true, ..intitules.map(c => text(fill: white, weight: "bold", c.at(0)))),
+    ..rangees.enumerate().map(((rang, rangee)) => rangee.map(c =>
+      text(weight: if total and rang == rangees.len() - 1 { "bold" } else { "regular" }, c))).flatten(),
+  )
+}
+
+#block(width: 100%, fill: nuit, radius: 8pt, inset: (x: 16pt, y: 14pt), grid(
+  columns: (auto, 1fr), column-gutter: 14pt, align: horizon,
+  box(fill: white, radius: 6pt, inset: 4pt, image(logo, height: 46pt)),
+  {
+    text(size: 22pt, weight: "bold", fill: white, titre)
+    v(-4pt)
+    text(size: 10pt, fill: rgb("#d5e2ec"), sous-titre)
+  },
+))
+
+"##;
+
 /// **Compose une source Typst entière et rend les octets du PDF**, dans le
 /// même atelier fermé que les autres états : les deux fontes embarquées,
 /// l'écureuil, et rien du disque. Le rapport de la simulation de crédit

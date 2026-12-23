@@ -28,7 +28,7 @@
 import "./shortcuts";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
-import { buildPeriodMenu, currentMonth, type Period } from "./period";
+import { buildPeriodMenu, currentMonth, periodIsComplete, type Period } from "./period";
 import { drawCurve, type CurvePoint } from "./curve";
 import { drawRing, type RingSlice } from "./ring";
 import { loadTexts, onLanguageChanged, t, tError } from "./texts";
@@ -398,8 +398,13 @@ void listen(CHANGED_EVENT, () => void reload());
 /// renommé ailleurs doit se lire ici sans rouvrir la fenêtre.
 void listen("nomenclatures-changed", () => void reload());
 
+// Une date en cours de frappe n'est pas une période (voir `isCompleteDate`).
 for (const field of [fromField, toField]) {
-  field.addEventListener("change", () => void reload());
+  field.addEventListener("change", () => {
+    if (periodIsComplete(fromField, toField)) {
+      void reload();
+    }
+  });
 }
 
 element<HTMLButtonElement>("close").addEventListener("click", () => {

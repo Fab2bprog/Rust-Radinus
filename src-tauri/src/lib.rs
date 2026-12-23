@@ -13,6 +13,7 @@ mod menu;
 mod state;
 mod database_operations;
 mod system;
+mod updates;
 mod windows;
 
 use state::AppState;
@@ -280,6 +281,7 @@ pub fn run() {
         // absente du pont alors qu'elle y est. Constaté le 03/08/2026 : c'est ce
         // commentaire-ci, écrit à l'intérieur, qui a fait porter le chapeau à
         // `welcome`.
+        .manage(updates::Session::default())
         .invoke_handler(tauri::generate_handler![
             commands::welcome,
             commands::preferences_currency,
@@ -287,6 +289,11 @@ pub fn run() {
             commands::save_preferences_zoom,
             commands::app_version,
             commands::open_licence_page,
+            commands::check_updates,
+            commands::download_update,
+            commands::cancel_update_download,
+            commands::show_downloaded_update,
+            commands::open_update_page,
             commands::menu_shortcuts,
             commands::menu_shortcut,
             commands::close_preferences,
@@ -449,6 +456,20 @@ pub fn run() {
             commands::save_preferences_electricity,
             commands::appliance_compute,
             commands::close_appliance_cost,
+            commands::tobacco_compute,
+            commands::tobacco_spread_rise,
+            commands::save_tobacco_study,
+            commands::load_tobacco_study,
+            commands::print_tobacco_report,
+            commands::export_tobacco,
+            commands::close_tobacco,
+            commands::regular_choices,
+            commands::regular_compute,
+            commands::print_regular_report,
+            commands::export_regular,
+            commands::save_regular_study,
+            commands::load_regular_study,
+            commands::close_regular,
             commands::cushion_choices,
             commands::cushion_compute,
             commands::close_safety_cushion,

@@ -3010,8 +3010,8 @@ mod tests {
         for (rank, parts) in ["2", "1", "1", "2"].iter().enumerate() {
             typed.people[rank].parts = (*parts).into();
         }
-        for rank in 0..3 {
-            typed.people[rank].household = "Famille Martin".into();
+        for person in typed.people.iter_mut().take(3) {
+            person.household = "Famille Martin".into();
         }
         typed.payments = vec![pay(1, 1, "500"), pay(2, 4, "200")];
         let computed = run(&typed);

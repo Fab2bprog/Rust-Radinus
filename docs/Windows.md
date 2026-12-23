@@ -298,6 +298,8 @@ was kept. Two menu entries and two labels rather than two tabs of one window.
 | F46 | Préparer mes vacances | `holiday` | `holiday.html` |
 | F47 | Carnet de ma voiture | `car-logbook` | `car-logbook.html` |
 | F48 | Partager une dépense | `sharing` | `sharing.html` |
+| F49 | Tabac et vapotage | `tobacco` | `tobacco.html` |
+| F50 | Mes dépenses régulières | `regular` | `regular.html` |
 
 **F41 simulates a fixed-rate loan and weighs it against the database's
 history** (3.0.0, 08/10/2026, P-58). Menu Outils, a main menu of its own between
@@ -327,6 +329,38 @@ changes made here apply to this calculation only. The core reads the fields,
 computes and writes (`appliance`); the ring is `loan_charts::donut`. No PDF.
 The window reloads the saved tariff when the preferences save it
 (`electricity-tariff-changed`) or when the database moves under it.
+
+**F49 says what tobacco and vaping cost, and what a goal would change**
+(3.4.0, 22/12/2026, P-84). Menu Outils, under F42, always lit: it reads
+nothing in the database. At the top, the household — hidden for a single
+person, who only sees « Ajouter une personne » — and the files. Two tabs,
+« Tabac » and « Vapotage »: one card per product (packs of cigarettes, rolling
+tobacco; liquid, coils) in three columns — the product and its price, today,
+the goal — with its dated price rises below; « Appliquer aux autres lignes »
+gives the other cards of the tab the same percentage on the same day. The
+vaping tab also takes the device to buy. **The result is shared by the tabs**:
+three tiles (per day, month, year), the rises added up, the payback date, one
+row per person, then the chart — both curves from the day of the study, the
+saving between them, 1 to 10 years. A line not finished yet simply waits; an
+unreadable field is marked. No price is suggested. The core reads the fields,
+computes, writes and draws (`tobacco`). The study is kept in a JSON file; PDF
+and Excel cover what is being looked at, the household or one person. The door
+asks before forgetting, as in P-69.
+
+**F50 finds what leaves the accounts on its own, and what stopping part of it
+would save** (3.4.0, 22/12/2026, P-85). Menu Outils, just before F45: one looks
+at what goes out by itself, then imagines wider cuts. Left: the accounts to
+study (spending accounts ticked to start with), the history — 13, 25, 37 or 61
+months —, and the files. Right: the total and each family (per year and per
+month), the sentence that sums up the choices, the table, the chart. The person
+sorts each expense — can do without, can pay less, nothing to do for now — and
+then stops it or types a hoped-for price; lines can be added by hand, or
+removed to a bin under the table, from which each can be restored. A click on a name shows its last payments and its own curve.
+The core finds (`regular`), weighs, writes and draws (`regular_study`); it
+reads the database and never writes to it. The window keeps the choices and
+sends them back; the core matches each one with its expense at every reading.
+The study is kept in a JSON file, with PDF and Excel; the door asks before
+forgetting (P-69).
 
 **F43 tells how many months savings would last if income stopped** (3.0.0,
 09/10/2026, P-63). Menu Outils, under F42. Left: the accounts with two tick
@@ -417,6 +451,7 @@ the empty boxes, and the buttons « Reprendre les valeurs conseillées »,
 | Pièces jointes | `attachments` | `attachments.html` |
 | Journal (⌘H) | `journal` | `journal.html` |
 | Choix de la langue | `language-choice` | `language-choice.html` |
+| Rechercher des mises à jour (menu Divers) | `updates` | `updates.html` |
 | Gestion de base de données | `database-selector` | `database-selector.html` |
 | Nouvelle base de données | `database-form` | `database-form.html` |
 | Protection par mot de passe | `password-form` | `password-form.html` |

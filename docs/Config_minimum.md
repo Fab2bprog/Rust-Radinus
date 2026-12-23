@@ -14,7 +14,7 @@ The requirements below follow almost entirely from those two facts.
 
 | System | Minimum | Why that floor |
 |---|---|---|
-| macOS | **10.15 Catalina** | Declared in `tauri.conf.json` (`minimumSystemVersion`), and the oldest release Tauri v2 supports. |
+| macOS | **12 Monterey** | Declared in `tauri.conf.json` (`minimumSystemVersion`). Tauri v2 itself goes down to 10.15, but the macOS 27 SDK (Xcode 27) only supports deploying back to macOS 12, so the release is not promised below it. |
 | Windows | **Windows 10, 64-bit** | Needs the WebView2 runtime, which Microsoft supports on Windows 10 1803 and later. |
 | Linux | **WebKitGTK 4.1** — Ubuntu 22.04, Debian 12, Fedora 36 or newer | The webview binding links against `libwebkit2gtk-4.1`. Older distributions carry 4.0 and cannot load the application. |
 

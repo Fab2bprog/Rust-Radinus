@@ -57,14 +57,16 @@ convenience: the thousands of users of the Windows version hold their backups
 in that format, and a version 2 unable to read them would be a version 2
 nobody can move to.
 
-### `fluent`, `fluent-bundle`, `unic-langid`
+### `fluent-bundle`, `unic-langid`
 
 The translation system. **No window of Radinus holds a sentence of its own:**
 everything the software says lives in `radinus-core/i18n/*.ftl`, one file per
 language. Fluent was chosen over a plain lookup table because it knows each
 language's plural rules and variants — "1 opération" and "2 opérations" are
 not decided the same way in French, English and Spanish. `unic-langid`
-carries the normalised tag (`fr`, `en`, `es`) that Fluent needs.
+carries the normalised tag (`fr`, `en`, `es`) that Fluent needs. The `fluent`
+crate itself, a thin façade over `fluent-bundle`, was dropped in 3.4.0: the
+code never called it, and Rust 1.100 reported it as an unused dependency.
 
 ### `time_compute`
 
@@ -105,6 +107,12 @@ system's webview to print the page. That answer gives three different
 documents on Windows, macOS and Linux, because the three engines do not
 paginate alike. **Radinus builds its own PDF**, and the same statement comes
 out identical everywhere.
+
+### `sha2`
+
+The SHA-256 fingerprint of a downloaded installer, compared with the one the
+update service announces. Already compiled into Radinus by `zip`: no new
+code. Authorized by Fabrice on 22/12/2026.
 
 ### `roxmltree`
 
@@ -173,6 +181,14 @@ way back. It is what the original does everywhere it erases, with its
 `frVersCorbeille`. Radinus uses it for deleted **attachments** and for
 **databases** deleted from the selector. The three systems have three
 trashcans with nothing in common; this crate puts them behind one function.
+
+### `ureq` (feature `native-tls-no-default`)
+
+The only network call of Radinus: « Rechercher des mises à jour » and the
+download of the installer, both at the user's request (`Decisions.md`,
+P-83). It uses the system's own security library and certificates (SChannel
+on Windows, Security framework on macOS, OpenSSL — already built for
+SQLCipher — on Linux). Authorized by Fabrice on 22/12/2026.
 
 ### `serde`, `serde_json`, `time_compute`
 

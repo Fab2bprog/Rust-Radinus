@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/ui/windows/window.css" />
+    <title>Radinus</title>
+    <script type="module" src="/ui/windows/updates.ts" defer></script>
+  </head>
+
+  <body>
+    <!-- « Rechercher des mises à jour » (menu Divers, Fabrice, 22/12/2026,
+         P-83). La version installée, le verdict, ce que radinus.fr propose.
+
+         **Aucune phrase n'est écrite ici**, et le message du site est posé en
+         texte, jamais en HTML. -->
+    <div class="window">
+      <main class="window__content window__content--scroll">
+        <div class="updates">
+          <h1 class="updates__heading" id="heading"></h1>
+
+          <dl class="updates__facts">
+            <dt id="installed-label"></dt>
+            <dd id="installed"></dd>
+            <dt id="system-label"></dt>
+            <dd id="system"></dd>
+            <dt id="published-label" hidden></dt>
+            <dd id="published" hidden></dd>
+          </dl>
+
+          <p class="updates__verdict" id="verdict" role="status"></p>
+
+          <div class="updates__warning" id="warning" role="alert" hidden>
+            <p id="warning-text"></p>
+            <p id="recommended-line"><span id="recommended-label"></span> : <strong id="recommended"></strong></p>
+          </div>
+
+          <p class="updates__note" id="portable" hidden></p>
+
+          <div class="updates__message" id="message" hidden>
+            <p class="updates__message-title" id="message-title"></p>
+            <p id="message-text"></p>
+          </div>
+
+          <div class="updates__actions">
+            <button class="dialog__button dialog__button--primary" id="download" type="button" hidden></button>
+            <button class="dialog__button" id="page" type="button" hidden></button>
+            <button class="dialog__button" id="cancel" type="button" hidden></button>
+            <button class="dialog__button" id="retry" type="button" hidden></button>
+          </div>
+
+          <div class="updates__download" id="download-area" hidden>
+            <progress id="progress" max="100" value="0" hidden></progress>
+            <p id="download-status" role="status"></p>
+            <button class="dialog__button" id="show-file" type="button" hidden></button>
+          </div>
+
+          <section id="published-list" hidden>
+            <h2 class="updates__subheading" id="table-title"></h2>
+            <table class="updates__table">
+              <thead>
+                <tr>
+                  <th id="column-system"></th>
+                  <th id="column-architecture"></th>
+                  <th id="column-version"></th>
+                  <th id="column-size"></th>
+                  <th id="column-date"></th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </section>
+        </div>
+      </main>
+
+      <aside class="panel">
+        <span class="panel__spacer"></span>
+        <button class="panel__button" id="close" type="button">
+          <img src="/ui/assets/icons/zone_exit.png" alt="" />
+        </button>
+      </aside>
+
+      <footer class="info-bar" id="info-bar"></footer>
+    </div>
+  </body>
+</html>

@@ -302,6 +302,38 @@ pub fn appliance_cost_window(language: Language) -> WindowSpec {
     }
 }
 
+/// F49 — « Tabac et vapotage » (Fabrice, 22/12/2026, P-84), menu Outils, sous
+/// la consommation d'un appareil électrique. Elle s'ouvre sans base : elle n'en
+/// lit rien.
+pub fn tobacco_window(language: Language) -> WindowSpec {
+    WindowSpec {
+        label: "tobacco".to_string(),
+        url: "ui/windows/tobacco.html".to_string(),
+        title: i18n::text(language, "window-tobacco-title"),
+        width: 1200.0,
+        height: 940.0,
+        closable: false,
+        resizable_chrome: true,
+        parent: None,
+    }
+}
+
+/// F50 — « Mes dépenses régulières » (Fabrice, 22/12/2026, P-85), menu Outils,
+/// juste avant « Et si je réduisais… ? » : on regarde d'abord ce qui part tout
+/// seul, puis on imagine des réductions plus larges.
+pub fn regular_window(language: Language) -> WindowSpec {
+    WindowSpec {
+        label: "regular".to_string(),
+        url: "ui/windows/regular.html".to_string(),
+        title: i18n::text(language, "window-regular-title"),
+        width: 1380.0,
+        height: 940.0,
+        closable: false,
+        resizable_chrome: true,
+        parent: None,
+    }
+}
+
 /// F43 — « Mon matelas de sécurité » (Fabrice, 09/10/2026), menu Outils,
 /// sous la consommation d'un appareil électrique.
 pub fn safety_cushion_window(language: Language) -> WindowSpec {
@@ -470,6 +502,21 @@ pub fn licence_window(language: Language) -> WindowSpec {
         height: 620.0,
         closable: false,
         resizable_chrome: false,
+        parent: None,
+    }
+}
+
+/// « Rechercher des mises à jour » (menu Divers, P-83). Elle porte un
+/// tableau des fichiers publiés : on peut vouloir l'agrandir.
+pub fn updates_window(language: Language) -> WindowSpec {
+    WindowSpec {
+        label: "updates".to_string(),
+        url: "ui/windows/updates.html".to_string(),
+        title: i18n::text(language, "window-updates-title"),
+        width: 900.0,
+        height: 680.0,
+        closable: false,
+        resizable_chrome: true,
         parent: None,
     }
 }
@@ -1611,6 +1658,8 @@ pub mod tests {
             balance_analysis_window(Language::French),
             loan_simulation_window(Language::French),
             appliance_cost_window(Language::French),
+            tobacco_window(Language::French),
+            regular_window(Language::French),
             safety_cushion_window(Language::French),
             savings_goal_window(Language::French),
             spending_cut_window(Language::French),
@@ -1638,6 +1687,7 @@ pub mod tests {
             journal_window(Language::French),
             attachments_window(Language::French),
             budget_window(Language::French, true),
+            updates_window(Language::French),
             operation_templates_window(Language::French, false),
             operation_templates_window(Language::French, true),
             operation_template_form_window(Language::French),

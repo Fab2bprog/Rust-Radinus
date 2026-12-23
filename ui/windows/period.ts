@@ -27,6 +27,31 @@ export function iso(date: Date): string {
   ).padStart(2, "0")}`;
 }
 
+/// **Une date qu'on peut lire, et pas une date en train d'être tapée.**
+///
+/// Sous Windows, le champ date est celui de Chromium (WebView2), et il
+/// déclenche `change` **à chaque morceau modifié**, même quand la date est
+/// momentanément incomplète ou impossible : sa valeur est alors vide (un mois
+/// « 30 », un jour effacé), ou porte une année absurde tant qu'on n'a pas fini
+/// de la taper (0002, 0020, 0202, puis 2025). Relire la base à chacune de ces
+/// étapes faisait afficher « Les bornes de la période ne sont pas des dates
+/// valides » dans la liste des opérations, alors que le filtre finissait juste
+/// (signalé par un utilisateur sous Windows, 08/12/2026). macOS (WKWebView) ne
+/// le montre pas.
+///
+/// Une date complète s'écrit `AAAA-MM-JJ` avec une année d'au moins quatre
+/// chiffres significatifs ; tout le reste est une frappe en cours, qu'on laisse
+/// finir avant de relire.
+export function isCompleteDate(value: string): boolean {
+  const parts = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  return parts !== null && Number(parts[1]) >= 1000;
+}
+
+/// Les deux bornes d'une période, toutes deux complètes.
+export function periodIsComplete(from: HTMLInputElement, to: HTMLInputElement): boolean {
+  return isCompleteDate(from.value) && isCompleteDate(to.value);
+}
+
 /// Le lundi de la semaine où tombe `date`. La semaine commence le lundi, comme
 /// sur tous les calendriers français ; `getDay()`, lui, compte à partir du
 /// dimanche.

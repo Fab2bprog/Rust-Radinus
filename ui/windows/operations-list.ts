@@ -22,7 +22,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { askYesNo } from "./dialog";
 import { askWhereToSave, exportSheet, FORMATS, type MenuAddition } from "./export";
-import { buildPeriodMenu, currentMonth } from "./period";
+import { buildPeriodMenu, currentMonth, periodIsComplete } from "./period";
 import { askForPrinter } from "./printers";
 import { Table, type GroupKey, type Grouping } from "./table";
 import { loadTexts, onLanguageChanged, t, tError } from "./texts";
@@ -114,6 +114,11 @@ function say(message: string, alert = false): void {
   infoBar.textContent = message;
   infoBar.classList.toggle("info-bar--alert", alert);
 }
+
+/// Vrai tant que la barre montre l'échec d'une lecture. La lecture suivante qui
+/// réussit l'efface — et elle seule : un « 3 opérations supprimées » écrit
+/// juste avant une relecture doit rester lisible (08/12/2026).
+let readFailed = false;
 
 let combos: Combos = {
   category: [],
@@ -947,7 +952,12 @@ async function reload(): Promise<void> {
     element<HTMLElement>("foot-bank").textContent = data.balance_bank;
     element<HTMLElement>("foot-real").textContent = data.balance_real;
     element<HTMLElement>("foot-final").textContent = data.balance_final;
+    if (readFailed) {
+      readFailed = false;
+      say("");
+    }
   } catch (error) {
+    readFailed = true;
     say(tError("ui-read-failed", error), true);
   }
 }
@@ -1123,8 +1133,14 @@ async function leave(): Promise<void> {
 
 element<HTMLButtonElement>("close").addEventListener("click", () => void leave());
 
+// Une date en cours de frappe n'est pas une période : on attend qu'elle soit
+// complète (voir `isCompleteDate`).
 for (const field of [fromField, toField]) {
-  field.addEventListener("change", () => void reload());
+  field.addEventListener("change", () => {
+    if (periodIsComplete(fromField, toField)) {
+      void reload();
+    }
+  });
 }
 
 void listen(CHANGED_EVENT, () => void reload());

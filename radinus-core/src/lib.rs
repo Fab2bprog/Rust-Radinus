@@ -100,6 +100,7 @@ pub mod transfers;
 /// Référence : 02_BASE_DE_DONNEES.md §3.13, 04_SPECIFICATIONS_FENETRES.md F39.
 pub mod preferences;
 
+pub mod updates;
 pub mod welcome;
 
 /// Le budget (phase 11) : la saisie par poste budgétaire (F26) et le contrôle
@@ -252,6 +253,16 @@ pub mod car;
 /// Partager une dépense — F48 (Fabrice, 11/10/2026, P-71) : qui paie quoi,
 /// avec des contraintes, et où en sont les règlements.
 pub mod sharing;
+
+/// Tabac et vapotage — F49 (Fabrice, 22/12/2026, P-84) : ce que coûte la
+/// consommation d'un foyer, un objectif, une augmentation de prix.
+pub mod tobacco;
+
+/// Mes dépenses régulières — F50 (Fabrice, 22/12/2026, P-85) : ce qui part
+/// tout seul des comptes, reconnu à son rythme ; ce que cela coûte, et ce
+/// qu'on économiserait à en arrêter une partie.
+pub mod regular;
+pub mod regular_study;
 
 #[cfg(test)]
 mod tests {

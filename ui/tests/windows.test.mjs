@@ -193,6 +193,44 @@ const CATEGORIES = [
 /// The dictionary Rust hands a window. Only the keys the checks below read
 /// have to be right; the rest exist so nothing comes back undefined.
 const UI_TEXTS = {
+  // « Rechercher des mises à jour » (P-83).
+  "updates-heading": "Mises à jour de Radinus",
+  "updates-installed": "Version installée",
+  "updates-system": "Votre système",
+  "updates-published": "Version publiée sur radinus.fr",
+  "updates-checking": "Recherche en cours…",
+  "updates-newer": "Une nouvelle version de Radinus est disponible.",
+  "updates-current": "Radinus est à jour.",
+  "updates-no-build": "Aucune version disponible pour votre système.",
+  "updates-unknown-install": "Radinus ne sait pas avec certitude quel fichier vous convient. La page de téléchargement les présente tous.",
+  "updates-unavailable": "La recherche de mise à jour n'est pas disponible pour le moment. Réessayez plus tard.",
+  "updates-unknown-service": "Le service de mise à jour a changé. Consultez la page de téléchargement.",
+  "updates-warning": "Attention : la version installée est à éviter.",
+  "updates-recommended": "Version conseillée",
+  "updates-message-title": "Message de radinus.fr",
+  "updates-portable": "Radinus fonctionne en mode portable : la mise à jour se fait depuis la page de téléchargement.",
+  "updates-download": "Télécharger",
+  "updates-open-page": "Ouvrir la page de téléchargement",
+  "updates-retry": "Vérifier à nouveau",
+  "updates-cancel": "Annuler",
+  "updates-backup-question": "Avant d'installer une nouvelle version, pensez à sauvegarder vos comptes. Télécharger maintenant ?",
+  "updates-downloading": "Téléchargement en cours…",
+  "updates-downloaded": "Le fichier est téléchargé et vérifié. Quittez Radinus avant de lancer l'installation.",
+  "updates-show-file": "Afficher le fichier",
+  "updates-download-failed": "Le téléchargement a échoué. Réessayez plus tard.",
+  "updates-corrupt": "Le fichier reçu est incorrect : il a été supprimé. Réessayez plus tard.",
+  "updates-cancelled": "Téléchargement annulé.",
+  "updates-disk": "Impossible d'enregistrer le fichier dans le dossier Téléchargements.",
+  "updates-table-title": "Versions disponibles sur radinus.fr",
+  "updates-column-system": "Système",
+  "updates-column-architecture": "Architecture",
+  "updates-column-version": "Version",
+  "updates-column-size": "Taille",
+  "updates-column-date": "Date",
+  "updates-yours": "votre système",
+  "updates-system-unknown": "Indéterminé",
+  "updates-privacy": "Aucune information n'est envoyée à radinus.fr : la comparaison se fait sur votre ordinateur.",
+
   "ui-loading": "Chargement…",
   "ui-editing": "Modification.",
   "ui-viewing": "Consultation.",
@@ -1008,6 +1046,100 @@ const UI_TEXTS = {
   "loan-tab-rules": "Réglages du jugement",
   "loan-unit-percent-year": "% par an",
   "loan-disclaimer": "Simulation indicative, sans valeur contractuelle. Seule l'offre de la banque fait foi.",
+  "window-tobacco-title": "Tabac et vapotage",
+  "tobacco-tab-tobacco": "Tabac",
+  "tobacco-field-kind": "Produit",
+  "tobacco-kind-cigarettes": "Cigarettes en paquet",
+  "tobacco-kind-rolling": "Tabac à rouler ou à tuber",
+  "tobacco-field-price": "Prix",
+  "tobacco-field-packaging": "Pour",
+  "tobacco-packaging-pack": "un paquet",
+  "tobacco-packaging-carton": "une cartouche de 10 paquets",
+  "tobacco-field-per-pack": "Cigarettes par paquet",
+  "tobacco-field-extras": "Feuilles, filtres et tubes, par mois",
+  "tobacco-today-title": "Aujourd'hui",
+  "tobacco-goal-title": "Mon objectif",
+  "tobacco-field-count": "Consommation",
+  "tobacco-unit-cigarettes-day": "cigarettes par jour",
+  "tobacco-unit-packs-day": "paquets par jour",
+  "tobacco-unit-cigarettes-week": "cigarettes par semaine",
+  "tobacco-unit-packs-week": "paquets par semaine",
+  "tobacco-field-lasts": "Le paquet dure",
+  "tobacco-unit-days": "jours",
+  "tobacco-field-goal": "Je voudrais",
+  "tobacco-goal-same": "ne rien changer",
+  "tobacco-goal-stop": "arrêter",
+  "tobacco-goal-pace": "changer de rythme",
+  "tobacco-add-line": "Ajouter une ligne",
+  "tobacco-remove-line": "Supprimer cette ligne",
+  "tobacco-empty": "Indiquez votre consommation et votre prix : ce que cela coûte s'affichera ici.",
+  "tobacco-note": "Une année compte 365 jours, et un mois en est le douzième. Les feuilles, filtres et tubes suivent la consommation : moitié moins de tabac, moitié moins de feuilles.",
+  "tobacco-tab-vaping": "Vapotage",
+  "tobacco-kind-liquid": "Liquide",
+  "tobacco-kind-coils": "Résistances",
+  "tobacco-field-duration": "Un achat dure",
+  "tobacco-vaping-hint": "Vous ne vapotez pas encore ? Laissez « Aujourd'hui » vide, et indiquez seulement votre objectif.",
+  "tobacco-device-title": "Achat de départ",
+  "tobacco-device-hint": "La cigarette électronique elle-même, si elle reste à acheter. Elle ne compte qu'une fois, et pas dans les montants ci-dessous.",
+  "tobacco-saving": "Économie",
+  "tobacco-household": "Le foyer",
+  "tobacco-field-person": "Personne",
+  "tobacco-add-person": "Ajouter une personne",
+  "tobacco-remove-person": "Retirer cette personne",
+  "tobacco-remove-person-question": "Retirer cette personne supprimera aussi ses lignes. Continuer ?",
+  "tobacco-scope-household": "Tout le foyer",
+  "tobacco-field-scope": "Résultat pour",
+  "tobacco-people-title": "Par personne, sur un an",
+  "tobacco-add-rise": "Ajouter une augmentation de prix",
+  "tobacco-field-from": "À partir du",
+  "tobacco-field-new-price": "Nouveau prix",
+  "tobacco-remove-rise": "Supprimer cette augmentation",
+  "tobacco-spread-rise": "Appliquer aux autres lignes",
+  "tobacco-spread-rise-hint": "Le même pourcentage, à la même date, sur les autres lignes de l'onglet.",
+  "tobacco-yearly-rise": "Ensuite, hausse supposée du prix, par an",
+  "tobacco-chart-title": "Ce que cela coûte au fil du temps",
+  "tobacco-chart-hint": "Les dépenses s'additionnent depuis le jour de l'étude, augmentations de prix et achat de départ compris.",
+  "tobacco-field-start": "Jour de l'étude",
+  "tobacco-open": "Ouvrir une étude…",
+  "tobacco-save": "Enregistrer l'étude…",
+  "tobacco-file-filter": "Étude tabac et vapotage",
+  "tobacco-replace-question": "Ouvrir cette étude remplacera ce qui est tapé dans la fenêtre. Continuer ?",
+  "appliance-period-year": "Par an",
+  "window-regular-title": "Mes dépenses régulières",
+  "regular-accounts-hint": "Cochez les comptes à étudier. Les virements entre vos comptes ne sont pas des dépenses : ils ne comptent pas.",
+  "regular-history": "Historique étudié",
+  "regular-history-hint": "Vingt-cinq mois permettent de voir passer deux fois une échéance annuelle.",
+  "regular-table-title": "Ce qui part tout seul",
+  "regular-table-hint": "Rangez chaque dépense : vous seul savez si vous pouvez vous en passer. Cliquez sur un nom pour voir ses paiements.",
+  "regular-column-name": "Dépense",
+  "regular-column-amount": "Montant",
+  "regular-column-family": "Famille",
+  "regular-column-choice": "Mon choix",
+  "regular-rhythm-weekly": "chaque semaine",
+  "regular-rhythm-monthly": "chaque mois",
+  "regular-rhythm-two-months": "tous les deux mois",
+  "regular-rhythm-quarterly": "chaque trimestre",
+  "regular-rhythm-half-yearly": "chaque semestre",
+  "regular-rhythm-yearly": "chaque année",
+  "regular-family-none": "À classer",
+  "regular-family-stop": "Je peux m'en passer",
+  "regular-family-cheaper": "Je peux payer moins cher",
+  "regular-family-fixed": "Je n'y peux rien à court terme",
+  "regular-stop": "J'arrête",
+  "regular-hoped": "Prix espéré",
+  "regular-hide": "Retirer de la liste",
+  "regular-restore-all": "Tout restaurer",
+  "regular-add": "Ajouter une dépense",
+  "regular-manual-name": "Nom de la dépense",
+  "regular-total": "Total",
+  "regular-chart-title": "Un an passé, un an à venir",
+  "regular-chart-hint": "À gauche, ce qui a réellement été payé, jour après jour. À droite, ce que coûterait l'année qui vient, sans et avec vos choix.",
+  "regular-show-study": "Revenir à toute l'étude",
+  "regular-file-filter": "Étude des dépenses régulières",
+  "regular-note": "Le coût d'une année part du dernier montant payé, ou des échéances de la dernière année quand le montant varie. Radinus ne modifie aucune opération.",
+  "regular-column-remove": "Retirer",
+  "regular-restore": "Restaurer",
+  "regular-bin-hint": "Retirer une ligne ne change rien dans vos comptes : elle quitte seulement cette étude.",
   "window-appliance-title": "Consommation d'un appareil électrique",
   "appliance-device-title": "L'appareil",
   "appliance-on-title": "Allumé",
@@ -2498,6 +2630,21 @@ function bridge({ startupError = null, needsConfirmation = true, plainQuestion =
             });
           case "close_sharing":
             window.__sharingClosed = (window.__sharingClosed ?? 0) + 1;
+            return Promise.resolve(null);
+          // « Rechercher des mises à jour » : la réponse est posée par le
+          // test avant l'ouverture de la page.
+          case "check_updates":
+            return window.__updateReport
+              ? Promise.resolve(window.__updateReport)
+              : Promise.reject("indisponible");
+          case "download_update":
+            if (window.__updateDownload === "wait") return new Promise(() => {});
+            return window.__updateDownload
+              ? Promise.reject(window.__updateDownload)
+              : Promise.resolve({ fileName: "Radinus_3.4.0_Windows-x64-setup.exe" });
+          case "cancel_update_download":
+          case "show_downloaded_update":
+          case "open_update_page":
             return Promise.resolve(null);
           case "ui_texts":
             return Promise.resolve({
@@ -4390,6 +4537,126 @@ function bridge({ startupError = null, needsConfirmation = true, plainQuestion =
               },
             });
           }
+          // F49 — tabac et vapotage (22/12/2026). Le faux pont compte
+          // grossièrement : dix cigarettes d'un paquet de vingt.
+          case "tobacco_compute": {
+            window.__tobaccoAsked = { ...args.study, scope: args.person };
+            const names = args.study.people.map((person, rank) => person.name || "Personne " + (rank + 1));
+            const people = names.length > 1 ? names.concat("Tout le foyer").map((name, rank) => ({ name, today: "2 190,00 €", goal: "0,00 €", gap: "2 190,00 €", total: rank === names.length })) : [];
+            const bad = args.study.lines.findIndex((line) => /^0([,.]0*)?$/.test(line.price));
+            if (bad >= 0) {
+              return Promise.resolve({ place: { kind: "line", rank: bad }, field: "price", message: "Un prix supérieur à zéro, s'il vous plaît.", written: null, names, sign: "€" });
+            }
+            const lines = args.study.lines.map((line) => {
+              const done = line.price !== "" && (line.lasts || line.count || line.goal_lasts) !== "";
+              return done ? { today: "2 190,00 € par an", goal: line.goal === "same" ? null : "0,00 € par an", rises: line.rises.filter((rise) => rise.from && rise.price).map((rise) => ({ from: rise.from, effect: "+76,50 € jusqu'au 31 décembre 2027." })) } : null;
+            });
+            const aimed = lines.some((line) => line && line.goal);
+            const periods = lines.some(Boolean)
+              ? [["Par jour", "6,00 €"], ["Par mois", "182,50 €"], ["Par an", "2 190,00 €"]].map(([label, today]) => ({ label, today, goal: aimed ? "0,00 €" : null, gap: aimed ? today : null }))
+              : [];
+            return Promise.resolve({ place: null, field: null, message: null, written: { lines, periods, gap_label: "Économie", people, rises: [], since: null, headline: "Au bout de 1 an, avec votre objectif : 2 190,00 € économisés.", chart: periods.length ? "<svg xmlns='http://www.w3.org/2000/svg' class='loan-chart loan-chart--line' viewBox='0 0 760 290'></svg>" : "", years: args.study.years + " ans", start: args.study.start || "2026-12-22", payback: args.study.people[0].device ? "Achat de départ de 50,00 € : remboursé par les économies le 02/01/2027." : null }, names, sign: "€" });
+          }
+          case "tobacco_spread_rise":
+            window.__tobaccoSpread = args;
+            return Promise.resolve([{ line: 1, rise: { from: args.study.lines[args.line].rises[args.rise].from, price: "11,98" } }]);
+          case "print_tobacco_report":
+            window.__tobaccoPrinted = args;
+            return Promise.resolve("Le rapport est prêt : /tmp/Tabac et vapotage.pdf");
+          case "export_tobacco":
+            window.__tobaccoExported = args;
+            return Promise.resolve("Exporté vers « Tabac et vapotage.xlsx »");
+          case "save_tobacco_study":
+            window.__tobaccoSaved = args;
+            return Promise.resolve("Étude enregistrée : Tabac et vapotage 2026-12-22.json");
+          case "load_tobacco_study":
+            return Promise.resolve({
+              study: {
+                people: [{ name: "Paul", device: "" }, { name: "Julie", device: "50,00" }],
+                lines: [
+                  { person: 0, kind: "rolling", price: "15,00", packaging: "pack", per_pack: "20", extras: "8,00", unit: "cigarettes-day", count: "", lasts: "4", goal: "pace", goal_count: "", goal_lasts: "8", rises: [{ from: "2027-03-01", price: "16,00" }] },
+                  { person: 1, kind: "coils", price: "3,00", packaging: "", per_pack: "", extras: "", unit: "", count: "", lasts: "15", goal: "same", goal_count: "", goal_lasts: "", rises: [] },
+                ],
+                tobacco_rise: "2", vaping_rise: "", start: "2026-11-01", years: 3,
+              },
+              message: "Étude ouverte : Foyer.json",
+            });
+          // F50 — mes dépenses régulières (22/12/2026). Trois dépenses, et des
+          // économies comptées grossièrement.
+          case "regular_choices":
+            return Promise.resolve({
+              accounts: [
+                { id: 1, label: "Compte courant", bank: "La Banque", balance: "1 200,00 €", ticked: true },
+                { id: 2, label: "Livret A", bank: "La Banque", balance: "6 000,00 €", ticked: false },
+              ],
+              histories: [[13, "13 mois"], [25, "25 mois"], [37, "37 mois"], [61, "61 mois"]],
+              history: 25,
+              sign: "€",
+            });
+          case "regular_compute": {
+            const study = JSON.parse(JSON.stringify(args.study));
+            window.__regularAsked = study;
+            const badHoped = study.choices.findIndex((c) => c.opinion.family === "cheaper" && /^0([,.]0*)?$/.test(c.opinion.hoped));
+            if (badHoped >= 0) {
+              return Promise.resolve({ invalid: { origin: "found", rank: badHoped, field: "hoped" }, message: "Un montant supérieur à zéro, s'il vous plaît.", written: null });
+            }
+            const known = [["ASSURANCE AUTO", 480, "480,00 €"], ["CANAL PLUS", 359.88, "29,99 €"], ["VIEUX JOURNAL", 0, "5,00 €"]];
+            const choices = study.accounts.length === 0 ? study.choices : known.map(([key]) => study.choices.find((c) => c.key === key) ?? {
+              key, account: "Compte courant", rhythm: "monthly", amount: 1, hidden: false, opinion: { family: "none", stop: false, hoped: "" },
+            });
+            const euros = (value) => value.toFixed(2).replace(".", ",") + " €";
+            const rows = study.accounts.length === 0 ? [] : known.flatMap(([key, yearly, amount], rank) => {
+              const { hidden, opinion } = choices[rank];
+              const stopped = key === "VIEUX JOURNAL";
+              const saving = opinion.family === "stop" && opinion.stop ? euros(yearly) : "";
+              return hidden ? [] : [{ origin: "found", rank, name: "PRLV " + key, detail: "Compte courant · chaque mois", amount, yearly: stopped ? "" : euros(yearly), saving, stopped, opinion }];
+            });
+            study.manuals.forEach((manual, rank) => manual.hidden || rows.push({ origin: "manual", rank, name: manual.name, detail: "ajoutée par vous", amount: manual.amount, yearly: "", saving: "", stopped: false, opinion: manual.opinion }));
+            const removed = [["found", choices], ["manual", study.manuals]].flatMap(([origin, all]) =>
+              all.flatMap((line, rank) => (line.hidden ? [{ origin, rank, name: line.name ?? "PRLV " + line.key, amount: "10,00 €", detail: "chaque mois" }] : [])));
+            const chosen = rows.find((row) => row.opinion.selected);
+            return Promise.resolve({
+              invalid: null,
+              message: null,
+              written: {
+                choices, rows,
+                tiles: ["Total", "Je peux m'en passer", "Je peux payer moins cher", "Je n'y peux rien à court terme"].map((label) => ({ label, yearly: "839,88 €", monthly: "69,99 € par mois" })),
+                total: "839,88 €",
+                total_saving: rows.some((row) => row.saving) ? "359,88 €" : "",
+                headline: "Avec vos choix : 29,99 € économisés par mois, 359,88 € par an.",
+                removed_label: "Lignes retirées : " + removed.length,
+                removed,
+                warning: study.accounts.length === 0 ? "Cochez au moins un compte." : null,
+                chart: rows.length ? "<svg xmlns='http://www.w3.org/2000/svg' class='loan-chart loan-chart--line' viewBox='0 0 760 290'></svg>" : "",
+                payments_title: chosen ? "Les paiements de « " + chosen.name + " »" : null,
+                payments: chosen && chosen.origin === "found" ? [{ day: "12/12/2026", amount: "29,99 €", label: chosen.name }] : [],
+              },
+            });
+          }
+          case "print_regular_report":
+            window.__regularPrinted = args;
+            return Promise.resolve("Le rapport est prêt.");
+          case "export_regular":
+            window.__regularExported = args;
+            return Promise.resolve("Exporté.");
+          case "save_regular_study":
+            window.__regularSaved = args;
+            return Promise.resolve("Étude enregistrée : Mes dépenses régulières.json");
+          case "load_regular_study":
+            return Promise.resolve({
+              study: {
+                accounts: [2], months: 37,
+                choices: [{ key: "CANAL PLUS", account: "Livret A", rhythm: "monthly", amount: 1, hidden: false, opinion: { family: "fixed", stop: false, hoped: "" } }],
+                manuals: [{ name: "Cantine", amount: "60,00", rhythm: "monthly", opinion: { family: "none", stop: false, hoped: "" } }],
+              },
+              message: "Étude ouverte : Foyer.json",
+            });
+          case "close_regular":
+            window.__regularClosed = true;
+            return Promise.resolve(null);
+          case "close_tobacco":
+            window.__tobaccoClosed = true;
+            return Promise.resolve(null);
           case "close_appliance_cost":
             window.__applianceClosed = true;
             return Promise.resolve(null);
@@ -4762,6 +5029,8 @@ async function openWindow(page, url, options) {
         "balance-analysis.html": "?accounts=1,2",
         "loan-simulation.html": "",
         "appliance-cost.html": "",
+        "tobacco.html": "",
+        "regular.html": "",
         "safety-cushion.html": "",
         "savings-goal.html": "",
         "spending-cut.html": "",
@@ -6436,6 +6705,46 @@ async function openWindow(page, url, options) {
         ([command, args]) =>
           command === "list_operations" && args.from === "1980-01-01" && args.to === "2070-12-31",
       ),
+    ),
+  );
+  await page.close();
+}
+
+{
+  // **Une date en cours de frappe n'est pas une période** (signalé par un
+  // utilisateur sous Windows, 08/12/2026). Le champ date de Chromium (WebView2)
+  // envoie `change` à chaque morceau modifié : valeur vide pour un jour effacé
+  // ou un mois « 30 », année absurde tant qu'elle n'est pas finie de taper.
+  // Relire à ces moments-là affichait « Les bornes de la période ne sont pas
+  // des dates valides » en rouge. Rien n'est relu tant que la date n'est pas
+  // complète, et rien de rouge ne s'affiche.
+  const page = await browser.newPage();
+  await openWindow(page, "http://localhost:4173/ui/windows/operations-list.html?account=1");
+  const reads = () =>
+    page.evaluate(() => window.__calls.filter(([command]) => command === "list_operations").length);
+  const typed = (value) =>
+    page.evaluate((text) => {
+      const field = document.getElementById("from");
+      field.value = text;
+      field.dispatchEvent(new Event("change"));
+    }, value);
+  const before = await reads();
+  for (const value of ["", "0002-12-01", "0020-12-01", "0202-12-01"]) {
+    await typed(value);
+  }
+  await page.waitForTimeout(150);
+  const after = await reads();
+  check("période : une date en cours de frappe ne relit pas", after === before, `${before} → ${after}`);
+  check(
+    "période : une date en cours de frappe n'affiche rien de rouge",
+    !(await page.evaluate(() => document.getElementById("info-bar").classList.contains("info-bar--alert"))),
+  );
+  await typed("2025-12-01");
+  await page.waitForTimeout(150);
+  check(
+    "période : la date complète, elle, relit",
+    await page.evaluate(() =>
+      window.__calls.some(([command, args]) => command === "list_operations" && args.from === "2025-12-01"),
     ),
   );
   await page.close();
@@ -14616,6 +14925,58 @@ async function openWindow(page, url, options) {
 
 // --- Phase 12 — le transfert entre deux comptes (F09) -------------------
 {
+  // **Les comptes sont relus, jamais gardés** (bug remonté par un utilisateur
+  // le 12/12/2026 : « j'ai créé un compte épargne, mais lorsque je veux faire
+  // un transfert, je ne le vois pas dans la liste »). Un compte qui naît après
+  // la construction de la fenêtre y paraît dès que `accounts-changed` arrive,
+  // le compte déjà choisi reste choisi, et la réouverture relit aussi.
+  const page = await browser.newPage();
+  await openWindow(page, "http://localhost:4173/ui/windows/transfer.html");
+  const labels = () =>
+    page.evaluate(() => [...document.querySelectorAll("#target option")].map((option) => option.textContent));
+  const before = await labels();
+  await page.selectOption("#source", "1");
+  await page.waitForTimeout(120);
+  await page.evaluate(() => {
+    const original = window.__TAURI_INTERNALS__.invoke;
+    window.__TAURI_INTERNALS__.invoke = (command, args, options) =>
+      command === "list_accounts"
+        ? original(command, args, options).then((rows) =>
+            rows.concat([{ ...rows[0], id: 99, label: "Compte épargne neuf" }]),
+          )
+        : original(command, args, options);
+    // Sans écoute, rien ne se passe : c'était le défaut.
+    window.__listeners["accounts-changed"]?.({ event: "accounts-changed", id: 1, payload: null });
+  });
+  await page.waitForTimeout(150);
+  const after = await labels();
+  check(
+    "virement : un compte créé après l'ouverture paraît dans la liste",
+    !before.includes("Compte épargne neuf") && after.includes("Compte épargne neuf"),
+    `${before.length} → ${after.length}`,
+  );
+  check(
+    "virement : le compte déjà choisi reste choisi",
+    (await page.inputValue("#source")) === "1",
+  );
+  // La réouverture relit les comptes elle aussi, et repart vierge.
+  await page.evaluate(() => {
+    window.__calls.length = 0;
+    window.__listeners["window-parameters:transfer"]({ event: "window-parameters:transfer", id: 2, payload: "" });
+  });
+  await page.waitForTimeout(150);
+  check(
+    "virement : la réouverture relit les comptes",
+    await page.evaluate(() => window.__calls.some(([command]) => command === "list_accounts")),
+  );
+  check(
+    "virement : la réouverture repart sans compte choisi",
+    (await page.inputValue("#source")) === "0" && (await labels()).includes("Compte épargne neuf"),
+  );
+  await page.close();
+}
+
+{
   const page = await browser.newPage();
   await openWindow(page, "http://localhost:4173/ui/windows/transfer.html");
   check(
@@ -16903,6 +17264,420 @@ async function openWindow(page, url, options) {
   await page.click("#close");
   await page.waitForTimeout(50);
   check("appareil : la porte masque la fenêtre", await page.evaluate(() => window.__applianceClosed === true));
+  await page.close();
+}
+
+// --- F49 : tabac et vapotage, les deux onglets (22/12/2026) --------------
+{
+  const page = await browser.newPage({ viewport: { width: 1180, height: 820 } });
+  const errors = await openWindow(page, "http://localhost:4173/ui/windows/tobacco.html");
+  await page.waitForTimeout(150);
+  const card = (rank) => page.locator("#lines-tobacco .tobacco__line").nth(rank);
+  const field = (rank, name) => card(rank).locator(`[data-field="${name}"]`);
+  const type = async (rank, name, text) => {
+    await field(rank, name).fill(text);
+    await field(rank, name).press("Enter");
+    await page.waitForTimeout(60);
+  };
+  check("tabac : la fenêtre s'ouvre sans une plainte", errors.length === 0, errors.join(" / "));
+  check(
+    "tabac : une ligne, aucun prix proposé, un paquet de vingt",
+    (await page.locator("#lines-tobacco .tobacco__line").count()) === 1 &&
+      (await field(0, "price").inputValue()) === "" &&
+      (await field(0, "count").inputValue()) === "" &&
+      (await field(0, "per_pack").inputValue()) === "20",
+  );
+  check(
+    "tabac : rien de tapé, une phrase et pas de tuile",
+    (await page.locator("#empty").isVisible()) && !(await page.locator("#tiles").isVisible()) &&
+      !(await page.locator("#notice").isVisible()),
+  );
+  check("tabac : la seule ligne ne se supprime pas", !(await card(0).locator("[data-remove]").isVisible()));
+
+  await field(0, "price").pressSequentially("1a2-");
+  check("tabac : le prix ne prend que des chiffres", (await field(0, "price").inputValue()) === "12");
+  await type(0, "price", "12");
+  await type(0, "count", "10");
+  const asked = await page.evaluate(() => window.__tobaccoAsked.lines[0]);
+  check(
+    "tabac : les champs partent tels qu'ils sont tapés",
+    asked.kind === "cigarettes" && asked.price === "12,00" && asked.count === "10" &&
+      asked.unit === "cigarettes-day" && asked.packaging === "pack" && asked.goal === "same",
+    JSON.stringify(asked),
+  );
+  check(
+    "tabac : trois tuiles, sans objectif tant qu'il n'y en a pas",
+    (await page.locator("#tiles .loan__tile-value").allTextContents()).join("|") === "6,00 €|182,50 €|2 190,00 €" &&
+      (await page.locator(".tobacco__row").count()) === 0 && !(await page.locator("#empty").isVisible()),
+  );
+  check("tabac : le coût est écrit sur la ligne", (await card(0).locator('[data-result="today"]').textContent()) === "2 190,00 € par an");
+
+  check("tabac : l'objectif chiffré est caché au départ", !(await field(0, "goal_count").isVisible()));
+  await field(0, "unit").selectOption("packs-week");
+  await field(0, "goal").selectOption("pace");
+  await page.waitForTimeout(80);
+  check(
+    "tabac : l'objectif se dit dans la même unité",
+    (await field(0, "goal_count").isVisible()) &&
+      (await card(0).locator("[data-goal-unit]").textContent()) === "paquets par semaine",
+  );
+  await field(0, "goal").selectOption("stop");
+  await page.waitForTimeout(80);
+  check(
+    "tabac : arrêter montre l'objectif et l'économie",
+    !(await field(0, "goal_count").isVisible()) &&
+      (await page.locator(".tobacco__row--gap").nth(2).textContent()) === "Économie2 190,00 €",
+  );
+
+  await page.click("#add-tobacco");
+  await page.waitForTimeout(80);
+  await field(1, "kind").selectOption("rolling");
+  await page.waitForTimeout(80);
+  check(
+    "tabac : le tabac à rouler a ses champs à lui",
+    (await field(1, "lasts").isVisible()) && (await field(1, "extras").isVisible()) &&
+      !(await field(1, "count").isVisible()) && !(await field(1, "per_pack").isVisible()) &&
+      !(await field(1, "packaging").isVisible()) && !(await field(1, "goal_lasts").isVisible()),
+  );
+  await type(1, "price", "0");
+  check(
+    "tabac : un prix nul est marqué sur sa ligne, et le résultat s'estompe",
+    (await field(1, "price").evaluate((node) => node.classList.contains("form__field--invalid"))) &&
+      (await page.locator("#notice").isVisible()) && (await page.locator(".loan--stale").count()) === 1,
+  );
+  await card(1).locator("[data-remove]").click();
+  await page.waitForTimeout(80);
+  check(
+    "tabac : une ligne se retire, le résultat revient",
+    (await page.locator("#lines-tobacco .tobacco__line").count()) === 1 && (await page.locator(".loan--stale").count()) === 0 &&
+      !(await page.locator("#notice").isVisible()),
+  );
+  // L'onglet Vapotage.
+  await page.click("#tab-vaping");
+  check(
+    "vapotage : deux lignes prêtes, le liquide et les résistances",
+    !(await page.locator("#pane-tobacco").isVisible()) &&
+      (await page.locator('#lines-vaping [data-field="kind"]').evaluateAll((all) => all.map((node) => node.value + node.options.length).join())) === "liquid2,coils2",
+  );
+  const liquid = (name) => page.locator("#lines-vaping .tobacco__line").first().locator(`[data-field="${name}"]`);
+  await liquid("price").fill("6");
+  await liquid("goal").selectOption("pace");
+  await liquid("goal_lasts").fill("6");
+  await page.locator("#devices input").fill("50");
+  await page.locator("#devices input").press("Enter");
+  await page.waitForTimeout(80);
+  const vaping = await page.evaluate(() => window.__tobaccoAsked);
+  check(
+    "vapotage : le liquide et l'achat de départ partent avec le tabac",
+    vaping.lines.length === 3 && vaping.lines[1].kind === "liquid" && vaping.lines[1].lasts === "" &&
+      vaping.lines[1].goal_lasts === "6" && vaping.people[0].device === "50",
+    JSON.stringify(vaping),
+  );
+  check(
+    "vapotage : le résultat commun reste sous l'onglet, et dit quand l'achat est remboursé",
+    (await page.locator("#tiles").isVisible()) && (await page.locator("#payback").textContent()).includes("02/01/2027"),
+  );
+  await page.click("#tab-tobacco");
+  // Le foyer.
+  check(
+    "foyer : seule, une personne n'a ni nom ni liste",
+    !(await page.locator("#people").isVisible()) && !(await field(0, "person").isVisible()) &&
+      !(await page.locator("#scope").isVisible()) && !(await page.locator("#people-result").isVisible()),
+  );
+  await page.click("#add-person");
+  await page.click("#add-person");
+  await page.locator("#people input").nth(0).fill("Paul");
+  await page.locator("#people input").nth(2).fill("Julie");
+  await page.locator("#people input").nth(2).press("Enter");
+  await page.waitForTimeout(80);
+  check(
+    "foyer : les noms sont dans la liste de chaque ligne et dans celle du résultat",
+    (await field(0, "person").locator("option").allTextContents()).join("|") === "Paul|Personne 2|Julie" &&
+      (await page.locator("#scope option").allTextContents()).join("|") === "Tout le foyer|Paul|Personne 2|Julie" &&
+      (await page.locator("#people-rows tr").count()) === 4,
+  );
+  await page.click("#add-tobacco");
+  await field(1, "person").selectOption("2");
+  await page.selectOption("#scope", "2");
+  await page.waitForTimeout(80);
+  check(
+    "foyer : la ligne part avec sa personne, le résultat avec la sienne",
+    await page.evaluate(() => window.__tobaccoAsked.lines[1].person === 2 && window.__tobaccoAsked.scope === 2),
+  );
+  await page.locator("#people button").nth(1).click();
+  await page.waitForTimeout(80);
+  check(
+    "foyer : une personne retirée, chacun garde ses lignes",
+    (await field(1, "person").inputValue()) === "1" &&
+      (await field(1, "person").locator("option:checked").textContent()) === "Julie" &&
+      (await page.inputValue("#scope")) === "" && (await page.locator("#devices input").count()) === 2,
+  );
+  await page.locator("#people button").nth(1).click();
+  await page.waitForTimeout(80);
+  check("foyer : retirer une personne retire ses lignes", (await page.locator("#lines-tobacco .tobacco__line").count()) === 1);
+  // Les augmentations de prix.
+  await card(0).locator("[data-add-rise]").click();
+  const rise = (rank) => card(rank).locator(".tobacco__rise");
+  await rise(0).locator('[data-rise="from"]').fill("2027-03-01");
+  await rise(0).locator('[data-rise="price"]').fill("12,5");
+  await rise(0).locator('[data-rise="price"]').press("Enter");
+  await page.waitForTimeout(80);
+  check(
+    "augmentation : elle part avec sa ligne, et son effet s'écrit à côté",
+    await page.evaluate(() => JSON.stringify(window.__tobaccoAsked.lines[0].rises).startsWith('[{"from":"2027-03-01","price":"12,5')) &&
+      (await rise(0).locator("[data-effect]").textContent()).startsWith("+76,50 €") &&
+      !(await rise(0).locator("[data-spread]").isVisible()),
+  );
+  await page.click("#add-tobacco");
+  await page.waitForTimeout(80);
+  await rise(0).locator("[data-spread]").click();
+  await page.waitForTimeout(80);
+  await rise(0).locator("[data-spread]").click();
+  await page.waitForTimeout(80);
+  check(
+    "augmentation : appliquée à l'autre ligne, une seule fois",
+    (await rise(1).count()) === 1 && (await rise(1).locator('[data-rise="price"]').inputValue()) === "11,98" &&
+      (await rise(1).locator('[data-rise="from"]').inputValue()) === "2027-03-01",
+  );
+  await rise(0).locator("[data-drop-rise]").click();
+  await page.fill("#rise-tobacco", "3");
+  await page.locator("#rise-tobacco").press("Enter");
+  await page.waitForTimeout(80);
+  check(
+    "augmentation : elle se retire, et la hausse par an part avec l'étude",
+    (await rise(0).count()) === 0 && (await page.evaluate(() => window.__tobaccoAsked.tobacco_rise === "3")),
+  );
+  // Le graphique.
+  await page.locator("#years").fill("5");
+  await page.waitForTimeout(80);
+  check(
+    "graphique : le dessin du noyau, sa phrase, le jour de l'étude et l'horizon",
+    (await page.locator("#chart svg").count()) === 1 && (await page.locator("#headline").textContent()).includes("économisés") &&
+      (await page.inputValue("#start")) === "2026-12-22" && (await page.locator("#years-text").textContent()) === "5 ans" &&
+      (await page.evaluate(() => window.__tobaccoAsked.years === 5 && window.__tobaccoAsked.start === "2026-12-22")),
+  );
+  check(
+    "tabac : aucun champ ne sort de sa colonne",
+    await page.evaluate(() =>
+      [...document.querySelectorAll(".tobacco__group")].every((group) =>
+        [...group.querySelectorAll(".form__field")].every(
+          (node) => node.getBoundingClientRect().right <= group.getBoundingClientRect().right + 1,
+        ),
+      ),
+    ),
+  );
+  check(
+    "tabac : rien ne déborde en largeur",
+    !(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)),
+  );
+  // L'étude en fichier.
+  await page.click("#save");
+  await page.waitForTimeout(80);
+  check(
+    "étude : elle s'enregistre sous son nom et sa date",
+    await page.evaluate(() => window.__saveAsked.defaultPath === "Tabac et vapotage 2026-12-22.json" && window.__tobaccoSaved.study.lines.length >= 3),
+  );
+  await page.click("#open");
+  await page.waitForTimeout(120);
+  check(
+    "étude : tout juste enregistrée, en ouvrir une autre ne demande rien, et tout revient",
+    (await page.locator("#people input").evaluateAll((all) => all.map((node) => node.value).join())) === "Paul,Julie" &&
+      (await field(0, "kind").inputValue()) === "rolling" && (await field(0, "goal_lasts").inputValue()) === "8" &&
+      (await rise(0).locator('[data-rise="price"]').inputValue()) === "16,00" &&
+      (await page.locator('#lines-vaping [data-field="person"]').inputValue()) === "1" &&
+      (await page.inputValue("#start")) === "2026-11-01" && (await page.inputValue("#years")) === "3" &&
+      (await page.locator("#devices input").nth(1).inputValue()) === "50,00" &&
+      (await page.locator("#info-bar").textContent()) === "Étude ouverte : Foyer.json",
+  );
+  await page.selectOption("#scope", "1");
+  await page.click("#pdf");
+  await page.click("#excel");
+  await page.waitForTimeout(80);
+  check(
+    "étude : le PDF et Excel portent sur la personne regardée",
+    await page.evaluate(() => window.__tobaccoPrinted.person === 1 && window.__tobaccoExported.person === 1 && window.__tobaccoExported.path.endsWith("2026-11-01.xlsx")),
+  );
+  await type(0, "price", "17");
+  await page.click("#close");
+  await page.waitForTimeout(80);
+  check(
+    "étude : modifiée, la porte pose sa question",
+    (await page.getByText("Enregistrer et sortir").count()) > 0 && !(await page.evaluate(() => window.__tobaccoClosed === true)),
+  );
+  await page.getByText("Abandonner et sortir").click();
+  await page.waitForTimeout(120);
+  check(
+    "étude : abandonnée, la fenêtre part vierge",
+    (await page.evaluate(() => window.__tobaccoClosed === true)) && (await field(0, "price").inputValue()) === "" &&
+      (await page.locator("#people input").count()) === 1 && !(await page.locator("#tiles").isVisible()),
+  );
+  await page.evaluate(() => (window.__tobaccoClosed = false));
+  await page.click("#close");
+  await page.waitForTimeout(80);
+  check("étude : vierge, la porte ne demande rien", await page.evaluate(() => window.__tobaccoClosed === true));
+  await page.close();
+}
+
+// --- F50 : mes dépenses régulières (22/12/2026) --------------------------
+{
+  const page = await browser.newPage({ viewport: { width: 1380, height: 940 } });
+  const errors = await openWindow(page, "http://localhost:4173/ui/windows/regular.html");
+  await page.waitForTimeout(200);
+  const row = (rank, origin = "found") => page.locator(`tr[data-origin="${origin}"][data-rank="${rank}"]`);
+  const asked = () => page.evaluate(() => window.__regularAsked);
+  check("dépenses : la fenêtre s'ouvre sans une plainte", errors.length === 0, errors.join(" / "));
+  check(
+    "dépenses : le compte de dépense est coché, le livret non, sur vingt-cinq mois",
+    JSON.stringify(await asked()) === JSON.stringify({ accounts: [1], months: 25, choices: [], manuals: [] }),
+  );
+  check(
+    "dépenses : trois lignes à classer, sans rien à décider encore",
+    (await page.locator("#rows tr").count()) === 3 && (await row(1).locator('[data-field="family"]').inputValue()) === "none" &&
+      (await row(1).locator('[data-field="stop"]').count()) === 0 && (await page.locator("#tiles .loan__tile").count()) === 4,
+  );
+  check(
+    "dépenses : une dépense arrêtée est grisée et ne se classe pas",
+    (await row(2).locator("select").count()) === 0 && (await row(2).evaluate((node) => node.className)) === "regular__stopped",
+  );
+  await row(1).locator('[data-field="family"]').selectOption("stop");
+  await page.waitForTimeout(80);
+  await row(1).locator('[data-field="stop"]').check();
+  await page.waitForTimeout(80);
+  check(
+    "dépenses : on range, on coche « J'arrête », et l'économie s'écrit",
+    (await row(1).locator(".regular__saving").textContent()) === "359,88 €" && (await page.locator("#total-saving").textContent()) === "359,88 €" &&
+      (await asked()).choices[1].opinion.stop === true,
+  );
+  await row(0).locator('[data-field="family"]').selectOption("cheaper");
+  await page.waitForTimeout(80);
+  const hoped = row(0).locator('[data-field="hoped"]');
+  await hoped.pressSequentially("4a0-0");
+  check("dépenses : le prix espéré ne prend que des chiffres", (await hoped.inputValue()) === "400");
+  await hoped.fill("0");
+  await hoped.press("Enter");
+  await page.waitForTimeout(80);
+  check(
+    "dépenses : un prix nul est marqué sur sa ligne",
+    (await hoped.evaluate((node) => node.classList.contains("form__field--invalid"))) && (await page.locator("#notice").isVisible()),
+  );
+  await hoped.fill("400");
+  await hoped.press("Enter");
+  await page.waitForTimeout(80);
+  check("dépenses : corrigé, il part tel qu'il est tapé", (await asked()).choices[0].opinion.hoped.startsWith("400") && !(await page.locator("#notice").isVisible()));
+
+  check(
+    "dépenses : la colonne de la croix a son titre, et la corbeille vide est grisée",
+    (await page.locator("thead th.regular__remove").textContent()) === "Retirer" && (await page.locator("#bin").isDisabled()) &&
+      (await page.locator("#bin").isVisible()) && (await row(0).locator(".regular__cross").evaluate((node) => node.getBoundingClientRect().width)) >= 28,
+  );
+  await row(0).locator(".regular__cross").click();
+  await row(1).locator(".regular__cross").click();
+  await page.waitForTimeout(80);
+  check(
+    "dépenses : deux lignes retirées vont à la corbeille",
+    (await page.locator("#rows tr").count()) === 1 && (await page.locator("#bin-label").textContent()) === "Lignes retirées : 2" &&
+      !(await page.locator("#removed-part").isVisible()),
+  );
+  await page.click("#bin");
+  check("dépenses : la corbeille s'ouvre sur ses lignes", (await page.locator("#removed tr").count()) === 2 && (await page.locator("#removed-part").isVisible()));
+  await page.locator("#removed tr").first().getByText("Restaurer").click();
+  await page.waitForTimeout(80);
+  check(
+    "dépenses : une seule revient, avec son avis",
+    (await page.locator("#removed tr").count()) === 1 && (await row(0).locator('[data-field="hoped"]').inputValue()).startsWith("400"),
+  );
+  await page.click("#restore-all");
+  await page.waitForTimeout(80);
+  check(
+    "dépenses : tout restaurer vide et referme la corbeille",
+    (await page.locator("#rows tr").count()) === 3 && (await page.locator("#bin").isDisabled()) && !(await page.locator("#removed-part").isVisible()),
+  );
+
+  await page.click("#add");
+  await page.waitForTimeout(80);
+  await row(0, "manual").locator(".regular__cross").click();
+  await page.waitForTimeout(80);
+  check("dépenses : un ajout encore vide ne va pas à la corbeille", (await asked()).manuals.length === 0 && (await page.locator("#bin").isDisabled()));
+  await page.click("#add");
+  await page.waitForTimeout(80);
+  await row(0, "manual").locator('[data-field="name"]').fill("Femme de ménage");
+  await row(0, "manual").locator('[data-field="amount"]').fill("50");
+  await row(0, "manual").locator('[data-field="amount"]').press("Enter");
+  await row(0, "manual").locator('[data-field="rhythm"]').selectOption("weekly");
+  await page.waitForTimeout(80);
+  const added = (await asked()).manuals[0];
+  check("dépenses : on en ajoute une soi-même", added.name === "Femme de ménage" && added.amount.startsWith("50") && added.rhythm === "weekly", JSON.stringify(added));
+  await row(0, "manual").locator(".regular__cross").click();
+  await page.waitForTimeout(80);
+  await page.click("#bin");
+  await page.locator("#removed tr").first().getByText("Restaurer").click();
+  await page.waitForTimeout(80);
+  check("dépenses : un ajout rempli revient de la corbeille", (await row(0, "manual").locator('[data-field="name"]').inputValue()) === "Femme de ménage");
+  await page.locator('#accounts input').first().uncheck();
+  await page.waitForTimeout(80);
+  check("dépenses : aucun compte, la fenêtre le dit", (await page.locator("#warning").textContent()) === "Cochez au moins un compte.");
+  await page.locator('#accounts input').first().check();
+  await page.waitForTimeout(80);
+  check("dépenses : recoché, les avis sont toujours là", (await row(1).locator('[data-field="stop"]').isChecked()));
+  check(
+    "dépenses : la phrase et le graphique de toute l'étude",
+    (await page.locator("#headline").textContent()).startsWith("Avec vos choix") && (await page.locator("#chart svg").count()) === 1 &&
+      !(await page.locator("#payments-part").isVisible()),
+  );
+  await row(1).locator(".regular__pick").click();
+  await page.waitForTimeout(80);
+  check(
+    "dépenses : un clic sur un nom montre ses paiements",
+    (await page.locator("#payments-title").textContent()) === "Les paiements de « PRLV CANAL PLUS »" && (await page.locator("#payments tr").count()) === 1 &&
+      (await asked()).choices.filter((choice) => choice.opinion.selected).length === 1,
+  );
+  await row(0).locator(".regular__pick").click();
+  await page.waitForTimeout(80);
+  check("dépenses : une seule dépense choisie à la fois", (await page.locator("#payments-title").textContent()).includes("ASSURANCE"));
+  await page.click("#show-study");
+  await page.waitForTimeout(80);
+  check("dépenses : on revient à toute l'étude", !(await page.locator("#payments-part").isVisible()));
+  check(
+    "dépenses : la famille se lit en entier dans sa liste",
+    (await row(0).locator('[data-field="family"]').evaluate((node) => node.getBoundingClientRect().width)) > 200 &&
+      (await page.evaluate(() => document.querySelector(".regular__table").scrollWidth <= document.querySelector(".regular__table").parentElement.clientWidth)),
+  );
+  check(
+    "dépenses : rien ne déborde en largeur",
+    !(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)),
+  );
+  await page.click("#close");
+  await page.waitForTimeout(80);
+  check(
+    "dépenses : pas enregistrée, la porte pose sa question",
+    (await page.getByText("Enregistrer et sortir").count()) > 0 && !(await page.evaluate(() => window.__regularClosed === true)),
+  );
+  await page.getByText("Rester", { exact: true }).click();
+  await page.click("#save");
+  await page.waitForTimeout(80);
+  check(
+    "dépenses : l'étude s'enregistre sous son nom et sa date",
+    await page.evaluate(() => /^Mes dépenses régulières \d{4}-\d\d-\d\d\.json$/.test(window.__saveAsked.defaultPath) && window.__regularSaved.study.manuals.length === 1),
+  );
+  await page.click("#pdf");
+  await page.click("#excel");
+  await page.waitForTimeout(80);
+  check("dépenses : le PDF et Excel reçoivent l'étude", await page.evaluate(() => window.__regularPrinted.study.choices.length === 3 && window.__regularExported.path.endsWith(".xlsx")));
+  await page.click("#open");
+  await page.waitForTimeout(120);
+  check(
+    "dépenses : enregistrée, en ouvrir une autre ne demande rien, et tout revient",
+    (await page.locator("#accounts input").nth(1).isChecked()) && !(await page.locator("#accounts input").nth(0).isChecked()) &&
+      (await page.inputValue("#history")) === "37" && (await row(1).locator('[data-field="family"]').inputValue()) === "fixed" &&
+      (await row(0, "manual").locator('[data-field="name"]').inputValue()) === "Cantine" &&
+      (await page.locator("#info-bar").textContent()) === "Étude ouverte : Foyer.json",
+  );
+  await page.click("#close");
+  await page.waitForTimeout(80);
+  check(
+    "dépenses : rien de changé, la porte masque la fenêtre et oublie l'étude",
+    (await page.evaluate(() => window.__regularClosed === true)) && (await page.locator('tr[data-origin="manual"]').count()) === 0,
+  );
   await page.close();
 }
 
@@ -19484,6 +20259,150 @@ for (const [window, size] of [
   check("licence : rien ne déborde en largeur", !spills.wide);
   check("licence : rien ne déborde en hauteur", !spills.tall);
   await page.close();
+}
+
+// --- « Rechercher des mises à jour » (P-83) ------------------------------
+{
+  const base = {
+    status: "ready",
+    current: "3.3.1",
+    verdict: "newer",
+    latest: "3.4.0",
+    avoided: false,
+    recommended: null,
+    download: { key: "WIN-SETUP", version: "3.4.0", size: 8452096 },
+    portable: false,
+    information: null,
+    page: "https://www.radinus.fr/telechargement/",
+    rows: [
+      { key: "WIN-SETUP", version: "3.4.0", size: 8452096, date: "2026-12-22", mine: true, downloadable: true },
+      { key: "MAC-UNIV", version: "3.4.0", size: 21000000, date: "2026-12-22", mine: false, downloadable: true },
+    ],
+    system: "WIN-SETUP",
+  };
+  const opened = async (answer, download = null) => {
+    const page = await browser.newPage();
+    await page.setViewportSize({ width: 760, height: 680 });
+    await page.addInitScript(
+      ([report, outcome]) => {
+        window.__updateReport = report;
+        window.__updateDownload = outcome;
+      },
+      [answer, download],
+    );
+    const errors = await openWindow(page, "http://localhost:4173/ui/windows/updates.html");
+    return { page, errors };
+  };
+  const said = (page, id) => page.textContent(`#${id}`);
+  const visible = (page, id) => page.isVisible(`#${id}`);
+  const asked = (page, name) =>
+    page.evaluate((command) => window.__calls.filter(([c]) => c === command).length, name);
+
+  {
+    const { page, errors } = await opened(base);
+    check("mises à jour : la fenêtre s'ouvre sans une plainte", errors.length === 0, errors.join(" | "));
+    check("mises à jour : une seule recherche à l'ouverture", (await asked(page, "check_updates")) === 1);
+    check("mises à jour : la version installée", (await said(page, "installed")) === "3.3.1");
+    check("mises à jour : la version publiée", (await said(page, "published")) === "3.4.0");
+    check("mises à jour : le verdict", (await said(page, "verdict")).includes("nouvelle version"));
+    check("mises à jour : télécharger avec sa taille", /8[.,]5/.test(await said(page, "download")));
+    check("mises à jour : le tableau des fichiers", (await page.$$("#rows tr")).length === 2);
+    check("mises à jour : le nôtre est désigné", (await said(page, "rows")).includes("votre système"));
+    check("mises à jour : le processeur a sa colonne", (await said(page, "rows")).includes("Apple Silicon + Intel") && (await said(page, "column-architecture")) === "Architecture");
+    check("mises à jour : pas d'avertissement", !(await visible(page, "warning")));
+    await page.click("#download");
+    await page.waitForTimeout(100);
+    check("mises à jour : on rappelle de sauvegarder", (await page.textContent(".dialog__question")).includes("sauvegarder"));
+    await page.click(".dialog .dialog__button:not(.dialog__button--primary)");
+    check("mises à jour : « Non » ne télécharge rien", (await asked(page, "download_update")) === 0);
+    await page.click("#download");
+    await page.click(".dialog .dialog__button--primary");
+    await page.waitForTimeout(100);
+    check("mises à jour : « Oui » télécharge", (await asked(page, "download_update")) === 1);
+    check("mises à jour : le fichier vérifié est annoncé", (await said(page, "download-status")).includes("vérifié"));
+    await page.click("#show-file");
+    check("mises à jour : et il se montre", (await asked(page, "show_downloaded_update")) === 1);
+    await page.click("#page");
+    check("mises à jour : la page s'ouvre", (await asked(page, "open_update_page")) === 1);
+    await page.close();
+  }
+  {
+    const { page } = await opened({ ...base, verdict: "current", latest: "3.4.0", download: null });
+    check("mises à jour : un bouton par ligne, même à jour", (await page.$$("#rows button")).length === 2);
+    await page.click("#rows tr:nth-child(2) button");
+    await page.click(".dialog .dialog__button--primary");
+    await page.waitForTimeout(100);
+    check(
+      "mises à jour : la ligne télécharge le fichier de cette ligne",
+      await page.evaluate(() => window.__calls.some(([c, a]) => c === "download_update" && a.key === "MAC-UNIV")),
+    );
+    await page.close();
+  }
+  {
+    const { page } = await opened(base, "corrupt");
+    await page.click("#download");
+    await page.click(".dialog .dialog__button--primary");
+    await page.waitForTimeout(100);
+    check("mises à jour : un fichier faux est dit supprimé", (await said(page, "download-status")).includes("supprimé"));
+    check("mises à jour : et l'on peut réessayer", await visible(page, "download"));
+    await page.close();
+  }
+  {
+    const { page } = await opened(base, "wait");
+    await page.click("#download");
+    await page.click(".dialog .dialog__button--primary");
+    await page.waitForTimeout(100);
+    await page.evaluate(() => window.__listeners["update-progress"]?.({ payload: 40 }));
+    await page.click("#cancel");
+    check("mises à jour : annuler arrête le téléchargement", (await asked(page, "cancel_update_download")) === 1);
+    check("mises à jour : et le dit", (await said(page, "download-status")).includes("annulé"));
+    await page.close();
+  }
+  {
+    const { page } = await opened({ ...base, verdict: "current", latest: "3.3.1", download: null });
+    check("mises à jour : à jour", (await said(page, "verdict")) === "Radinus est à jour.");
+    check("mises à jour : rien à télécharger", !(await visible(page, "download")) && !(await visible(page, "page")));
+    await page.close();
+  }
+  {
+    const { page } = await opened({ ...base, verdict: "no-build", latest: null, download: null, rows: [] });
+    check("mises à jour : rien pour ce système", (await said(page, "verdict")).includes("Aucune version"));
+    check("mises à jour : la page reste offerte", await visible(page, "page"));
+    check("mises à jour : pas de tableau vide", !(await visible(page, "published-list")));
+    await page.close();
+  }
+  {
+    const { page } = await opened({ ...base, verdict: "current", avoided: true, recommended: "3.3.0", download: null, information: "<b>Bonjour</b>" });
+    check("mises à jour : la version à éviter est signalée", await visible(page, "warning"));
+    check("mises à jour : la version conseillée est dite", (await said(page, "recommended")) === "3.3.0");
+    check("mises à jour : le message reste du texte", (await said(page, "message-text")) === "<b>Bonjour</b>" && (await page.$$("#message-text b")).length === 0);
+    await page.close();
+  }
+  {
+    const { page } = await opened({
+      ...base,
+      avoided: true,
+      rows: [{ key: "LIN-ARM-DEB", version: "3.4.0", size: 8452096, date: "2026-12-22", mine: false, downloadable: true }],
+    });
+    check("mises à jour : avertissement sans version conseillée", (await visible(page, "warning")) && !(await visible(page, "recommended-line")));
+    check("mises à jour : les fichiers ARM sont nommés", (await said(page, "rows")).includes("Linux (.deb)ARM64"));
+    await page.close();
+  }
+  {
+    const { page } = await opened({ ...base, portable: true, download: null });
+    check("mises à jour : le mode portable renvoie à la page", (await visible(page, "portable")) && (await visible(page, "page")) && !(await visible(page, "download")));
+    await page.close();
+  }
+  {
+    const { page } = await opened(null);
+    check("mises à jour : indisponible", (await said(page, "verdict")).includes("n'est pas disponible"));
+    check("mises à jour : on peut réessayer", await visible(page, "retry"));
+    await page.evaluate((report) => (window.__updateReport = report), base);
+    await page.click("#retry");
+    await page.waitForTimeout(100);
+    check("mises à jour : réessayer redemande", (await asked(page, "check_updates")) === 2 && (await visible(page, "download")));
+    await page.close();
+  }
 }
 
 await browser.close();

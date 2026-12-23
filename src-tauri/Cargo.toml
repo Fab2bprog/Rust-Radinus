@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "Radinus 3.3.0 — personal finance manager. Tauri controller (thin bridge, no business logic — see 08_ARCHITECTURE.md §2.2)."
+description = "Radinus 3.4.0 — personal finance manager. Tauri controller (thin bridge, no business logic — see 08_ARCHITECTURE.md §2.2)."
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
@@ -29,3 +29,9 @@ tauri-plugin-dialog = "2.7.2"
 # Windows, le dossier normalisé de freedesktop sous Linux. Licence MIT,
 # autorisée par Fabrice le 01/08/2026.
 trash = "5.2"
+# Le seul appel réseau de Radinus : « Rechercher des mises à jour », à la
+# demande de l'utilisateur. La bibliothèque de sécurité est celle du système
+# (native-tls : Windows, macOS, OpenSSL déjà présent sous Linux) et les
+# certificats sont ceux du système. Licences MIT / Apache-2.0. Autorisée par
+# Fabrice le 22/12/2026.
+ureq = { version = "3", default-features = false, features = ["native-tls-no-default"] }

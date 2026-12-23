@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/ui/windows/window.css" />
+    <title>Tabac et vapotage</title>
+    <script type="module" src="/ui/windows/tobacco.ts" defer></script>
+  </head>
+
+  <body>
+    <!-- F49 — « Tabac et vapotage » (Fabrice, 22/12/2026, P-84).
+
+         Deux onglets, Tabac et Vapotage. Chaque ligne est un produit, avec son
+         prix, ce que la personne consomme aujourd'hui et son objectif, côte à
+         côte. Dessous, **commun aux onglets**, ce que cela coûte par jour, par
+         mois et par an : sans quoi l'onglet Tabac annoncerait une économie sans
+         compter ce que coûte le vapotage. -->
+    <div class="window window--loan">
+      <main class="window__content loan tobacco">
+        <!-- Le foyer, commun aux deux onglets : seule, une personne n'a pas de
+             nom à donner, il ne reste que le bouton. En face, les fichiers. -->
+        <div class="tobacco__top">
+          <section class="tobacco__household">
+            <strong class="loan__label" id="household-title" data-text="tobacco-household"></strong>
+            <span class="tobacco__people" id="people"></span>
+            <button class="appliance__reset" id="add-person" type="button" data-text="tobacco-add-person"></button>
+          </section>
+          <section class="tobacco__files">
+            <button class="holiday__file" id="open" type="button" data-text="tobacco-open"></button>
+            <button class="holiday__file" id="save" type="button" data-text="tobacco-save"></button>
+            <button class="loan__pdf" id="pdf" type="button">
+              <img src="/ui/assets/icons/pdf.png" alt="" />
+              <span data-text="holiday-pdf"></span>
+            </button>
+            <button class="holiday__file" id="excel" type="button" data-text="holiday-excel"></button>
+          </section>
+        </div>
+
+        <nav class="loan__tabs" role="tablist">
+          <button class="loan__tab" id="tab-tobacco" role="tab" type="button" aria-selected="true" data-text="tobacco-tab-tobacco"></button>
+          <button class="loan__tab" id="tab-vaping" role="tab" type="button" aria-selected="false" data-text="tobacco-tab-vaping"></button>
+        </nav>
+
+        <section class="loan__pane" id="pane-tobacco" role="tabpanel">
+          <div class="tobacco__lines" id="lines-tobacco"></div>
+          <div class="tobacco__under">
+            <button class="appliance__reset" id="add-tobacco" type="button" data-text="tobacco-add-line"></button>
+            <label class="tobacco__yearly">
+              <span data-text="tobacco-yearly-rise"></span>
+              <span class="loan__input">
+                <input class="form__field" id="rise-tobacco" inputmode="decimal" autocomplete="off" />
+                <span class="loan__unit">%</span>
+              </span>
+            </label>
+          </div>
+        </section>
+
+        <section class="loan__pane" id="pane-vaping" role="tabpanel" hidden>
+          <p class="appliance__hint" data-text="tobacco-vaping-hint"></p>
+          <div class="tobacco__lines" id="lines-vaping"></div>
+          <div class="tobacco__under">
+            <button class="appliance__reset" id="add-vaping" type="button" data-text="tobacco-add-line"></button>
+            <label class="tobacco__yearly">
+              <span data-text="tobacco-yearly-rise"></span>
+              <span class="loan__input">
+                <input class="form__field" id="rise-vaping" inputmode="decimal" autocomplete="off" />
+                <span class="loan__unit">%</span>
+              </span>
+            </label>
+          </div>
+          <!-- L'achat de départ : la cigarette électronique elle-même. -->
+          <article class="loan__card">
+            <h2 class="loan__card-title" data-text="tobacco-device-title"></h2>
+            <div class="loan__row" id="devices"></div>
+            <p class="appliance__hint" data-text="tobacco-device-hint"></p>
+          </article>
+        </section>
+
+        <p class="loan__notice" id="notice" hidden></p>
+        <p class="appliance__standby" id="empty" data-text="tobacco-empty"></p>
+        <label class="tobacco__scope" id="scope-line" data-several>
+          <span class="loan__label" data-text="tobacco-field-scope"></span>
+          <select class="form__field" id="scope"></select>
+        </label>
+        <div class="loan__tiles appliance__tiles" id="tiles" hidden></div>
+        <div class="tobacco__sentences" id="rises-result"></div>
+        <p class="appliance__standby" id="payback" hidden></p>
+        <article class="loan__card" id="people-result" hidden>
+          <h2 class="loan__card-title" data-text="tobacco-people-title"></h2>
+          <table class="appliance__detail">
+            <thead>
+              <tr>
+                <th data-text="tobacco-field-person"></th>
+                <th class="appliance__number" data-text="tobacco-today-title"></th>
+                <th class="appliance__number" data-text="tobacco-goal-title"></th>
+                <th class="appliance__number" data-text="tobacco-saving"></th>
+              </tr>
+            </thead>
+            <tbody id="people-rows"></tbody>
+          </table>
+        </article>
+        <article class="loan__card" id="chart-card" hidden>
+          <h2 class="loan__card-title" data-text="tobacco-chart-title"></h2>
+          <p class="tobacco__headline" id="headline"></p>
+          <p class="tobacco__since" id="since" hidden></p>
+          <div class="tobacco__settings">
+            <label class="loan__field">
+              <span class="loan__label" data-text="tobacco-field-start"></span>
+              <input class="form__field tobacco__date" id="start" type="date" />
+            </label>
+            <label class="loan__field tobacco__horizon">
+              <span class="loan__label"><span data-text="cut-horizon-label"></span> : <strong id="years-text"></strong></span>
+              <input type="range" class="loan__range" id="years" min="1" max="10" step="1" value="1" />
+            </label>
+          </div>
+          <div class="loan__chart" id="chart"></div>
+          <p class="appliance__hint" data-text="tobacco-chart-hint"></p>
+        </article>
+        <footer class="appliance__notes">
+          <p data-text="tobacco-note"></p>
+        </footer>
+      </main>
+
+      <aside class="panel">
+        <span class="panel__spacer"></span>
+        <button class="panel__button" id="close" type="button">
+          <img src="/ui/assets/icons/zone_exit.png" alt="" />
+        </button>
+      </aside>
+
+      <footer class="info-bar" id="info-bar"></footer>
+    </div>
+
+    <!-- Une ligne. `data-only` : ce qui n'a de sens que pour ce produit. -->
+    <template id="line">
+      <article class="loan__card tobacco__line">
+        <section class="tobacco__group">
+          <div class="loan__row">
+            <label class="loan__field" data-several>
+              <span class="loan__label" data-text="tobacco-field-person"></span>
+              <select class="form__field" data-field="person"></select>
+            </label>
+            <label class="loan__field loan__field--kind">
+              <span class="loan__label" data-text="tobacco-field-kind"></span>
+              <select class="form__field" data-field="kind">
+                <option value="cigarettes" data-text="tobacco-kind-cigarettes"></option>
+                <option value="rolling" data-text="tobacco-kind-rolling"></option>
+                <option value="liquid" data-text="tobacco-kind-liquid"></option>
+                <option value="coils" data-text="tobacco-kind-coils"></option>
+              </select>
+            </label>
+          </div>
+          <div class="loan__row">
+            <label class="loan__field">
+              <span class="loan__label" data-text="tobacco-field-price"></span>
+              <span class="loan__input">
+                <input class="form__field" data-field="price" />
+                <span class="loan__unit" data-sign></span>
+              </span>
+            </label>
+            <label class="loan__field tobacco__packaging" data-only="cigarettes">
+              <span class="loan__label" data-text="tobacco-field-packaging"></span>
+              <select class="form__field" data-field="packaging">
+                <option value="pack" data-text="tobacco-packaging-pack"></option>
+                <option value="carton" data-text="tobacco-packaging-carton"></option>
+              </select>
+            </label>
+            <label class="loan__field" data-only="cigarettes">
+              <span class="loan__label" data-text="tobacco-field-per-pack"></span>
+              <input class="form__field" data-field="per_pack" value="20" placeholder="20" />
+            </label>
+            <label class="loan__field" data-only="rolling">
+              <span class="loan__label" data-text="tobacco-field-extras"></span>
+              <span class="loan__input">
+                <input class="form__field" data-field="extras" />
+                <span class="loan__unit" data-sign></span>
+              </span>
+            </label>
+          </div>
+        </section>
+
+        <section class="tobacco__group">
+          <h3 class="appliance__group-title" data-text="tobacco-today-title"></h3>
+          <div class="loan__row">
+            <label class="loan__field" data-only="cigarettes">
+              <span class="loan__label" data-text="tobacco-field-count"></span>
+              <span class="loan__input">
+                <input class="form__field" data-field="count" />
+                <select class="form__field tobacco__unit" data-field="unit">
+                  <option value="cigarettes-day" data-text="tobacco-unit-cigarettes-day"></option>
+                  <option value="packs-day" data-text="tobacco-unit-packs-day"></option>
+                  <option value="cigarettes-week" data-text="tobacco-unit-cigarettes-week"></option>
+                  <option value="packs-week" data-text="tobacco-unit-packs-week"></option>
+                </select>
+              </span>
+            </label>
+            <label class="loan__field" data-only="rolling liquid coils">
+              <span class="loan__label" data-only="rolling" data-text="tobacco-field-lasts"></span>
+              <span class="loan__label" data-only="liquid coils" data-text="tobacco-field-duration"></span>
+              <span class="loan__input">
+                <input class="form__field" data-field="lasts" />
+                <span class="loan__unit" data-text="tobacco-unit-days"></span>
+              </span>
+            </label>
+          </div>
+          <p class="tobacco__cost" data-result="today"></p>
+        </section>
+
+        <section class="tobacco__group">
+          <h3 class="appliance__group-title appliance__group-title--standby" data-text="tobacco-goal-title"></h3>
+          <div class="loan__row">
+            <label class="loan__field tobacco__goal">
+              <span class="loan__label" data-text="tobacco-field-goal"></span>
+              <select class="form__field" data-field="goal">
+                <option value="same" data-text="tobacco-goal-same"></option>
+                <option value="stop" data-text="tobacco-goal-stop"></option>
+                <option value="pace" data-text="tobacco-goal-pace"></option>
+              </select>
+            </label>
+            <label class="loan__field" data-only="cigarettes" data-pace>
+              <span class="loan__label" data-text="tobacco-field-count"></span>
+              <span class="loan__input">
+                <input class="form__field" data-field="goal_count" />
+                <span class="loan__unit" data-goal-unit></span>
+              </span>
+            </label>
+            <label class="loan__field" data-only="rolling liquid coils" data-pace>
+              <span class="loan__label" data-only="rolling" data-text="tobacco-field-lasts"></span>
+              <span class="loan__label" data-only="liquid coils" data-text="tobacco-field-duration"></span>
+              <span class="loan__input">
+                <input class="form__field" data-field="goal_lasts" />
+                <span class="loan__unit" data-text="tobacco-unit-days"></span>
+              </span>
+            </label>
+          </div>
+          <p class="tobacco__cost" data-result="goal"></p>
+        </section>
+
+        <section class="tobacco__rises">
+          <div data-rises></div>
+          <button class="tobacco__link" type="button" data-add-rise data-text="tobacco-add-rise"></button>
+        </section>
+
+        <button class="tobacco__remove" type="button" data-remove>×</button>
+      </article>
+    </template>
+
+    <!-- Une augmentation de prix, sous sa ligne. -->
+    <template id="rise">
+      <div class="tobacco__rise">
+        <label class="loan__field">
+          <span class="loan__label" data-text="tobacco-field-from"></span>
+          <input class="form__field tobacco__date" data-rise="from" type="date" />
+        </label>
+        <label class="loan__field">
+          <span class="loan__label" data-text="tobacco-field-new-price"></span>
+          <span class="loan__input">
+            <input class="form__field" data-rise="price" />
+            <span class="loan__unit" data-sign></span>
+          </span>
+        </label>
+        <p class="tobacco__effect" data-effect></p>
+        <button class="tobacco__link" type="button" data-spread data-text="tobacco-spread-rise"></button>
+        <button class="tobacco__drop" type="button" data-drop-rise>×</button>
+      </div>
+    </template>
+  </body>
+</html>

@@ -32,7 +32,7 @@ import "./shortcuts";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { askYesNo } from "./dialog";
-import { buildPeriodMenu, currentMonth } from "./period";
+import { buildPeriodMenu, currentMonth, periodIsComplete } from "./period";
 import { Table, type Grouping } from "./table";
 import { loadTexts, onLanguageChanged, t, tError } from "./texts";
 
@@ -682,8 +682,12 @@ element<HTMLButtonElement>("next").addEventListener("click", () => void next());
 element<HTMLButtonElement>("previous").addEventListener("click", () => previous());
 element<HTMLButtonElement>("save").addEventListener("click", () => void save());
 element<HTMLButtonElement>("close").addEventListener("click", () => void leave());
+// Une date en cours de frappe n'est pas une période (voir `isCompleteDate`).
 for (const field of [fromField, toField]) {
   field.addEventListener("change", () => {
+    if (!periodIsComplete(fromField, toField)) {
+      return;
+    }
     done = "";
     void reload();
   });

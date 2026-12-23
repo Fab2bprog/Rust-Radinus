@@ -11,6 +11,53 @@ Two version numbers live in this project and they do not move together:
   the line Radinus 1.x walked from 0 to 9 and is at 11 today. A database is
   migrated forward when it is opened, never backward.
 
+## [3.4.0] — 22/12/2026
+
+### Added
+
+- **« Rechercher des mises à jour »** (Fabrice, 22/12/2026, P-83), in the
+  Divers menu under the web site: the window shows the installed version, the
+  one published on radinus.fr for this system, every file on the site, the
+  site's message and a warning when the installed version is to be avoided.
+  The installer can be downloaded into the Downloads folder, checked (size
+  and SHA-256) and shown — never launched. Each line of the table has its
+  own download button, so the file for another system or format can be taken
+  too. ARM builds for Windows and Linux are recognised:
+  an ARM copy is never offered an Intel file, and an Intel copy running on an
+  ARM Windows PC is offered the ARM one. Nothing is sent to the site, and
+  nothing is asked without the user's request. New dependencies, authorized
+  by Fabrice: `ureq` (controller) and `sha2` (core, already compiled).
+
+- **« Mes dépenses régulières »** (Fabrice, 22/12/2026, P-85), in the Outils
+  menu before « Et si je réduisais… ? »: Radinus finds what leaves the chosen
+  accounts on its own — direct debits, cards, transfers — by its rhythm, and
+  says what it costs per month and per year. Each expense is sorted by hand (I
+  can do without it, I can pay less, nothing to do for now); ticking « J'arrête
+  » or typing a hoped-for price shows the saving at once, on a chart of the
+  past year and the year to come. Expenses can be added by hand, or removed to
+  a bin that gives them back. The study is
+  saved to and opened from a JSON file; PDF report and Excel export. No
+  operation is changed.
+- **« Tabac et vapotage »** (Fabrice, 22/12/2026, P-84), in the Outils menu
+  under the appliance consumption: what tobacco and vaping cost a household
+  per day, per month and per year, and what a goal — stopping, changing pace,
+  switching to vaping — would save. Packs of cigarettes, rolling tobacco,
+  liquid and coils, each person with their own lines, prices and goals. Dated
+  price rises say what they add up to 31 December and over a full year, and
+  the consumption that would keep the same budget. A chart shows both curves
+  and the saving between them, over 1 to 10 years. The study is saved to and
+  opened from a JSON file; PDF report and Excel export. No price is suggested,
+  nothing is read or written in the database.
+
+### Changed
+
+- **macOS 12 Monterey is now the minimum** (`minimumSystemVersion` in
+  `tauri.conf.json`, previously 10.15 Catalina). Radinus is built with the
+  macOS 27 SDK (Xcode 27), which only supports deploying back to macOS 12:
+  below it, macOS now refuses to launch the application with a clear
+  message instead of risking a crash. `docs/Config_minimum.md` and
+  `docs/Prerequisites.md` say the same.
+
 ## [3.3.0] — 05/11/2026
 
 ### Added

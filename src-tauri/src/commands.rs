@@ -1174,6 +1174,7 @@ pub fn create_account<R: Runtime>(
     // verrou est rendu avant, elle va relire la base.
     drop(conn);
     crate::menu::refresh(&app);
+    accounts_changed(&app);
     Ok(created)
 }
 
@@ -1294,6 +1295,7 @@ pub fn delete_accounts<R: Runtime>(
     // Le dernier compte effacé rééteint ce que le premier avait allumé.
     drop(conn);
     crate::menu::refresh(&app);
+    accounts_changed(&app);
     Ok(deleted)
 }
 
@@ -1362,6 +1364,7 @@ pub fn open_balances_window<R: Runtime>(
 /// Tells the accounts list its data changed.
 #[tauri::command]
 pub fn notify_accounts_changed<R: Runtime>(app: AppHandle<R>) -> Result<(), String> {
+    accounts_changed(&app);
     let list = crate::windows::accounts_list_window(
         Language::French,
         crate::windows::AccountsPurpose::Manage,
@@ -1372,6 +1375,26 @@ pub fn notify_accounts_changed<R: Runtime>(app: AppHandle<R>) -> Result<(), Stri
         (),
     )
     .map_err(to_ipc_error)
+}
+
+/// **L'événement que toute fenêtre qui garde une liste de comptes doit
+/// écouter** (bug remonté par un utilisateur le 12/12/2026 : « j'ai créé un
+/// compte épargne, mais lorsque je veux faire un transfert, je ne le vois pas
+/// dans la liste »).
+///
+/// Même famille de faute que celle des nomenclatures du 10/08/2026 : une
+/// fenêtre de Radinus est bâtie une fois et jamais détruite, et la fenêtre de
+/// virement lisait ses comptes à sa construction pour les garder jusqu'au
+/// prochain démarrage. Un compte créé ensuite n'y paraissait pas — et, après
+/// « Se déconnecter » et l'ouverture d'une autre base, elle montrait encore les
+/// comptes de la première.
+///
+/// Diffusé à tout le monde, sans cible : à la création, à la modification et à
+/// la suppression d'un compte, et à l'ouverture d'une base.
+pub const ACCOUNTS_CHANGED: &str = "accounts-changed";
+
+fn accounts_changed<R: Runtime>(app: &AppHandle<R>) {
+    let _ = app.emit(ACCOUNTS_CHANGED, ());
 }
 
 #[tauri::command]
@@ -3163,6 +3186,130 @@ pub fn open_crossed_balance<R: Runtime>(
     .map_err(to_ipc_error)
 }
 
+// ---------------------------------------------------------------------------
+// « Rechercher des mises à jour » (Fabrice, 22/12/2026, P-83)
+// ---------------------------------------------------------------------------
+
+/// Ce que la fenêtre reçoit : le jugement, et le nom de notre système.
+#[derive(serde::Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct UpdateDto {
+    #[serde(flatten)]
+    report: radinus_core::updates::Report,
+    /// La clef de notre fichier, ou rien quand on ne la connaît pas.
+    system: Option<&'static str>,
+}
+
+#[derive(serde::Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DownloadedDto {
+    file_name: String,
+}
+
+/// Interroge radinus.fr. **Uniquement à la demande** : c'est l'ouverture de la
+/// fenêtre par le menu, ou son bouton, qui appelle.
+#[tauri::command]
+pub async fn check_updates<R: Runtime>(app: AppHandle<R>) -> Result<UpdateDto, String> {
+    let current = app.package_info().version.to_string();
+    let portable = {
+        let state = app.state::<AppState>();
+        state.data_root == state.application_root
+    };
+    tauri::async_runtime::spawn_blocking(move || {
+        let session = app.state::<crate::updates::Session>();
+        let (report, installation) = crate::updates::check(&session, &current, portable);
+        // La clef que montre la fenêtre : celle du tableau, ou, faute de
+        // ligne, celle que l'installation désigne à coup sûr.
+        let system = report
+            .rows
+            .iter()
+            .find(|row| row.mine)
+            .and_then(|row| radinus_core::updates::KEYS.iter().find(|k| **k == row.key))
+            .copied()
+            .or_else(|| installation.key(&Default::default()));
+        UpdateDto { report, system }
+    })
+    .await
+    .map_err(|error| error.to_string())
+}
+
+/// Télécharge l'un des fichiers trouvés par la dernière recherche — le nôtre
+/// ou celui d'un autre système — dans le dossier Téléchargements. **Rien n'est lancé.** L'erreur est un mot (`network`,
+/// `corrupt`, `cancelled`, `disk`) que la fenêtre traduit par sa phrase.
+#[tauri::command]
+pub async fn download_update<R: Runtime>(
+    app: AppHandle<R>,
+    window: tauri::WebviewWindow<R>,
+    key: String,
+) -> Result<DownloadedDto, String> {
+    let folder = app.path().download_dir().map_err(|_| "disk".to_string())?;
+    tauri::async_runtime::spawn_blocking(move || {
+        let session = app.state::<crate::updates::Session>();
+        let target = session
+            .found
+            .lock()
+            .ok()
+            .and_then(|found| found.targets.iter().find(|t| t.key == key).cloned())
+            .ok_or_else(|| "network".to_string())?;
+        let mut last = u64::MAX;
+        let file = crate::updates::download(&session, &target, &folder, |received| {
+            let percent = received * 100 / target.size.max(1);
+            if percent != last {
+                last = percent;
+                let _ = window.emit_to(
+                    tauri::EventTarget::webview_window(window.label()),
+                    "update-progress",
+                    percent,
+                );
+            }
+        })
+        .map_err(|failure| failure.key().to_string())?;
+        let file_name = file
+            .file_name()
+            .map(|name| name.to_string_lossy().into_owned())
+            .unwrap_or_default();
+        if let Ok(mut found) = session.found.lock() {
+            found.file = Some(file);
+        }
+        Ok(DownloadedDto { file_name })
+    })
+    .await
+    .map_err(|_| "network".to_string())?
+}
+
+#[tauri::command]
+pub fn cancel_update_download(session: State<'_, crate::updates::Session>) {
+    session
+        .attempt
+        .fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+}
+
+/// Montre le fichier téléchargé dans le Finder ou l'explorateur.
+#[tauri::command]
+pub fn show_downloaded_update(session: State<'_, crate::updates::Session>) {
+    let file = session.found.lock().ok().and_then(|found| found.file.clone());
+    if let Some(file) = file
+        && let Err(error) = crate::system::reveal_in_file_manager(&file)
+    {
+        eprintln!("[radinus] Could not show {}: {error}", file.display());
+    }
+}
+
+/// Ouvre la page de téléchargement — celle que le service a donnée, sinon
+/// celle que Radinus connaît. La fenêtre ne fournit aucune adresse.
+#[tauri::command]
+pub fn open_update_page(session: State<'_, crate::updates::Session>) {
+    let page = session
+        .found
+        .lock()
+        .ok()
+        .and_then(|found| found.page.clone())
+        .unwrap_or_else(|| radinus_core::updates::DOWNLOAD_PAGE.to_string());
+    if let Err(error) = crate::system::open_link(&page) {
+        eprintln!("[radinus] Could not open {page}: {error}");
+    }
+}
+
 /// Quitte F39. Masquée, jamais détruite, comme toutes les fenêtres.
 #[tauri::command]
 pub fn close_crossed_balance<R: Runtime>(app: AppHandle<R>) -> Result<(), String> {
@@ -4726,6 +4873,378 @@ pub fn appliance_compute(request: ApplianceRequestDto) -> ApplianceDto {
 #[tauri::command]
 pub fn close_appliance_cost<R: Runtime>(app: AppHandle<R>) -> Result<(), String> {
     if let Some(window) = app.get_webview_window("appliance-cost") {
+        window.hide().map_err(to_ipc_error)?;
+    }
+    Ok(())
+}
+
+// --- F49, tabac et vapotage (Fabrice, 22/12/2026, P-84) -------------------
+//
+// Le noyau lit les champs, calcule et écrit (`tobacco`). L'outil ne lit rien
+// dans la base et n'y écrit rien.
+
+/// Le résultat, ou le champ qui l'empêche et pourquoi.
+#[derive(Serialize)]
+pub struct TobaccoDto {
+    pub place: Option<radinus_core::tobacco::Place>,
+    pub field: Option<&'static str>,
+    pub message: Option<String>,
+    pub written: Option<radinus_core::tobacco::Written>,
+    /// Le nom de chacun, « Personne 2 » quand il n'est pas donné.
+    pub names: Vec<String>,
+    /// Le signe de la monnaie, à côté des champs de prix.
+    pub sign: String,
+}
+
+/// **Le calcul**, à chaque champ validé.
+#[tauri::command]
+pub fn tobacco_compute(study: radinus_core::tobacco::StudyFields, person: Option<usize>) -> TobaccoDto {
+    let language = ui_language();
+    let names = radinus_core::tobacco::names(&study, language);
+    let sign = radinus_core::money::sign();
+    match radinus_core::tobacco::compute(&study, person, car_today(), language) {
+        Ok(written) => TobaccoDto { place: None, field: None, message: None, written: Some(written), names, sign },
+        Err(refused) => TobaccoDto {
+            place: Some(refused.place),
+            field: Some(refused.field),
+            message: Some(radinus_core::i18n::text(language, refused.key)),
+            written: None,
+            names,
+            sign,
+        },
+    }
+}
+
+/// **Applique une augmentation aux autres lignes** du même onglet : ce que la
+/// fenêtre doit poser dans leurs champs.
+#[tauri::command]
+pub fn tobacco_spread_rise(
+    study: radinus_core::tobacco::StudyFields,
+    line: usize,
+    rise: usize,
+) -> Vec<radinus_core::tobacco::Spread> {
+    radinus_core::tobacco::spread(&study, line, rise, ui_language())
+}
+
+/// **Enregistre l'étude** en JSON, à l'endroit choisi. Une saisie illisible
+/// est refusée avec sa phrase : elle ne se rouvrirait pas.
+#[tauri::command]
+pub fn save_tobacco_study(study: radinus_core::tobacco::StudyFields, path: String) -> Result<String, String> {
+    let language = ui_language();
+    radinus_core::tobacco::compute(&study, None, car_today(), language).map_err(tobacco_refused)?;
+    std::fs::write(&path, radinus_core::tobacco::to_file(&study, car_today())).map_err(|error| {
+        radinus_core::i18n::text_with(language, "holiday-file-failed", "reason", &error.to_string())
+    })?;
+    Ok(radinus_core::i18n::text_with(language, "tobacco-file-saved", "file", &file_name_of(&path)))
+}
+
+/// Une étude rouverte, et la phrase qui le dit.
+#[derive(Serialize)]
+pub struct TobaccoStudyDto {
+    pub study: radinus_core::tobacco::StudyFields,
+    pub message: String,
+}
+
+/// **Rouvre une étude.** Le sélecteur s'ouvre ici, côté Rust : la fenêtre n'a
+/// le droit de lire aucun fichier. `None` si l'utilisateur renonce ; un
+/// fichier refusé l'est avec sa phrase, et la fenêtre ne change pas.
+#[tauri::command]
+pub async fn load_tobacco_study<R: Runtime>(app: AppHandle<R>) -> Result<Option<TobaccoStudyDto>, String> {
+    use tauri_plugin_dialog::DialogExt;
+    let language = ui_language();
+    let (answered, answer) = std::sync::mpsc::channel();
+    app.dialog()
+        .file()
+        .add_filter(radinus_core::i18n::text(language, "tobacco-file-filter"), &["json"])
+        .pick_file(move |chosen| {
+            let _ = answered.send(chosen);
+        });
+    let Ok(Some(chosen)) = answer.recv() else {
+        return Ok(None);
+    };
+    let path = chosen.into_path().map_err(to_ipc_error)?;
+    let text = std::fs::read_to_string(&path).map_err(|error| {
+        radinus_core::i18n::text_with(language, "holiday-file-failed", "reason", &error.to_string())
+    })?;
+    let study = radinus_core::tobacco::from_file(&text, language)
+        .map_err(|refusal| radinus_core::i18n::text(language, refusal.key()))?;
+    let shown = file_name_of(&path.to_string_lossy());
+    let message = radinus_core::i18n::text_with(language, "tobacco-file-opened", "file", &shown);
+    Ok(Some(TobaccoStudyDto { study, message }))
+}
+
+/// La phrase d'une saisie illisible.
+fn tobacco_refused(refused: radinus_core::tobacco::Unreadable) -> String {
+    radinus_core::i18n::text(ui_language(), refused.key)
+}
+
+/// **Le rapport PDF**, ouvert par la visionneuse du système.
+#[tauri::command]
+pub fn print_tobacco_report(
+    study: radinus_core::tobacco::StudyFields,
+    person: Option<usize>,
+) -> Result<String, String> {
+    let language = ui_language();
+    let failed = |reason: &str| radinus_core::i18n::text_with(language, "print-failed", "reason", reason);
+    let bytes = radinus_core::tobacco::pdf(&study, person, car_today(), language)
+        .map_err(tobacco_refused)?
+        .ok_or_else(|| radinus_core::i18n::text(language, "tobacco-empty"))?
+        .map_err(|error| failed(&error.to_string()))?;
+    let name = format!(
+        "{} {}.pdf",
+        crate::system::safe_file_name(&radinus_core::i18n::text(language, "window-tobacco-title")),
+        car_today().format("%Y-%m-%d")
+    );
+    let file = std::env::temp_dir().join(name);
+    std::fs::write(&file, &bytes).map_err(|error| failed(&error.to_string()))?;
+    let shown = file.to_string_lossy().to_string();
+    let key = match crate::system::open_with_desktop(&file) {
+        Ok(()) => "print-done",
+        Err(_) => "print-not-opened",
+    };
+    Ok(radinus_core::i18n::text_with(language, key, "file", &shown))
+}
+
+/// **Le classeur Excel**, à l'endroit choisi.
+#[tauri::command]
+pub fn export_tobacco(
+    study: radinus_core::tobacco::StudyFields,
+    person: Option<usize>,
+    path: String,
+) -> Result<String, String> {
+    let language = ui_language();
+    let book = radinus_core::tobacco::book(&study, person, car_today(), language)
+        .map_err(tobacco_refused)?
+        .ok_or_else(|| radinus_core::i18n::text(language, "tobacco-empty"))?;
+    let file = std::path::PathBuf::from(&path);
+    radinus_core::sheets::write_book(&book, &file).map_err(|error| {
+        radinus_core::i18n::text_with(language, "export-failed", "reason", &error.to_string())
+    })?;
+    Ok(export_done(language, &file, &path))
+}
+
+/// Quitte F49. Masquée, jamais détruite — mais la fenêtre efface tout en
+/// partant, comme les autres outils : l'étude se garde dans son fichier.
+#[tauri::command]
+pub fn close_tobacco<R: Runtime>(app: AppHandle<R>) -> Result<(), String> {
+    if let Some(window) = app.get_webview_window("tobacco") {
+        window.hide().map_err(to_ipc_error)?;
+    }
+    Ok(())
+}
+
+// --- F50, mes dépenses régulières (Fabrice, 22/12/2026, P-85) --------------
+//
+// Le noyau cherche dans les comptes, chiffre et écrit (`regular`,
+// `regular_study`). L'outil **lit** la base et n'y écrit jamais : les choix
+// vivent dans la fenêtre, et dans un fichier quand on enregistre l'étude.
+
+#[derive(Serialize)]
+pub struct RegularChoicesDto {
+    pub accounts: Vec<GoalAccountDto>,
+    /// Les durées d'historique : leur clef en mois, et leur nom.
+    pub histories: Vec<(u32, String)>,
+    pub history: u32,
+    pub sign: String,
+}
+
+/// Les comptes ouverts et les durées offertes. Les comptes de dépense sont
+/// cochés d'avance ; tous, s'il n'y en a aucun.
+#[tauri::command]
+pub fn regular_choices(state: State<'_, AppState>) -> Result<RegularChoicesDto, String> {
+    let conn = state.database()?;
+    let language = ui_language();
+    let mut accounts = Vec::new();
+    for row in radinus_core::accounts::list(&conn).map_err(to_ipc_error)? {
+        if row.is_closed {
+            continue;
+        }
+        let kind = radinus_core::accounts::get(&conn, row.id)
+            .map_err(to_ipc_error)?
+            .map_or(0, |account| account.account_type_id);
+        accounts.push(GoalAccountDto {
+            id: row.id,
+            label: row.label,
+            bank: row.bank,
+            balance: radinus_core::money::format(row.balance_real, language),
+            ticked: radinus_core::cushion::suggested(kind).1,
+        });
+    }
+    if !accounts.iter().any(|account| account.ticked) {
+        for account in &mut accounts {
+            account.ticked = true;
+        }
+    }
+    let name = |months: u32| {
+        radinus_core::i18n::message_of(language, "regular-months", &[("months", &months.to_string())], &[])
+    };
+    Ok(RegularChoicesDto {
+        accounts,
+        histories: radinus_core::regular::HISTORIES.into_iter().map(|months| (months, name(months))).collect(),
+        history: radinus_core::regular::DEFAULT_HISTORY,
+        sign: radinus_core::money::sign(),
+    })
+}
+
+#[derive(Serialize)]
+pub struct RegularDto {
+    /// La ligne et le champ illisibles.
+    pub invalid: Option<radinus_core::regular_study::Unreadable>,
+    pub message: Option<String>,
+    pub written: Option<radinus_core::regular_study::Written>,
+}
+
+/// **La recherche et le calcul**, à chaque choix.
+#[tauri::command]
+pub fn regular_compute(
+    state: State<'_, AppState>,
+    study: radinus_core::regular_study::Study,
+) -> Result<RegularDto, String> {
+    let language = ui_language();
+    let conn = state.database()?;
+    let read = radinus_core::regular_study::compute(&conn, &study, car_today(), language).map_err(to_ipc_error)?;
+    Ok(match read {
+        Ok(written) => RegularDto { invalid: None, message: None, written: Some(written) },
+        Err(refused) => RegularDto {
+            invalid: Some(refused),
+            message: Some(radinus_core::i18n::text(language, radinus_core::regular_study::Unreadable::KEY)),
+            written: None,
+        },
+    })
+}
+
+/// La phrase d'un montant illisible.
+fn regular_refused(_: radinus_core::regular_study::Unreadable) -> String {
+    radinus_core::i18n::text(ui_language(), radinus_core::regular_study::Unreadable::KEY)
+}
+
+/// **Le rapport PDF**, ouvert par la visionneuse du système.
+#[tauri::command]
+pub fn print_regular_report(
+    state: State<'_, AppState>,
+    study: radinus_core::regular_study::Study,
+) -> Result<String, String> {
+    let language = ui_language();
+    let failed = |reason: &str| radinus_core::i18n::text_with(language, "print-failed", "reason", reason);
+    let conn = state.database()?;
+    let bytes = radinus_core::regular_study::pdf(&conn, &study, car_today(), language)
+        .map_err(to_ipc_error)?
+        .map_err(regular_refused)?
+        .ok_or_else(|| radinus_core::i18n::text(language, "regular-none"))?
+        .map_err(|error| failed(&error.to_string()))?;
+    drop(conn);
+    let name = format!(
+        "{} {}.pdf",
+        crate::system::safe_file_name(&radinus_core::i18n::text(language, "window-regular-title")),
+        car_today().format("%Y-%m-%d")
+    );
+    let file = std::env::temp_dir().join(name);
+    std::fs::write(&file, &bytes).map_err(|error| failed(&error.to_string()))?;
+    let shown = file.to_string_lossy().to_string();
+    let key = match crate::system::open_with_desktop(&file) {
+        Ok(()) => "print-done",
+        Err(_) => "print-not-opened",
+    };
+    Ok(radinus_core::i18n::text_with(language, key, "file", &shown))
+}
+
+/// **Le classeur Excel**, à l'endroit choisi.
+#[tauri::command]
+pub fn export_regular(
+    state: State<'_, AppState>,
+    study: radinus_core::regular_study::Study,
+    path: String,
+) -> Result<String, String> {
+    let language = ui_language();
+    let conn = state.database()?;
+    let book = radinus_core::regular_study::book(&conn, &study, car_today(), language)
+        .map_err(to_ipc_error)?
+        .map_err(regular_refused)?
+        .ok_or_else(|| radinus_core::i18n::text(language, "regular-none"))?;
+    drop(conn);
+    let file = std::path::PathBuf::from(&path);
+    radinus_core::sheets::write_book(&book, &file).map_err(|error| {
+        radinus_core::i18n::text_with(language, "export-failed", "reason", &error.to_string())
+    })?;
+    Ok(export_done(language, &file, &path))
+}
+
+/// **Enregistre l'étude** en JSON, à l'endroit choisi. Une saisie illisible
+/// est refusée avec sa phrase : elle ne se rouvrirait pas.
+#[tauri::command]
+pub fn save_regular_study(
+    state: State<'_, AppState>,
+    study: radinus_core::regular_study::Study,
+    path: String,
+) -> Result<String, String> {
+    let language = ui_language();
+    let conn = state.database()?;
+    radinus_core::regular_study::compute(&conn, &study, car_today(), language)
+        .map_err(to_ipc_error)?
+        .map_err(regular_refused)?;
+    let accounts: Vec<String> = radinus_core::accounts::list(&conn)
+        .map_err(to_ipc_error)?
+        .into_iter()
+        .filter(|row| study.accounts.contains(&row.id))
+        .map(|row| row.label)
+        .collect();
+    drop(conn);
+    std::fs::write(&path, radinus_core::regular_study::to_file(&study, &accounts, car_today())).map_err(|error| {
+        radinus_core::i18n::text_with(language, "holiday-file-failed", "reason", &error.to_string())
+    })?;
+    Ok(radinus_core::i18n::text_with(language, "tobacco-file-saved", "file", &file_name_of(&path)))
+}
+
+/// Une étude rouverte, et la phrase qui le dit.
+#[derive(Serialize)]
+pub struct RegularStudyDto {
+    pub study: radinus_core::regular_study::Study,
+    pub message: String,
+}
+
+/// **Rouvre une étude.** Le sélecteur s'ouvre ici, côté Rust : la fenêtre n'a
+/// le droit de lire aucun fichier. Les comptes se retrouvent par leur libellé ;
+/// un fichier refusé l'est avec sa phrase, et la fenêtre ne change pas.
+#[tauri::command]
+pub async fn load_regular_study<R: Runtime>(
+    app: AppHandle<R>,
+    state: State<'_, AppState>,
+) -> Result<Option<RegularStudyDto>, String> {
+    use tauri_plugin_dialog::DialogExt;
+    let language = ui_language();
+    let (answered, answer) = std::sync::mpsc::channel();
+    app.dialog()
+        .file()
+        .add_filter(radinus_core::i18n::text(language, "regular-file-filter"), &["json"])
+        .pick_file(move |chosen| {
+            let _ = answered.send(chosen);
+        });
+    let Ok(Some(chosen)) = answer.recv() else {
+        return Ok(None);
+    };
+    let path = chosen.into_path().map_err(to_ipc_error)?;
+    let text = std::fs::read_to_string(&path).map_err(|error| {
+        radinus_core::i18n::text_with(language, "holiday-file-failed", "reason", &error.to_string())
+    })?;
+    let (mut study, labels) = radinus_core::regular_study::from_file(&text, language)
+        .map_err(|refusal| radinus_core::i18n::text(language, refusal.key()))?;
+    let conn = state.database()?;
+    study.accounts = radinus_core::accounts::list(&conn)
+        .map_err(to_ipc_error)?
+        .into_iter()
+        .filter(|row| !row.is_closed && labels.contains(&row.label))
+        .map(|row| row.id)
+        .collect();
+    let shown = file_name_of(&path.to_string_lossy());
+    let message = radinus_core::i18n::text_with(language, "tobacco-file-opened", "file", &shown);
+    Ok(Some(RegularStudyDto { study, message }))
+}
+
+/// Quitte F50. Masquée, jamais détruite — mais la fenêtre oublie les choix en
+/// partant, comme les autres outils : l'étude se garde dans son fichier.
+#[tauri::command]
+pub fn close_regular<R: Runtime>(app: AppHandle<R>) -> Result<(), String> {
+    if let Some(window) = app.get_webview_window("regular") {
         window.hide().map_err(to_ipc_error)?;
     }
     Ok(())
@@ -11530,6 +12049,15 @@ fn connect_and_start<R: Runtime>(
     // `attach` jette au passage tous les brouillons en mémoire : ils
     // parlaient de l'ancienne base.
     state.attach(connection, attachments)?;
+
+    // **Les listes que les fenêtres gardent parlaient de l'ancienne base**
+    // (12/12/2026). Les fenêtres sont cachées, pas détruites : celles qui
+    // tiennent des comptes ou des nomenclatures les relisent maintenant, dans
+    // la base qu'on vient d'ouvrir. Sans cela, la fenêtre de virement
+    // proposait encore les comptes de la base précédente, avec leurs
+    // identifiants.
+    accounts_changed(app);
+    let _ = app.emit(NOMENCLATURES_CHANGED, "");
 
     // **Ce que l'ouverture a eu à rétablir, écrit noir sur blanc** (décision
     // de Fabrice, 03/08/2026 : « une ligne dans le journal, sans

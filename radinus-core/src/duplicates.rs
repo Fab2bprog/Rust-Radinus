@@ -559,6 +559,13 @@ struct Cleaned {
 /// Retire les dates et les heures d'un texte, puis ne garde que les lettres et
 /// les chiffres, sans accents ni majuscules — la règle de [`crate::text`].
 fn clean(raw: &str) -> Cleaned {
+    let (kept, dates) = without_dates(raw);
+    Cleaned { key: crate::text::french_sort_key(&kept), dates }
+}
+
+/// Le texte sans ses dates ni ses heures — remplacées par une espace —, et
+/// les dates retirées. « Mes dépenses régulières » s'en sert aussi.
+pub(crate) fn without_dates(raw: &str) -> (String, Vec<(u32, u32)>) {
     let chars: Vec<char> = raw.chars().collect();
     let mut kept = String::with_capacity(raw.len());
     let mut dates = Vec::new();
@@ -579,10 +586,7 @@ fn clean(raw: &str) -> Cleaned {
         kept.push(chars[index]);
         index += 1;
     }
-    Cleaned {
-        key: crate::text::french_sort_key(&kept),
-        dates,
-    }
+    (kept, dates)
 }
 
 /// Une date ou une heure qui commence en `start`, au début d'un nombre :

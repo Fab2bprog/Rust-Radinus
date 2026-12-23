@@ -52,6 +52,8 @@ pub const PREFERENCES_ITEM_ID: &str = "settings-preferences";
 #[cfg(any(target_os = "macos", target_os = "windows"))]
 pub const CALCULATOR_ITEM_ID: &str = "misc-calculator";
 pub const WEBSITE_ITEM_ID: &str = "misc-website";
+/// « Rechercher des mises à jour » (Fabrice, 22/12/2026), juste sous le site.
+pub const UPDATES_ITEM_ID: &str = "misc-updates";
 /// « Simulation de crédit » (Fabrice, 08/10/2026). D'abord dans Divers, sous
 /// la calculatrice ; **déplacée le lendemain dans un menu à elle, Outils**,
 /// inséré entre Nomenclatures et Paramètres (Fabrice, 09/10/2026). Elle
@@ -63,6 +65,14 @@ pub const LOAN_ITEM_ID: &str = "tools-loan-simulation";
 /// Outils sous la simulation de crédit. Son tarif est une préférence de la
 /// base.
 pub const APPLIANCE_ITEM_ID: &str = "tools-appliance-cost";
+
+/// « Tabac et vapotage » (Fabrice, 22/12/2026), dans Outils sous la
+/// consommation d'un appareil électrique. Il ne lit rien dans la base.
+pub const TOBACCO_ITEM_ID: &str = "tools-tobacco";
+
+/// « Mes dépenses régulières » (Fabrice, 22/12/2026), dans Outils avant « Et
+/// si je réduisais… ? ». Il cherche dans les opérations des comptes.
+pub const REGULAR_ITEM_ID: &str = "tools-regular";
 
 /// « Mon matelas de sécurité » (Fabrice, 09/10/2026), dans Outils sous la
 /// consommation d'un appareil électrique.
@@ -951,6 +961,13 @@ pub fn build<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<Menu<R>> {
             )?,
             &MenuItem::with_id(
                 app,
+                TOBACCO_ITEM_ID,
+                t("menu-tools-tobacco"),
+                true,
+                None::<&str>,
+            )?,
+            &MenuItem::with_id(
+                app,
                 CUSHION_ITEM_ID,
                 t("menu-tools-safety-cushion"),
                 usable,
@@ -960,6 +977,13 @@ pub fn build<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<Menu<R>> {
                 app,
                 GOAL_ITEM_ID,
                 t("menu-tools-savings-goal"),
+                usable,
+                None::<&str>,
+            )?,
+            &MenuItem::with_id(
+                app,
+                REGULAR_ITEM_ID,
+                t("menu-tools-regular"),
                 usable,
                 None::<&str>,
             )?,
@@ -1079,6 +1103,13 @@ pub fn build<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<Menu<R>> {
         app,
         WEBSITE_ITEM_ID,
         t("menu-misc-website"),
+        true,
+        None::<&str>,
+    )?);
+    misc_items.push(MenuItem::with_id(
+        app,
+        UPDATES_ITEM_ID,
+        t("menu-misc-updates"),
         true,
         None::<&str>,
     )?);
@@ -1263,6 +1294,13 @@ pub fn on_event<R: Runtime>(app: &AppHandle<R>, event: tauri::menu::MenuEvent) {
         }
         return;
     }
+    if event.id() == TOBACCO_ITEM_ID {
+        let window = crate::windows::tobacco_window(language);
+        if let Err(error) = crate::windows::open(app, &window, None) {
+            eprintln!("[radinus] Could not open the tobacco tool: {error}");
+        }
+        return;
+    }
     if event.id() == CUSHION_ITEM_ID {
         let window = crate::windows::safety_cushion_window(language);
         if let Err(error) = crate::windows::open(app, &window, None) {
@@ -1274,6 +1312,13 @@ pub fn on_event<R: Runtime>(app: &AppHandle<R>, event: tauri::menu::MenuEvent) {
         let window = crate::windows::savings_goal_window(language);
         if let Err(error) = crate::windows::open(app, &window, None) {
             eprintln!("[radinus] Could not open the savings goal: {error}");
+        }
+        return;
+    }
+    if event.id() == REGULAR_ITEM_ID {
+        let window = crate::windows::regular_window(language);
+        if let Err(error) = crate::windows::open(app, &window, None) {
+            eprintln!("[radinus] Could not open the regular expenses: {error}");
         }
         return;
     }
@@ -1308,6 +1353,13 @@ pub fn on_event<R: Runtime>(app: &AppHandle<R>, event: tauri::menu::MenuEvent) {
     if event.id() == WEBSITE_ITEM_ID {
         if let Err(error) = crate::system::open_link(WEBSITE) {
             eprintln!("[radinus] Could not open {WEBSITE}: {error}");
+        }
+        return;
+    }
+    if event.id() == UPDATES_ITEM_ID {
+        let window = crate::windows::updates_window(language);
+        if let Err(error) = crate::windows::open(app, &window, None) {
+            eprintln!("[radinus] Could not open the updates window: {error}");
         }
         return;
     }

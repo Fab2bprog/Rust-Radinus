@@ -196,6 +196,117 @@ body {
   line-height: 0;
 }
 
+/* --- « Rechercher des mises à jour » (P-83) --------------------------- */
+.updates {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 4px 8px;
+}
+
+.updates p,
+.updates__facts,
+.updates__facts dd {
+  margin: 0;
+}
+
+.updates__heading {
+  margin: 0;
+  font-size: 22px;
+  color: var(--radinus-fg-1a2b3c);
+}
+
+.updates__subheading {
+  margin: 8px 0 6px;
+  font-size: var(--radinus-font-size-base);
+  color: var(--radinus-fg-4a5a66);
+}
+
+.updates__facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 16px;
+}
+
+.updates__facts dt {
+  color: var(--radinus-fg-4a5a66);
+}
+
+.updates__verdict {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--radinus-fg-1a2b3c);
+}
+
+.updates__verdict--newer {
+  color: var(--radinus-fg-b35c00);
+}
+
+.updates__warning {
+  padding: 8px 12px;
+  border: 2px solid var(--radinus-info-bar-alert-fg);
+  color: var(--radinus-info-bar-alert-fg);
+  font-weight: 600;
+}
+
+.updates__message {
+  padding: 8px 12px;
+  border: 1px solid var(--radinus-line-c8d0d6);
+  background-color: var(--radinus-bg-ffffff);
+}
+
+.updates__message-title,
+.updates__note {
+  color: var(--radinus-fg-4a5a66);
+}
+
+.updates__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.updates__actions [hidden],
+.updates [hidden] {
+  display: none;
+}
+
+.updates__download progress {
+  width: 100%;
+}
+
+.updates__table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--radinus-bg-ffffff);
+}
+
+.updates__table th {
+  text-align: start;
+  padding: 4px 8px;
+  background-color: var(--radinus-table-header-bg);
+  color: var(--radinus-table-header-fg);
+}
+
+.updates__table td {
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--radinus-line-c8d0d6);
+}
+
+.updates__table td .dialog__button {
+  padding: 2px 10px;
+}
+
+.updates__table td .dialog__button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.updates__mine {
+  font-weight: 600;
+  background-color: var(--radinus-bg-e8eef2);
+}
+
 /* --- F39, l'arbre des préférences (phase 17 ter) ----------------------
    Il prend la place de la bande latérale gauche des fiches : même colonne de
    la grille, mais blanc et cliquable au lieu d'ardoise et décoratif. */
@@ -5440,9 +5551,489 @@ input[type="text"].form__field--locked {
 .loan--stale.holiday #donut,
 .loan--stale.holiday #notes,
 .loan--stale #standby-sentence,
+.loan--stale .tobacco__cost,
+.loan--stale.regular .regular__saving,
+.loan--stale.regular .regular__headline,
+.loan--stale.regular #chart,
+.loan--stale .tobacco__effect,
+.loan--stale .tobacco__headline,
+.loan--stale.tobacco #chart,
+.loan--stale.tobacco #since,
+.loan--stale.tobacco #payback,
+.loan--stale.tobacco #rises-result,
+.loan--stale.tobacco #people-result,
 .loan--stale .appliance__result {
   opacity: 0.3;
   transition: opacity 0.15s;
+}
+
+/* --- F49, tabac et vapotage (P-84, Fabrice, 22/12/2026) --------------------
+   Les cartes et les tuiles des autres outils. Une ligne tient en trois
+   colonnes : le produit, aujourd'hui, l'objectif. */
+.tobacco__lines {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tobacco__line {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.1fr) minmax(0, 1.1fr);
+  gap: 18px;
+  padding-right: 40px;
+}
+
+/* Toute la page défile : les deux onglets n'ont pas la même hauteur, et le
+   résultat commun vient dessous. */
+.tobacco {
+  overflow: auto;
+}
+
+.tobacco > * {
+  flex: none;
+}
+
+.tobacco .loan__pane {
+  overflow: visible;
+}
+
+.tobacco__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.tobacco__files {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  max-width: 60%;
+}
+
+.tobacco__household,
+.tobacco__people,
+.tobacco__scope {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tobacco__people > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.tobacco__people .form__field {
+  width: 130px;
+}
+
+.tobacco__drop {
+  font: inherit;
+  font-size: 16px;
+  color: var(--loan-muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.tobacco__drop:hover {
+  color: var(--loan-red);
+}
+
+.tobacco__rises {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  border-top: 1px solid var(--loan-line);
+  padding-top: 8px;
+}
+
+.tobacco__rises > div:empty {
+  display: none;
+}
+
+.tobacco__rise {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.tobacco__rise + .tobacco__rise {
+  margin-top: 8px;
+}
+
+.tobacco__rise .form__field {
+  width: 84px;
+}
+
+.tobacco__rise .tobacco__date {
+  width: 140px;
+}
+
+.tobacco__effect {
+  flex: 1 1 320px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--loan-ink);
+}
+
+.tobacco__link {
+  font: inherit;
+  font-size: 12px;
+  color: var(--loan-navy);
+  background: transparent;
+  border: none;
+  padding: 2px 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.tobacco__under {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tobacco__yearly {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--loan-muted);
+}
+
+.tobacco__yearly .form__field {
+  width: 60px;
+}
+
+.tobacco__sentences {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tobacco__sentences:empty {
+  display: none;
+}
+
+.tobacco__headline {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--loan-navy);
+}
+
+.tobacco__since {
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+
+.tobacco__settings {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+  margin: 12px 0;
+}
+
+.tobacco__settings .tobacco__date {
+  width: 140px;
+}
+
+.tobacco__horizon {
+  flex: 1;
+  max-width: 420px;
+}
+
+.tobacco__scope .form__field {
+  width: auto;
+  min-width: 180px;
+}
+
+.tobacco #since[hidden],
+.tobacco #chart-card[hidden],
+.tobacco__household [hidden],
+.tobacco__people[hidden],
+.tobacco__scope[hidden],
+.tobacco #devices [hidden],
+.tobacco #people-result[hidden],
+.tobacco__line [hidden],
+.tobacco #tiles[hidden],
+.tobacco #empty[hidden] {
+  display: none;
+}
+
+.tobacco__group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.tobacco__group + .tobacco__group {
+  border-left: 1px solid var(--loan-line);
+  padding-left: 18px;
+}
+
+.tobacco__group .appliance__group-title {
+  margin: 0;
+}
+
+.tobacco__group .loan__row {
+  gap: 12px;
+}
+
+.tobacco #devices .form__field,
+.tobacco__group .loan__field .form__field {
+  width: 84px;
+}
+
+.tobacco__group .loan__field select.form__field {
+  width: auto;
+  max-width: 100%;
+}
+
+/* L'unité passe dessous plutôt que de déborder, dans les langues longues. */
+.tobacco__group .loan__input:has(.tobacco__unit) {
+  flex-wrap: wrap;
+}
+
+.tobacco__cost {
+  margin: auto 0 0;
+  font-weight: 700;
+  color: var(--loan-navy);
+  font-variant-numeric: tabular-nums;
+}
+
+.tobacco__remove {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 24px;
+  height: 24px;
+  font: inherit;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--loan-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.tobacco__remove:hover {
+  color: var(--loan-red);
+  border-color: var(--loan-line);
+}
+
+.tobacco__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--loan-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tobacco__row--gap {
+  border-top: 1px solid var(--loan-line);
+  padding-top: 4px;
+  font-size: 14px;
+  color: var(--loan-ink);
+}
+
+@media (max-width: 1000px) {
+  .tobacco__line {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tobacco__group + .tobacco__group {
+    border-left: none;
+    border-top: 1px solid var(--loan-line);
+    padding: 10px 0 0;
+  }
+}
+
+/* --- F50, mes dépenses régulières (P-85, Fabrice, 22/12/2026) -------------- */
+.regular {
+  overflow: auto;
+}
+
+.regular [hidden] {
+  display: none;
+}
+
+/* Le tableau a sept colonnes : les comptes lui laissent la place. */
+.regular .goal__body {
+  grid-template-columns: minmax(250px, 300px) minmax(0, 1fr);
+}
+
+.regular__tiles .loan__tile .loan__tile-value {
+  font-size: 18px;
+  white-space: nowrap;
+}
+
+.regular__table select[data-field="family"] {
+  width: 215px;
+}
+
+.regular__tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.regular__tiles .loan__tile:first-child {
+  border-top: 3px solid var(--loan-gold);
+}
+
+.regular__table td {
+  vertical-align: middle;
+}
+
+.regular__table .form__field {
+  max-width: 100%;
+}
+
+.regular__table .loan__input .form__field {
+  width: 80px;
+}
+
+.regular__headline {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--loan-navy);
+}
+
+.regular__pick {
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  color: var(--loan-navy);
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.regular__pick:hover,
+.regular__pick[aria-pressed="true"] {
+  text-decoration: underline;
+}
+
+.regular__stopped .regular__pick {
+  color: var(--loan-muted);
+}
+
+.regular #payments-part {
+  margin-top: 12px;
+}
+
+.regular__name.form__field {
+  width: 170px;
+}
+
+.regular__detail {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--loan-muted);
+}
+
+.regular__stop {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.regular__table .regular__saving {
+  color: var(--loan-green);
+  font-weight: 700;
+}
+
+.regular__stopped td {
+  color: var(--loan-muted);
+}
+
+.regular__under {
+  margin-top: 10px;
+}
+
+/* La croix, sous son titre « Retirer » : assez grande pour se voir, rouge
+   sans attendre la souris. */
+.regular__table .regular__remove {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.regular__cross {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  font: inherit;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--loan-red);
+  background: var(--loan-soft);
+  border: 1px solid var(--loan-line);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.regular__cross:hover {
+  border-color: var(--loan-red);
+}
+
+.regular__bin {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--loan-navy);
+  background: var(--loan-soft);
+  border: 1px solid var(--loan-line);
+  border-radius: 6px;
+  padding: 5px 12px 5px 8px;
+  cursor: pointer;
+}
+
+.regular__bin:hover:enabled,
+.regular__bin[aria-expanded="true"] {
+  border-color: var(--loan-gold);
+}
+
+.regular__bin:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.regular__removed {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--loan-line);
+  border-radius: 8px;
+}
+
+.regular__removed .regular__remove {
+  text-align: right;
+}
+
+.regular__removed > .appliance__reset {
+  margin-top: 10px;
 }
 
 /* --- L'assistant d'exportation d'une base (P-74, Fabrice, 19/10/2026) ------

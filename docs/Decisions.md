@@ -3511,6 +3511,113 @@ workspace both moved to Rust 1.99.
 4. The minimum Rust becomes **1.88** (`docs/Prerequisites.md`): let chains
    and `as_chunks` are stable since then.
 
+## P-83 — « Rechercher des mises à jour » (22/12/2026)
+
+Asked by Fabrice, against the service he put on radinus.fr
+(`Service-mise-a-jour-Radinus.md`).
+
+1. **Only on demand, and nothing is sent.** Opening the window from the
+   Divers menu (or « Vérifier à nouveau ») is the only request: no parameter,
+   no identifier, no `User-Agent`. The service answers the same to everyone;
+   every comparison is made in the software. No check at startup, no
+   automatic update.
+2. **The judging is in the core** (`radinus_core::updates`), the network in
+   the controller (`src-tauri/src/updates.rs`). The window never receives an
+   address: it asks to download, to open the page or to show the file.
+3. **The file that suits the machine is never guessed.** It comes from the
+   mark Tauri's bundler writes into the binary (`.exe`, `.msi`, `.deb`,
+   `.rpm`, AppImage; `APPIMAGE` on Linux); on macOS from the processor. When
+   unknown, or in portable mode, the window sends to the download page.
+4. **A download is kept only if size and SHA-256 match**, only from
+   `https://www.radinus.fr/`, only on a 200 answer; it is never launched,
+   never overwrites a file, and the user is reminded to back up first.
+5. **`ureq` with `native-tls`** — the system's own security library and
+   certificates, about ten small crates. `reqwest` was not used (heavier, not
+   compiled on the desktop targets), nor the system `curl` (not always present
+   on Linux).
+6. **ARM** (added to the service the same day). An ARM build is never offered
+   an Intel file. An x64 build emulated on an ARM Windows PC is offered the
+   ARM file when announced: the real processor is asked of `IsWow64Process2`,
+   declared by hand — no dependency. An avoided version is warned about even
+   when the service recommends none.
+
+## P-84 — « Tabac et vapotage » (22/12/2026)
+
+Asked by Fabrice and discussed before any code; built in eight steps, each
+tried by him before the next. The calculation is `tobacco.rs`; the window is
+F49 (`docs/Windows.md`).
+
+1. **A calculator, apart from the accounts.** It reads no operation and writes
+   nothing in the database. First thought of as a tab of a tool on regular
+   expenses, then *« il serait mieux de faire un deuxième outil séparé »*.
+2. **Radinus gives no price.** It depends on the brand, the country and the
+   year; the person knows it.
+3. **Each smoker in his own words**: cigarettes or packs, by the day or by the
+   week; for rolling tobacco (*« il peut fumer des cigarettes roulées »*) and
+   vaping, how long a purchase lasts. All come down to purchases per day.
+4. **A household** (*« il peut y avoir x personnes dans un foyer »*): every
+   line has its person, its price, its goal and its price rises.
+5. **Price rises** (*« il y en a souvent »*): dated, several per line, each
+   compared with the price before it — the extra cost up to 31 December, over
+   a full year, and the pace that would keep the same budget. A supposed
+   yearly rise, zero by default, only takes over after the last one typed.
+6. **Every year has 365 days**, 29 February left out, so that the end of a
+   curve always equals the yearly amount shown beside it.
+7. **Papers and filters follow consumption**: half the tobacco, half the
+   papers. Their price does not follow the tobacco's.
+8. **Two tabs, one result** (*« un pour le tabac et un pour le vapotage »*):
+   otherwise the tobacco tab would announce a saving without counting what
+   vaping costs. « Aujourd'hui » may stay empty when only the goal is given.
+   The device is paid once: on the curve, never in the yearly amounts.
+9. **A common rise spreads as a percentage**, not as a sum: a pack and a
+   carton do not go up by the same amount.
+10. **What is shown adds up**: every amount is rounded to the cent before the
+    saving is taken, so it is the difference of the two figures beside it.
+11. **The curves start on the day of the study**, with a mark for today, so a
+    study reopened months later says what has been saved — *if the goal was
+    kept*, which Radinus cannot know.
+12. **The study is a JSON file** (*« pareil, on doit pouvoir sauvegarder /
+    charger un fichier JSON »*) holding what was typed, never the results; it
+    is readable by anyone who opens it. PDF and Excel as well.
+
+## P-85 — « Mes dépenses régulières » (22/12/2026)
+
+Asked by Fabrice and discussed at length before any code. *« Lorsqu'on veut
+surveiller ses abonnements, c'est pour deux raisons : se rendre compte de
+combien on dépense, ou en supprimer pour faire des économies. »*
+
+1. **Not « subscriptions »**: *« une assurance auto peut être considérée par
+   toi comme un abonnement alors qu'elle n'en est pas vraiment un »*. A bank
+   statement cannot tell them apart; the difference is whether one can do
+   without it, and only the person knows. Hence the neutral name, and three
+   families the person fills.
+2. **Everything regular**, whatever the means — direct debit, card, transfer
+   —, except transfers between accounts Radinus follows, ticked or not.
+3. **The rhythm decides, not the amount nor the name**: once per period, at
+   about the same day, for three quarters of the operations of that name. The
+   amount only separates two subscriptions at the same shop. Better to find a
+   little less than to drown the person, who can add what is missing.
+4. **Twenty-five months by default**: a yearly payment has to be seen twice.
+5. **The cost of a year** is the last amount times the number of payments —
+   the price to come, not the one that was paid —, or the last year's payments
+   when the amount varies.
+6. **An expense that stopped** is judged against the last operation of its
+   account, not today: statements imported three weeks late must not declare
+   every subscription over. It is shown, greyed, and counts for nothing.
+7. **Nothing in the database, not even in `Preferences`**: *« un fichier que
+   l'utilisateur enregistre lui-même, comme ça il enregistre une étude »*. The
+   file holds the choices, not the operations; reopened, each finds its
+   expense again by name, account, rhythm and nearest amount.
+8. **Removing a line is visible and reversible** (Fabrice, 23/12/2026: the
+   small cross was *« un peu trop discrète »*): a bigger cross under its own
+   column title, and a bin under the table that lists what was removed, found
+   or added by hand, and gives it back. No operation is ever deleted.
+9. **Set aside**: creating recurring operations from here (it serves neither
+   reason). Left for later: comparing with an older study, price increases
+   over time, newcomers.
+
+---
+
 ## How to add to this file
 
 One entry per ruling: an id, a date, what was decided in one sentence, and
