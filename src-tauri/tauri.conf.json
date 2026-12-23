@@ -33,6 +33,12 @@
       "icons/icon.icns",
       "icons/icon.ico"
     ],
+    "windows": {
+      "certificateThumbprint": "F8E9BFD527B5F1B586DEE3857CBE43C153EF182A",
+      "digestAlgorithm": "sha256",
+      "timestampUrl": "http://time.certum.pl",
+      "tsp": true
+    },
     "macOS": {
       "hardenedRuntime": true,
       "minimumSystemVersion": "12.0"
