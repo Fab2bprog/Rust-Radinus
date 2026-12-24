@@ -3579,3 +3579,44 @@ regular-note = Il costo di un anno parte dall'ultimo importo pagato, o dai pagam
 regular-column-remove = Togli
 regular-restore = Ripristina
 regular-bin-hint = Togliere una riga non cambia nulla nei tuoi conti: esce solo da questo studio.
+quick-from-history = Dedurre dallo storico
+quick-history-question = Alcune delle righe scelte sono già classificate. «Completa» riempie solo le caselle vuote. «Sostituisci» cambia anche le altre, quando lo storico ha una risposta.
+quick-history-complete = Completa
+quick-history-replace = Sostituisci
+quick-history-cell = Dedotto dallo storico, non ancora salvato
+preferences-leaf-history = Classificazione in base allo storico
+preferences-field-history-scope = Dove cercare:
+preferences-history-scope-all = Tutti i conti
+preferences-history-scope-open-first = Prima il conto aperto
+preferences-history-scope-open-only = Solo il conto aperto
+preferences-history-scope-help = «Prima il conto aperto»: gli altri conti sono consultati solo se questo non ha una risposta.
+preferences-field-history-doubt = In caso di dubbio:
+preferences-history-doubt-frequent = La classificazione più frequente
+preferences-history-doubt-recent = La classificazione più recente
+preferences-history-doubt-nothing = Non proporre nulla
+preferences-history-doubt-help = Che cosa fare quando operazioni con lo stesso nome sono state classificate in modi diversi. A pari frequenza, vince la più recente.
+preferences-field-history-names = Somiglianza dei nomi:
+preferences-history-names-nearest = Lo stesso nome, altrimenti il più simile
+preferences-history-names-same = Solo lo stesso nome
+preferences-history-names-help = I nomi sono confrontati senza le date, i numeri e le parole della banca.
+preferences-field-history-years = Fino a quando risalire:
+preferences-history-years-all = Tutto lo storico
+preferences-history-years-help = La durata si conta intorno alla data dell'operazione da classificare, prima e dopo, e non da oggi.
+preferences-history-hint = Queste impostazioni servono a «Dedurre dallo storico», nella finestra «Classificazione rapida delle operazioni», qualunque sia la base aperta.
+preferences-history-years-1 = 1 anno
+preferences-history-years-2 = 2 anni
+preferences-history-years-3 = 3 anni
+preferences-history-years-4 = 4 anni
+preferences-history-years-5 = 5 anni
+quick-deduced = { $count ->
+    [one] 1 operazione classificata in base allo storico.
+   *[other] { $count } operazioni classificate in base allo storico.
+}
+quick-deduced-silent = { $count ->
+    [one] 1 senza risposta.
+   *[other] { $count } senza risposta.
+}
+quick-deduced-nothing = Nulla è cambiato: queste righe hanno già ciò che dice lo storico.
+operations-from-history = Dedurre la classificazione dallo storico
+operations-history-question = Classificare le operazioni scelte in base allo storico? La classificazione sarà salvata subito.
+operations-history-many = Ha scelto { $count } operazioni, sono molte. È sicuro di voler modificare la loro classificazione? Sarà salvata subito.

@@ -3616,6 +3616,46 @@ combien on dépense, ou en supprimer pour faire des économies. »*
    reason). Left for later: comparing with an older study, price increases
    over time, newcomers.
 
+## P-86 — « Déduire de l'historique » (23/12/2026)
+
+A user asked for automatic classification. Fabrice did not want rules to
+write, nor anything decided at import: *« il faut peut-être penser
+autrement »*. The history already holds the answer, and the person asks for
+it, on the lines they chose, in the quick classification (F05).
+
+1. **Two ways in.** The right-click fills the five — category, assignment,
+   payment mode, payee, project; each of their drop-down lists offers it
+   alone, just under « Non précisé ». Neither status nor verification: they
+   say where an operation stands, not what it is.
+2. **The right-click asks, the lists do not.** « Compléter / Remplacer /
+   Annuler » when some lines are already classified; the lists replace, as
+   they always have.
+3. **It never erases**: no answer, the line keeps what it had.
+4. **The selection never consults itself; the unsaved draft counts.**
+5. **Tinted until saved** (Fabrice: *« une couleur sur les cases »*). A choice
+   made by hand takes the tint away.
+6. **Four settings of the software**, not of the database: where to search
+   (all accounts), what to do in doubt (the most frequent, then the most
+   recent), the likeness of names (the same, else the nearest), how far back
+   (1 to 5 years or everything; 1 year). *« 1, 2, 3, 4, 5, tout l'historique :
+   c'est un peu plus fin. »* The period runs around the operation, before and
+   after, so that old statements profit too, with one month of margin for a
+   yearly payment that slipped.
+7. **Left to the engine's judgement**: a credit never answers for a debit; a
+   near name must share a whole word, and be nearer still to give a payee or a
+   project (« Boulangerie Paul » is not « Boulangerie Marie »); a bare cheque
+   only gives its payment mode; an operation classified without a project
+   votes for « no project », so that one holiday expense does not colour the
+   next ordinary one.
+8. **In the operations list too** (F02, Fabrice, 24/12/2026: *« la même
+   logique que dans la classification rapide »*). That list writes at once,
+   so it always asks, even when nothing is classified yet. An undo and a
+   « complete only » version were proposed and refused: *« pas de
+   psychotage »* — the same menu already deletes a whole selection in two
+   clicks. Above fifty operations it asks a second time (Fabrice, same day).
+   No tint there: it means « not saved yet ». Selected
+   sub-operations are left aside.
+
 ---
 
 ## How to add to this file

@@ -209,8 +209,8 @@ const MONTH_WORDS: [&str; 41] = [
 ];
 
 /// Les mots qui comptent dans un texte, trois au plus : la suite est une
-/// ville, un numéro, un mandat.
-fn words(raw: &str) -> Vec<String> {
+/// ville, un numéro, un mandat. « Déduire de l'historique » s'en sert aussi.
+pub(crate) fn words(raw: &str) -> Vec<String> {
     let (kept, _) = without_dates(raw);
     kept.split(|c: char| !c.is_alphanumeric())
         .map(|word| french_sort_key(word).to_uppercase())

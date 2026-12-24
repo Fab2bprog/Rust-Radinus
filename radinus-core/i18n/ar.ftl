@@ -3815,3 +3815,54 @@ regular-note = تُحسب تكلفة السنة من آخر مبلغ مدفوع�
 regular-column-remove = إزالة
 regular-restore = استعادة
 regular-bin-hint = إزالة سطر لا تغيّر شيئًا في حساباتك: فهو يخرج من هذه الدراسة فقط.
+quick-from-history = الاستنتاج من السجل السابق
+quick-history-question = بعض الصفوف المحددة مصنف من قبل. «إكمال» يملأ الخانات الفارغة فقط. «استبدال» يغير أيضا الخانات الأخرى، عندما يكون للسجل السابق جواب.
+quick-history-complete = إكمال
+quick-history-replace = استبدال
+quick-history-cell = مستنتج من السجل السابق، ولم يُحفظ بعد
+preferences-leaf-history = التصنيف حسب السجل السابق
+preferences-field-history-scope = أين يتم البحث:
+preferences-history-scope-all = كل الحسابات
+preferences-history-scope-open-first = الحساب المفتوح أولا
+preferences-history-scope-open-only = الحساب المفتوح فقط
+preferences-history-scope-help = «الحساب المفتوح أولا»: لا يتم الرجوع إلى الحسابات الأخرى إلا إذا لم يكن لهذا الحساب جواب.
+preferences-field-history-doubt = عند التردد:
+preferences-history-doubt-frequent = التصنيف الأكثر تكرارا
+preferences-history-doubt-recent = التصنيف الأحدث
+preferences-history-doubt-nothing = عدم اقتراح شيء
+preferences-history-doubt-help = ما يجب فعله عندما تكون عمليات بالاسم نفسه قد صُنفت بطرق مختلفة. عند تساوي التكرار، يُعتمد الأحدث.
+preferences-field-history-names = تشابه الأسماء:
+preferences-history-names-nearest = الاسم نفسه، وإلا فالأقرب
+preferences-history-names-same = الاسم نفسه فقط
+preferences-history-names-help = تُقارن الأسماء بعد حذف التواريخ والأرقام وكلمات البنك.
+preferences-field-history-years = إلى أي مدى يتم الرجوع:
+preferences-history-years-all = السجل السابق كله
+preferences-history-years-help = تُحسب المدة حول تاريخ العملية المراد تصنيفها، قبله وبعده، وليس ابتداء من اليوم.
+preferences-history-hint = تُستخدم هذه الإعدادات للأمر «الاستنتاج من السجل السابق» في نافذة «التصنيف السريع للعمليات»، أيا كانت القاعدة المفتوحة.
+preferences-history-years-1 = سنة واحدة
+preferences-history-years-2 = سنتان
+preferences-history-years-3 = 3 سنوات
+preferences-history-years-4 = 4 سنوات
+preferences-history-years-5 = 5 سنوات
+quick-deduced = { $count ->
+    [one] تم تصنيف عملية واحدة حسب السجل السابق.
+    [two] تم تصنيف عمليتين حسب السجل السابق.
+    [few] تم تصنيف { $count } عمليات حسب السجل السابق.
+    [many] تم تصنيف { $count } عملية حسب السجل السابق.
+   *[other] تم تصنيف { $count } عملية حسب السجل السابق.
+}
+quick-deduced-silent = { $count ->
+    [one] عملية واحدة بلا جواب.
+    [two] عمليتان بلا جواب.
+    [few] { $count } عمليات بلا جواب.
+    [many] { $count } عملية بلا جواب.
+   *[other] { $count } عملية بلا جواب.
+}
+quick-deduced-nothing = لم يتغير شيء: هذه الصفوف تحمل من قبل ما يقوله السجل السابق.
+operations-from-history = استنتاج التصنيف من السجل السابق
+operations-history-question = هل تريد تصنيف العمليات المحددة حسب السجل السابق؟ سيُحفظ التصنيف فورا.
+operations-history-many = { $count ->
+    [few] لقد حددت { $count } عمليات، وهذا عدد كبير. هل أنت متأكد من أنك تريد تغيير تصنيفها؟ سيُحفظ فورا.
+    [many] لقد حددت { $count } عملية، وهذا عدد كبير. هل أنت متأكد من أنك تريد تغيير تصنيفها؟ سيُحفظ فورا.
+   *[other] لقد حددت { $count } عملية، وهذا عدد كبير. هل أنت متأكد من أنك تريد تغيير تصنيفها؟ سيُحفظ فورا.
+}

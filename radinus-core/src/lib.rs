@@ -136,6 +136,11 @@ pub mod cheques;
 /// F05, et les règles dictées par Fabrice le 27/07/2026.
 pub mod quick_classification;
 
+/// « Déduire de l'historique » : ce que les opérations déjà classées disent
+/// d'une opération qui ne l'est pas. Le moteur de la commande que porte la
+/// classification rapide, et ses quatre réglages.
+pub mod from_history;
+
 /// Recurring-operation schedule generation (Phase 14). Dossier reference:
 /// 02_BASE_DE_DONNEES.md §3.7. Uses the author's `time_compute` crate once
 /// this module is implemented (see dependency registry, 08_ARCHITECTURE.md).

@@ -3635,3 +3635,46 @@ regular-note = העלות השנתית מבוססת על הסכום האחרון
 regular-column-remove = הסרה
 regular-restore = שחזור
 regular-bin-hint = הסרת שורה אינה משנה דבר בחשבונות שלכם: היא יוצאת רק מהבדיקה הזו.
+quick-from-history = הסקה מן ההיסטוריה
+quick-history-question = חלק מן השורות שנבחרו כבר מסווגות. ״השלמה״ ממלאת רק את התאים הריקים. ״החלפה״ משנה גם את האחרים, כאשר יש להיסטוריה תשובה.
+quick-history-complete = השלמה
+quick-history-replace = החלפה
+quick-history-cell = הוסק מן ההיסטוריה, עדיין לא נשמר
+preferences-leaf-history = סיווג לפי ההיסטוריה
+preferences-field-history-scope = היכן לחפש:
+preferences-history-scope-all = כל החשבונות
+preferences-history-scope-open-first = החשבון הפתוח תחילה
+preferences-history-scope-open-only = החשבון הפתוח בלבד
+preferences-history-scope-help = ״החשבון הפתוח תחילה״: החשבונות האחרים נבדקים רק אם אין לו תשובה.
+preferences-field-history-doubt = במקרה של ספק:
+preferences-history-doubt-frequent = הסיווג השכיח ביותר
+preferences-history-doubt-recent = הסיווג האחרון ביותר
+preferences-history-doubt-nothing = לא להציע דבר
+preferences-history-doubt-help = מה לעשות כאשר תנועות בעלות אותו שם סווגו בדרכים שונות. בשכיחות שווה, האחרונה קובעת.
+preferences-field-history-names = דמיון השמות:
+preferences-history-names-nearest = אותו שם, ואם אין, הקרוב ביותר
+preferences-history-names-same = אותו שם בלבד
+preferences-history-names-help = השמות מושווים ללא התאריכים, המספרים ומילות הבנק.
+preferences-field-history-years = עד כמה לאחור:
+preferences-history-years-all = כל ההיסטוריה
+preferences-history-years-help = התקופה נספרת סביב תאריך התנועה המסווגת, לפניו ואחריו, ולא מהיום.
+preferences-history-hint = הגדרות אלה משמשות את הפקודה ״הסקה מן ההיסטוריה״ בחלון ״סיווג מהיר של תנועות״, יהיה מסד הנתונים הפתוח אשר יהיה.
+preferences-history-years-1 = שנה אחת
+preferences-history-years-2 = שנתיים
+preferences-history-years-3 = 3 שנים
+preferences-history-years-4 = 4 שנים
+preferences-history-years-5 = 5 שנים
+quick-deduced = { $count ->
+    [one] תנועה אחת סווגה לפי ההיסטוריה.
+    [two] שתי תנועות סווגו לפי ההיסטוריה.
+   *[other] { $count } תנועות סווגו לפי ההיסטוריה.
+}
+quick-deduced-silent = { $count ->
+    [one] אחת ללא תשובה.
+    [two] שתיים ללא תשובה.
+   *[other] { $count } ללא תשובה.
+}
+quick-deduced-nothing = דבר לא השתנה: שורות אלה כבר נושאות את מה שאומרת ההיסטוריה.
+operations-from-history = הסקת הסיווג מן ההיסטוריה
+operations-history-question = לסווג את התנועות שנבחרו לפי ההיסטוריה? הסיווג יישמר מיד.
+operations-history-many = בחרת { $count } תנועות, וזה הרבה. האם ברצונך באמת לשנות את הסיווג שלהן? הוא יישמר מיד.

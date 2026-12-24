@@ -3584,3 +3584,44 @@ regular-note = Die Kosten eines Jahres gehen vom zuletzt gezahlten Betrag aus od
 regular-column-remove = Entfernen
 regular-restore = Wiederherstellen
 regular-bin-hint = Das Entfernen einer Zeile ändert nichts an Ihren Konten: Sie verlässt nur diese Studie.
+quick-from-history = Aus dem Verlauf ableiten
+quick-history-question = Einige der ausgewählten Zeilen sind bereits eingeordnet. „Ergänzen“ füllt nur die leeren Felder. „Ersetzen“ ändert auch die anderen, wenn der Verlauf eine Antwort hat.
+quick-history-complete = Ergänzen
+quick-history-replace = Ersetzen
+quick-history-cell = Aus dem Verlauf abgeleitet, noch nicht gespeichert
+preferences-leaf-history = Einordnung nach dem Verlauf
+preferences-field-history-scope = Wo suchen:
+preferences-history-scope-all = Alle Konten
+preferences-history-scope-open-first = Zuerst das geöffnete Konto
+preferences-history-scope-open-only = Nur das geöffnete Konto
+preferences-history-scope-help = „Zuerst das geöffnete Konto“: Die anderen Konten werden nur befragt, wenn dieses keine Antwort hat.
+preferences-field-history-doubt = Bei mehreren Antworten:
+preferences-history-doubt-frequent = Die häufigste Einordnung
+preferences-history-doubt-recent = Die neueste Einordnung
+preferences-history-doubt-nothing = Nichts vorschlagen
+preferences-history-doubt-help = Was zu tun ist, wenn Buchungen mit demselben Namen verschieden eingeordnet wurden. Bei gleicher Häufigkeit gilt die neueste.
+preferences-field-history-names = Ähnlichkeit der Namen:
+preferences-history-names-nearest = Gleicher Name, sonst der ähnlichste
+preferences-history-names-same = Nur der gleiche Name
+preferences-history-names-help = Die Namen werden ohne Datumsangaben, Nummern und Bankwörter verglichen.
+preferences-field-history-years = Wie weit zurück:
+preferences-history-years-all = Der gesamte Verlauf
+preferences-history-years-help = Der Zeitraum wird um das Datum der einzuordnenden Buchung gerechnet, davor und danach, nicht ab heute.
+preferences-history-hint = Diese Einstellungen gelten für „Aus dem Verlauf ableiten“ im Fenster „Schnelle Klassifizierung der Buchungen“, unabhängig von der geöffneten Datenbank.
+preferences-history-years-1 = 1 Jahr
+preferences-history-years-2 = 2 Jahre
+preferences-history-years-3 = 3 Jahre
+preferences-history-years-4 = 4 Jahre
+preferences-history-years-5 = 5 Jahre
+quick-deduced = { $count ->
+    [one] 1 Buchung nach dem Verlauf eingeordnet.
+   *[other] { $count } Buchungen nach dem Verlauf eingeordnet.
+}
+quick-deduced-silent = { $count ->
+    [one] 1 ohne Antwort.
+   *[other] { $count } ohne Antwort.
+}
+quick-deduced-nothing = Nichts hat sich geändert: Diese Zeilen tragen bereits, was der Verlauf sagt.
+operations-from-history = Einordnung aus dem Verlauf ableiten
+operations-history-question = Die ausgewählten Buchungen nach dem Verlauf einordnen? Die Einordnung wird sofort gespeichert.
+operations-history-many = Sie haben { $count } Buchungen ausgewählt, das sind viele. Möchten Sie ihre Einordnung wirklich ändern? Sie wird sofort gespeichert.

@@ -3655,3 +3655,48 @@ regular-note = Costul unui an pornește de la ultima sumă plătită sau de la p
 regular-column-remove = Scoateți
 regular-restore = Restaurați
 regular-bin-hint = Scoaterea unei linii nu schimbă nimic în conturile dumneavoastră: ea iese doar din acest studiu.
+quick-from-history = Deducere din istoric
+quick-history-question = Unele dintre rândurile alese sunt deja clasificate. „Completare” umple doar casetele goale. „Înlocuire” le schimbă și pe celelalte, când istoricul are un răspuns.
+quick-history-complete = Completare
+quick-history-replace = Înlocuire
+quick-history-cell = Dedus din istoric, încă nesalvat
+preferences-leaf-history = Clasificare după istoric
+preferences-field-history-scope = Unde se caută:
+preferences-history-scope-all = Toate conturile
+preferences-history-scope-open-first = Mai întâi contul deschis
+preferences-history-scope-open-only = Doar contul deschis
+preferences-history-scope-help = „Mai întâi contul deschis”: celelalte conturi sunt consultate doar dacă acesta nu are un răspuns.
+preferences-field-history-doubt = În caz de îndoială:
+preferences-history-doubt-frequent = Cea mai frecventă clasificare
+preferences-history-doubt-recent = Cea mai recentă clasificare
+preferences-history-doubt-nothing = Nu se propune nimic
+preferences-history-doubt-help = Ce se face când operațiuni cu același nume au fost clasificate în mai multe feluri. La frecvență egală, câștigă cea mai recentă.
+preferences-field-history-names = Asemănarea numelor:
+preferences-history-names-nearest = Același nume, altfel cel mai apropiat
+preferences-history-names-same = Doar același nume
+preferences-history-names-help = Numele sunt comparate fără date, numere și cuvintele băncii.
+preferences-field-history-years = Cât de departe în urmă:
+preferences-history-years-all = Tot istoricul
+preferences-history-years-help = Durata se socotește în jurul datei operațiunii de clasificat, înainte și după, nu de astăzi.
+preferences-history-hint = Aceste setări servesc comenzii „Deducere din istoric” din fereastra „Clasificarea rapidă a operațiunilor”, oricare ar fi baza deschisă.
+preferences-history-years-1 = 1 an
+preferences-history-years-2 = 2 ani
+preferences-history-years-3 = 3 ani
+preferences-history-years-4 = 4 ani
+preferences-history-years-5 = 5 ani
+quick-deduced = { $count ->
+    [one] O operațiune clasificată după istoric.
+    [few] { $count } operațiuni clasificate după istoric.
+   *[other] { $count } de operațiuni clasificate după istoric.
+}
+quick-deduced-silent = { $count ->
+    [one] Una fără răspuns.
+   *[other] { $count } fără răspuns.
+}
+quick-deduced-nothing = Nimic nu s-a schimbat: aceste rânduri au deja ceea ce spune istoricul.
+operations-from-history = Deducerea clasificării din istoric
+operations-history-question = Clasificați operațiunile alese după istoric? Clasificarea va fi salvată imediat.
+operations-history-many = { $count ->
+    [few] Ați ales { $count } operațiuni, sunt multe. Sigur doriți să le modificați clasificarea? Va fi salvată imediat.
+   *[other] Ați ales { $count } de operațiuni, sunt multe. Sigur doriți să le modificați clasificarea? Va fi salvată imediat.
+}

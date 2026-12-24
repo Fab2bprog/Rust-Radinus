@@ -155,6 +155,12 @@ export interface MenuAddition {
   /// Éteinte, l'entrée est montrée en grisé et son sous-menu ne s'ouvre pas :
   /// elle dit qu'elle existe, et qu'il lui manque quelque chose pour servir.
   enabled: boolean;
+  /// **Une entrée qui agit tout de suite**, sans sous-menu : « Déduire de
+  /// l'historique ». Ses `choices` ne servent alors pas.
+  run?: () => void;
+  /// **Tout en bas du menu, sous un trait**, après les exports (Fabrice,
+  /// 24/12/2026).
+  last?: boolean;
   choices: {
     label: string;
     /// Une marque posée sur le choix (`data-<name>="<value>"`), que la feuille
@@ -269,17 +275,27 @@ export function onRightClick(
     // Ce que la fenêtre ajoute, en tête, puis un trait : les exports viennent
     // après, tels qu'ils ont toujours été.
     const added = additions?.() ?? [];
+    const atTheEnd: HTMLElement[] = [];
     for (const addition of added) {
       const nest = document.createElement("div");
       nest.className = "context-menu__nest";
       const opener = document.createElement("button");
       opener.type = "button";
-      opener.className = "context-menu__entry context-menu__entry--opener";
+      const act = addition.run;
+      opener.className =
+        act === undefined
+          ? "context-menu__entry context-menu__entry--opener"
+          : "context-menu__entry";
       opener.textContent = addition.label;
       opener.disabled = !addition.enabled;
       nest.append(opener);
 
-      if (addition.enabled) {
+      if (act !== undefined) {
+        opener.addEventListener("click", () => {
+          close();
+          act();
+        });
+      } else if (addition.enabled) {
         const nested = document.createElement("div");
         nested.className = "context-menu__submenu";
         for (const choice of addition.choices) {
@@ -303,7 +319,11 @@ export function onRightClick(
           nest.classList.toggle("context-menu__nest--open");
         });
       }
-      menu.append(nest);
+      if (addition.last) {
+        atTheEnd.push(nest);
+      } else {
+        menu.append(nest);
+      }
     }
     // Les exports : à plat sous un trait, ou rangés dans leur propre
     // sous-menu quand la fenêtre l'a demandé.
@@ -341,6 +361,11 @@ export function onRightClick(
       entry.textContent = exportsUnder !== undefined ? format.name : t(format.key);
       entry.addEventListener("click", () => run(format.extension));
       exports.append(entry);
+    }
+    if (atTheEnd.length > 0) {
+      const rule = document.createElement("hr");
+      rule.className = "context-menu__rule";
+      menu.append(rule, ...atTheEnd);
     }
     document.body.append(menu);
     // **Un sous-menu s'ouvre du côté où il y a de la place.** À droite du

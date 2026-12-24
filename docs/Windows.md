@@ -53,6 +53,18 @@ tick box and a list in the banner, and as a column with its drop-down list in
 the table. A « Référence paiement » column follows the label (26/10/2026) — to
 see and filter, whole on hover, never edited here. Nothing reaches the database until the diskette is clicked.
 
+« Déduire de l'historique » (23/12/2026, P-86) fills them from operations of
+the same name classified before: by the right-click for the five
+classifications at once (`quick_classification_deduce`, which answers `ask`
+when « Compléter ou Remplacer ? » must be put first), or in one drop-down list
+of the band (`deduce` of `quick_classification_apply`). The deduced boxes are
+tinted until saved. The engine is `radinus_core::from_history`; its four
+settings are the « Classement d'après l'historique » sheet of the preferences.
+
+F02's right-click offers the same (« Déduire le classement de l'historique »,
+24/12/2026, `operations_deduce`): called without `only_empty` it writes
+nothing and says which question to ask, then it writes at once.
+
 F02 is the window everything else orbits: nineteen columns (« Référence
 paiement » joined on 19/10/2026, after the label, to see and filter only —
 it is changed in F03), the tree of mothers

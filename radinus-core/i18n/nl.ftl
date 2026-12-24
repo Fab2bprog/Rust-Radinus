@@ -3591,3 +3591,44 @@ regular-note = De kosten van een jaar gaan uit van het laatst betaalde bedrag, o
 regular-column-remove = Weghalen
 regular-restore = Terugzetten
 regular-bin-hint = Een regel weghalen verandert niets aan uw rekeningen: hij verdwijnt alleen uit deze studie.
+quick-from-history = Afleiden uit de geschiedenis
+quick-history-question = Sommige gekozen rijen zijn al ingedeeld. ‘Aanvullen’ vult alleen de lege vakken. ‘Vervangen’ wijzigt ook de andere, als de geschiedenis een antwoord heeft.
+quick-history-complete = Aanvullen
+quick-history-replace = Vervangen
+quick-history-cell = Afgeleid uit de geschiedenis, nog niet opgeslagen
+preferences-leaf-history = Indeling volgens de geschiedenis
+preferences-field-history-scope = Waar zoeken:
+preferences-history-scope-all = Alle rekeningen
+preferences-history-scope-open-first = Eerst de geopende rekening
+preferences-history-scope-open-only = Alleen de geopende rekening
+preferences-history-scope-help = ‘Eerst de geopende rekening’: de andere rekeningen worden alleen geraadpleegd als deze geen antwoord heeft.
+preferences-field-history-doubt = Bij twijfel:
+preferences-history-doubt-frequent = De meest voorkomende indeling
+preferences-history-doubt-recent = De meest recente indeling
+preferences-history-doubt-nothing = Niets voorstellen
+preferences-history-doubt-help = Wat te doen als boekingen met dezelfde naam verschillend zijn ingedeeld. Bij gelijke frequentie telt de meest recente.
+preferences-field-history-names = Gelijkenis van de namen:
+preferences-history-names-nearest = Dezelfde naam, anders de meest gelijkende
+preferences-history-names-same = Alleen dezelfde naam
+preferences-history-names-help = De namen worden vergeleken zonder de datums, de nummers en de woorden van de bank.
+preferences-field-history-years = Hoe ver terug:
+preferences-history-years-all = De hele geschiedenis
+preferences-history-years-help = De periode wordt gerekend rond de datum van de in te delen boeking, ervoor en erna, en niet vanaf vandaag.
+preferences-history-hint = Deze instellingen gelden voor ‘Afleiden uit de geschiedenis’ in het venster ‘Snelle classificatie van de boekingen’, welke database ook open is.
+preferences-history-years-1 = 1 jaar
+preferences-history-years-2 = 2 jaar
+preferences-history-years-3 = 3 jaar
+preferences-history-years-4 = 4 jaar
+preferences-history-years-5 = 5 jaar
+quick-deduced = { $count ->
+    [one] 1 boeking ingedeeld volgens de geschiedenis.
+   *[other] { $count } boekingen ingedeeld volgens de geschiedenis.
+}
+quick-deduced-silent = { $count ->
+    [one] 1 zonder antwoord.
+   *[other] { $count } zonder antwoord.
+}
+quick-deduced-nothing = Er is niets gewijzigd: deze rijen hebben al wat de geschiedenis zegt.
+operations-from-history = Indeling afleiden uit de geschiedenis
+operations-history-question = De gekozen boekingen indelen volgens de geschiedenis? De indeling wordt meteen opgeslagen.
+operations-history-many = U hebt { $count } boekingen gekozen, dat is veel. Weet u zeker dat u hun indeling wilt wijzigen? Die wordt meteen opgeslagen.

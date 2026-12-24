@@ -46,6 +46,7 @@
   /* « Recherche des doublons » : la ligne gardée, et celles qui partiront */
   --radinus-duplicate-kept-bg: #cdeccd;
   --radinus-duplicate-doomed-bg: #f6c9c9;
+  --radinus-deduced-bg: #fff0ad;
 
   /* Statistics matrix cells */
   --radinus-cell-negative-bg: #ff9999;

@@ -3595,3 +3595,44 @@ regular-note = Le coût d'une année part du dernier montant payé, ou des éch�
 regular-column-remove = Retirer
 regular-restore = Restaurer
 regular-bin-hint = Retirer une ligne ne change rien dans vos comptes : elle quitte seulement cette étude.
+quick-from-history = Déduire de l'historique
+quick-history-question = Certaines des lignes choisies sont déjà classées. « Compléter » ne remplit que les cases vides. « Remplacer » change aussi les autres, quand l'historique a une réponse.
+quick-history-complete = Compléter
+quick-history-replace = Remplacer
+quick-history-cell = Déduit de l'historique, pas encore enregistré
+preferences-leaf-history = Classement d'après l'historique
+preferences-field-history-scope = Où chercher :
+preferences-history-scope-all = Tous les comptes
+preferences-history-scope-open-first = Le compte ouvert d'abord
+preferences-history-scope-open-only = Le compte ouvert seulement
+preferences-history-scope-help = « Le compte ouvert d'abord » : les autres comptes ne sont consultés que si celui-ci n'a pas de réponse.
+preferences-field-history-doubt = En cas d'hésitation :
+preferences-history-doubt-frequent = Le classement le plus fréquent
+preferences-history-doubt-recent = Le classement le plus récent
+preferences-history-doubt-nothing = Ne rien proposer
+preferences-history-doubt-help = Que faire quand des opérations du même nom ont été classées de plusieurs façons. À fréquence égale, c'est la plus récente qui l'emporte.
+preferences-field-history-names = Ressemblance des noms :
+preferences-history-names-nearest = Le même nom, sinon le plus proche
+preferences-history-names-same = Le même nom seulement
+preferences-history-names-help = Les noms sont comparés sans les dates, les numéros ni les mots de la banque.
+preferences-field-history-years = Jusqu'où remonter :
+preferences-history-years-all = Tout l'historique
+preferences-history-years-help = La durée se compte autour de la date de l'opération à classer, avant et après, et non depuis aujourd'hui.
+preferences-history-hint = Ces réglages servent à « Déduire de l'historique », dans la fenêtre « Classification rapide des opérations », quelle que soit la base ouverte.
+preferences-history-years-1 = 1 an
+preferences-history-years-2 = 2 ans
+preferences-history-years-3 = 3 ans
+preferences-history-years-4 = 4 ans
+preferences-history-years-5 = 5 ans
+quick-deduced = { $count ->
+    [one] 1 opération classée d'après l'historique.
+   *[other] { $count } opérations classées d'après l'historique.
+}
+quick-deduced-silent = { $count ->
+    [one] 1 sans réponse.
+   *[other] { $count } sans réponse.
+}
+quick-deduced-nothing = Rien n'a changé : ces lignes portent déjà ce que dit l'historique.
+operations-from-history = Déduire le classement de l'historique
+operations-history-question = Classer les opérations choisies d'après l'historique ? Le classement sera enregistré tout de suite.
+operations-history-many = Vous avez choisi { $count } opérations, c'est beaucoup. Êtes-vous certain de vouloir modifier leur classement ? Il sera enregistré tout de suite.

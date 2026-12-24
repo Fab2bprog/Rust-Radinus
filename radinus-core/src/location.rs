@@ -128,6 +128,12 @@ pub struct SoftwareConfig {
     #[serde(default)]
     pub duplicates: Option<serde_json::Value>,
 
+    /// **Les préférences « Classement d'après l'historique »** (Fabrice,
+    /// 23/12/2026), gardées et lues comme celles des doublons
+    /// ([`crate::from_history::Preferences`]).
+    #[serde(default)]
+    pub from_history: Option<serde_json::Value>,
+
     /// **L'apparence** (Fabrice, 30/10/2026, P-80) : `system`, `light`,
     /// `sepia` ou `dark`. `None`, ou un mot inconnu : « Suivre le système »
     /// (Fabrice, 31/10/2026 : « les utilisateurs pas heureux changeront le
@@ -284,6 +290,16 @@ impl SoftwareConfig {
 
     pub fn set_duplicates_preferences(&mut self, preferences: &crate::duplicates::Preferences) {
         self.duplicates = Some(preferences.to_json());
+    }
+
+    /// Les préférences de « Déduire de l'historique » ; les valeurs par défaut
+    /// pour tout ce qui manque ou ne se lit pas.
+    pub fn history_preferences(&self) -> crate::from_history::Preferences {
+        crate::from_history::Preferences::from_json(self.from_history.as_ref())
+    }
+
+    pub fn set_history_preferences(&mut self, preferences: &crate::from_history::Preferences) {
+        self.from_history = Some(preferences.to_json());
     }
 
     /// Enregistre les deux menus OFX, et oublie les deux anciennes cases.
@@ -972,6 +988,7 @@ mod tests {
             ofx_memo_in_label: Some(true),
             ofx_memo_in_reference: Some(false),
             duplicates: Some(serde_json::json!({ "max_days": 3, "likeness": "strict" })),
+            from_history: None,
             appearance: Some("sepia".to_string()),
         };
         write_config(&root, &config).unwrap();

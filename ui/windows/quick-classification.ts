@@ -57,6 +57,8 @@ interface Row {
   status_id: number;
   /// 1 à vérifier, 2 vérifiée, 3 douteuse, 4 contestée.
   verification_id: number;
+  /// Les caractéristiques déduites de l'historique et pas encore enregistrées.
+  deduced: string[];
 }
 
 interface Lines {
@@ -161,6 +163,15 @@ const CHARACTERISTICS = [
 
 type Which = (typeof CHARACTERISTICS)[number]["key"];
 
+/// **Ce que l'historique sait dire** (Fabrice, 23/12/2026) : les cinq
+/// classements. Le statut et la vérification disent où en est une opération,
+/// pas ce qu'elle est.
+const DEDUCIBLE: readonly Which[] = ["category", "assignment", "payment-mode", "payee", "project"];
+
+/// La valeur de « Déduire de l'historique » dans un menu du bandeau. Ce n'est
+/// pas une clef : chaque ligne recevra sa propre réponse.
+const FROM_HISTORY = "history";
+
 const element = <T extends HTMLElement>(id: string): T =>
   document.getElementById(id) as T;
 
@@ -224,27 +235,33 @@ function classificationColumn(
     cell: which.text,
     width,
     minWidth,
-    ...(coloured
-      ? {
-          key: which.value,
-          render: (row: Row, cell: HTMLElement) => {
-            cell.textContent = which.text(row);
-            cell.classList.add("list__cell--verification");
-            cell.dataset.verification = String(which.value(row));
-          },
-        }
-      : {}),
+    ...(coloured ? { key: which.value } : {}),
+    // **Une case déduite de l'historique est teintée** jusqu'à
+    // l'enregistrement : c'est ce qu'il faut relire (Fabrice, 23/12/2026).
+    render: (row: Row, cell: HTMLElement) => {
+      cell.textContent = which.text(row);
+      if (coloured) {
+        cell.classList.add("list__cell--verification");
+        cell.dataset.verification = String(which.value(row));
+      }
+      if (row.deduced.includes(which.key)) {
+        cell.classList.add("list__cell--deduced");
+        cell.title = t("quick-history-cell");
+      }
+    },
     editor: {
       options: () => options.get(which.key) ?? [],
       value: which.value,
-      ...(coloured
-        ? {
-            decorate: (row: Row, combo: HTMLSelectElement) => {
-              combo.classList.add("list__combo--verification");
-              combo.dataset.verification = String(which.value(row));
-            },
-          }
-        : {}),
+      decorate: (row: Row, combo: HTMLSelectElement) => {
+        if (coloured) {
+          combo.classList.add("list__combo--verification");
+          combo.dataset.verification = String(which.value(row));
+        }
+        if (row.deduced.includes(which.key)) {
+          combo.classList.add("list__combo--deduced");
+          combo.title = t("quick-history-cell");
+        }
+      },
       change: (row: Row, chosen: number) => {
         void invoke("quick_classification_set", {
           accountId,
@@ -393,6 +410,13 @@ function fillCharacteristics(): void {
       entry.value = String(item.id);
       entry.textContent = item.label;
       armed.menu.append(entry);
+      // Juste sous « Non précisé », là où Fabrice l'a placé.
+      if (armed.menu.options.length === 1 && DEDUCIBLE.includes(which.key)) {
+        const deduce = document.createElement("option");
+        deduce.value = FROM_HISTORY;
+        deduce.textContent = t("quick-from-history");
+        armed.menu.append(deduce);
+      }
     }
     if (chosen !== "" && Array.from(armed.menu.options).some((entry) => entry.value === chosen)) {
       armed.menu.value = chosen;
@@ -428,11 +452,19 @@ function askedChange(): Record<string, number | null> {
   };
   for (const which of CHARACTERISTICS) {
     const armed = boxes.get(which.key);
-    if (armed?.box.checked) {
+    if (armed?.box.checked && armed.menu.value !== FROM_HISTORY) {
       change[which.field] = Number(armed.menu.value);
     }
   }
   return change;
+}
+
+/// Les cases cochées dont le menu dit « Déduire de l'historique ».
+function askedDeductions(): Which[] {
+  return DEDUCIBLE.filter((which) => {
+    const armed = boxes.get(which);
+    return armed?.box.checked && armed.menu.value === FROM_HISTORY;
+  });
 }
 
 function somethingIsChecked(): boolean {
@@ -476,7 +508,39 @@ async function applyToSelection(): Promise<void> {
       accountId,
       ids: table.selected(),
       change: askedChange(),
+      deduce: askedDeductions(),
     });
+    await reload();
+    say(done.said);
+  } catch (error) {
+    say(tError("ui-save-failed", error), true);
+  }
+}
+
+/// **Le clic droit « Déduire de l'historique »** (Fabrice, 23/12/2026) : les
+/// cinq classements d'un coup, en mémoire seulement.
+///
+/// Le noyau dit s'il faut demander : quand des lignes sont déjà classées, il
+/// n'a rien fait, et c'est à l'utilisateur de choisir entre compléter et
+/// remplacer. Les menus du bandeau, eux, remplacent sans demander.
+async function deduceTheSelection(): Promise<void> {
+  const ids = table.selected();
+  const ask = (onlyEmpty: boolean | null): Promise<Applied & { ask: boolean }> =>
+    invoke("quick_classification_deduce", { accountId, ids, onlyEmpty });
+  try {
+    let done = await ask(null);
+    if (done.ask) {
+      const answer = await askThreeWays(
+        t("quick-history-question"),
+        t("quick-history-complete"),
+        t("quick-history-replace"),
+        t("ui-cancel"),
+      );
+      if (answer === "stay") {
+        return;
+      }
+      done = await ask(answer === "first");
+    }
     await reload();
     say(done.said);
   } catch (error) {
@@ -679,7 +743,14 @@ void (async () => {
   await dress(false);
   // L'export au clic droit ne pose aucun mot et ne se refait pas : c'est une
   // écoute sur le tableau, et une seconde ferait deux exports pour un clic.
-  table.exportOnRightClick(say);
+  table.exportOnRightClick(say, () => [
+    {
+      label: t("quick-from-history"),
+      enabled: table.selected().length > 0,
+      run: () => void deduceTheSelection(),
+      choices: [],
+    },
+  ]);
 
   const failure = await invoke<string | null>("startup_error");
   if (failure) {

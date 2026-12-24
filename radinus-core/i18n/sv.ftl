@@ -3575,3 +3575,44 @@ regular-note = Årskostnaden utgår från det senast betalda beloppet, eller fr�
 regular-column-remove = Ta bort
 regular-restore = Återställ
 regular-bin-hint = Att ta bort en rad ändrar ingenting i dina konton: den lämnar bara den här studien.
+quick-from-history = Härled från historiken
+quick-history-question = Några av de valda raderna är redan klassificerade. ”Fyll i” fyller bara de tomma rutorna. ”Ersätt” ändrar även de andra, när historiken har ett svar.
+quick-history-complete = Fyll i
+quick-history-replace = Ersätt
+quick-history-cell = Härlett från historiken, inte sparat ännu
+preferences-leaf-history = Klassificering efter historiken
+preferences-field-history-scope = Var sökningen görs:
+preferences-history-scope-all = Alla konton
+preferences-history-scope-open-first = Det öppna kontot först
+preferences-history-scope-open-only = Endast det öppna kontot
+preferences-history-scope-help = ”Det öppna kontot först”: de andra kontona används bara om det här inte har något svar.
+preferences-field-history-doubt = Vid tvekan:
+preferences-history-doubt-frequent = Den vanligaste klassificeringen
+preferences-history-doubt-recent = Den senaste klassificeringen
+preferences-history-doubt-nothing = Föreslå ingenting
+preferences-history-doubt-help = Vad som ska göras när transaktioner med samma namn har klassificerats olika. Är de lika vanliga gäller den senaste.
+preferences-field-history-names = Likhet mellan namn:
+preferences-history-names-nearest = Samma namn, annars det närmaste
+preferences-history-names-same = Endast samma namn
+preferences-history-names-help = Namnen jämförs utan datum, nummer och bankens egna ord.
+preferences-field-history-years = Hur långt tillbaka:
+preferences-history-years-all = Hela historiken
+preferences-history-years-help = Perioden räknas kring datumet för transaktionen som klassificeras, före och efter, inte från i dag.
+preferences-history-hint = De här inställningarna används av ”Härled från historiken” i fönstret ”Snabb klassificering av transaktioner”, oavsett vilken databas som är öppen.
+preferences-history-years-1 = 1 år
+preferences-history-years-2 = 2 år
+preferences-history-years-3 = 3 år
+preferences-history-years-4 = 4 år
+preferences-history-years-5 = 5 år
+quick-deduced = { $count ->
+    [one] 1 transaktion klassificerad efter historiken.
+   *[other] { $count } transaktioner klassificerade efter historiken.
+}
+quick-deduced-silent = { $count ->
+    [one] 1 utan svar.
+   *[other] { $count } utan svar.
+}
+quick-deduced-nothing = Ingenting ändrades: raderna har redan det som historiken säger.
+operations-from-history = Härled klassificeringen från historiken
+operations-history-question = Klassificera de valda transaktionerna efter historiken? Klassificeringen sparas direkt.
+operations-history-many = Du har valt { $count } transaktioner, det är många. Är du säker på att du vill ändra deras klassificering? Den sparas direkt.

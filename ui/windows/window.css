@@ -1610,6 +1610,14 @@ select[data-verification] option[value="4"] {
   line-height: 1;
 }
 
+/* Une case déduite de l'historique, tant qu'elle n'est pas enregistrée
+   (Fabrice, 23/12/2026) : ce qu'il faut relire. La ligne choisie la garde,
+   sur la case comme sur sa liste déroulante. */
+.list__cell--deduced,
+.list__combo.list__combo--deduced {
+  background-color: var(--radinus-deduced-bg);
+}
+
 /* The handle between two columns. Thin, on the right edge of each header
    cell; dragging it widens the column, double-clicking puts back its own
    width (author's request, 25/07/2026). */

@@ -687,35 +687,57 @@ fn date_at(chars: &[char], start: usize) -> Option<(usize, Option<(u32, u32)>)> 
 /// importé — compte aussi, mais d'autant moins qu'il est court : « CARTE »
 /// seul se retrouve dans toutes les opérations par carte et ne prouve rien.
 pub fn similarity(one: &str, other: &str) -> f64 {
-    if one.is_empty() || other.is_empty() {
-        return 0.0;
+    Profile::of(one).similarity(&Profile::of(other))
+}
+
+/// Une clef et ses paires de lettres, comptées d'avance : qui compare un nom à
+/// des milliers d'autres ne les recompte pas à chaque fois.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(crate) struct Profile {
+    key: String,
+    length: usize,
+    /// Rangées, avec leurs répétitions.
+    pairs: Vec<(char, char)>,
+}
+
+impl Profile {
+    pub(crate) fn of(key: &str) -> Profile {
+        let chars: Vec<char> = key.chars().collect();
+        let mut pairs: Vec<(char, char)> = chars.windows(2).map(|two| (two[0], two[1])).collect();
+        pairs.sort_unstable();
+        Profile { key: key.to_string(), length: chars.len(), pairs }
     }
-    if one == other {
-        return 1.0;
-    }
-    let pairs = |text: &str| -> HashMap<(char, char), usize> {
-        let chars: Vec<char> = text.chars().collect();
-        let mut counted = HashMap::new();
-        for window in chars.windows(2) {
-            *counted.entry((window[0], window[1])).or_insert(0) += 1;
+
+    /// Voir [`similarity`].
+    pub(crate) fn similarity(&self, other: &Profile) -> f64 {
+        if self.key.is_empty() || other.key.is_empty() {
+            return 0.0;
         }
-        counted
-    };
-    let (pairs_one, pairs_other) = (pairs(one), pairs(other));
-    let count = |pairs: &HashMap<(char, char), usize>| pairs.values().sum::<usize>();
-    let (count_one, count_other) = (count(&pairs_one), count(&pairs_other));
-    if count_one == 0 || count_other == 0 {
-        return 0.0;
+        if self.key == other.key {
+            return 1.0;
+        }
+        let (count_one, count_other) = (self.pairs.len(), other.pairs.len());
+        if count_one == 0 || count_other == 0 {
+            return 0.0;
+        }
+        let (mut rank, mut rank_other, mut common) = (0, 0, 0_usize);
+        while rank < count_one && rank_other < count_other {
+            match self.pairs[rank].cmp(&other.pairs[rank_other]) {
+                std::cmp::Ordering::Less => rank += 1,
+                std::cmp::Ordering::Greater => rank_other += 1,
+                std::cmp::Ordering::Equal => {
+                    common += 1;
+                    rank += 1;
+                    rank_other += 1;
+                }
+            }
+        }
+        let dice = 2.0 * common as f64 / (count_one + count_other) as f64;
+        let shorter = self.length.min(other.length) as f64;
+        let contained =
+            0.9 * common as f64 / count_one.min(count_other) as f64 * (shorter / 10.0).min(1.0);
+        dice.max(contained).min(0.99)
     }
-    let common: usize = pairs_one
-        .iter()
-        .map(|(pair, n)| (*n).min(*pairs_other.get(pair).unwrap_or(&0)))
-        .sum();
-    let dice = 2.0 * common as f64 / (count_one + count_other) as f64;
-    let shorter = one.chars().count().min(other.chars().count()) as f64;
-    let contained =
-        0.9 * common as f64 / count_one.min(count_other) as f64 * (shorter / 10.0).min(1.0);
-    dice.max(contained).min(0.99)
 }
 
 // --- Le traitement : reprise et suppression (étape E, 29/10/2026) ---------

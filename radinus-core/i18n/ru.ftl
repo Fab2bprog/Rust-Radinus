@@ -3717,3 +3717,51 @@ regular-note = Стоимость года считается по послед�
 regular-column-remove = Убрать
 regular-restore = Восстановить
 regular-bin-hint = Удаление строки ничего не меняет в ваших счетах: она исчезает только из этого расчёта.
+quick-from-history = Определить по истории
+quick-history-question = Некоторые из выбранных строк уже классифицированы. «Дополнить» заполняет только пустые ячейки. «Заменить» меняет и остальные, если в истории есть ответ.
+quick-history-complete = Дополнить
+quick-history-replace = Заменить
+quick-history-cell = Определено по истории, ещё не сохранено
+preferences-leaf-history = Классификация по истории
+preferences-field-history-scope = Где искать:
+preferences-history-scope-all = Все счета
+preferences-history-scope-open-first = Сначала открытый счёт
+preferences-history-scope-open-only = Только открытый счёт
+preferences-history-scope-help = «Сначала открытый счёт»: остальные счета просматриваются, только если в этом ответа нет.
+preferences-field-history-doubt = Если есть сомнения:
+preferences-history-doubt-frequent = Самая частая классификация
+preferences-history-doubt-recent = Самая последняя классификация
+preferences-history-doubt-nothing = Ничего не предлагать
+preferences-history-doubt-help = Что делать, если операции с одним названием классифицированы по-разному. При равной частоте берётся самая последняя.
+preferences-field-history-names = Сходство названий:
+preferences-history-names-nearest = То же название, иначе самое близкое
+preferences-history-names-same = Только то же название
+preferences-history-names-help = Названия сравниваются без дат, номеров и служебных слов банка.
+preferences-field-history-years = За какой срок:
+preferences-history-years-all = Вся история
+preferences-history-years-help = Срок отсчитывается от даты классифицируемой операции, до и после неё, а не от сегодняшнего дня.
+preferences-history-hint = Эти настройки используются командой «Определить по истории» в окне «Быстрая классификация операций», какая бы база ни была открыта.
+preferences-history-years-1 = 1 год
+preferences-history-years-2 = 2 года
+preferences-history-years-3 = 3 года
+preferences-history-years-4 = 4 года
+preferences-history-years-5 = 5 лет
+quick-deduced = { $count ->
+    [one] По истории классифицирована { $count } операция.
+    [few] По истории классифицировано { $count } операции.
+    [many] По истории классифицировано { $count } операций.
+   *[other] По истории классифицировано { $count } операции.
+}
+quick-deduced-silent = { $count ->
+    [one] { $count } без ответа.
+   *[other] { $count } без ответа.
+}
+quick-deduced-nothing = Ничего не изменилось: в этих строках уже стоит то, что говорит история.
+operations-from-history = Определить классификацию по истории
+operations-history-question = Классифицировать выбранные операции по истории? Классификация будет сохранена сразу.
+operations-history-many = { $count ->
+    [one] Выбрана { $count } операция, это много. Вы уверены, что хотите изменить их классификацию? Она будет сохранена сразу.
+    [few] Выбрано { $count } операции, это много. Вы уверены, что хотите изменить их классификацию? Она будет сохранена сразу.
+    [many] Выбрано { $count } операций, это много. Вы уверены, что хотите изменить их классификацию? Она будет сохранена сразу.
+   *[other] Выбрано { $count } операции, это много. Вы уверены, что хотите изменить их классификацию? Она будет сохранена сразу.
+}

@@ -3578,3 +3578,44 @@ regular-note = Vuoden kustannus perustuu viimeksi maksettuun summaan tai, jos su
 regular-column-remove = Poista
 regular-restore = Palauta
 regular-bin-hint = Rivin poistaminen ei muuta mitään tileilläsi: se poistuu vain tästä laskelmasta.
+quick-from-history = Päättele historiasta
+quick-history-question = Osa valituista riveistä on jo luokiteltu. ”Täydennä” täyttää vain tyhjät kentät. ”Korvaa” muuttaa muutkin, kun historiasta löytyy vastaus.
+quick-history-complete = Täydennä
+quick-history-replace = Korvaa
+quick-history-cell = Päätelty historiasta, ei vielä tallennettu
+preferences-leaf-history = Luokittelu historian mukaan
+preferences-field-history-scope = Mistä haetaan:
+preferences-history-scope-all = Kaikki tilit
+preferences-history-scope-open-first = Ensin avoinna oleva tili
+preferences-history-scope-open-only = Vain avoinna oleva tili
+preferences-history-scope-help = ”Ensin avoinna oleva tili”: muista tileistä haetaan vain, jos tältä ei löydy vastausta.
+preferences-field-history-doubt = Epäselvässä tapauksessa:
+preferences-history-doubt-frequent = Yleisin luokittelu
+preferences-history-doubt-recent = Viimeisin luokittelu
+preferences-history-doubt-nothing = Ei ehdoteta mitään
+preferences-history-doubt-help = Mitä tehdään, kun samannimisiä tapahtumia on luokiteltu eri tavoin. Jos luokittelut ovat yhtä yleisiä, viimeisin ratkaisee.
+preferences-field-history-names = Nimien samankaltaisuus:
+preferences-history-names-nearest = Sama nimi, muuten lähin
+preferences-history-names-same = Vain sama nimi
+preferences-history-names-help = Nimiä verrataan ilman päivämääriä, numeroita ja pankin omia sanoja.
+preferences-field-history-years = Kuinka kauas taaksepäin:
+preferences-history-years-all = Koko historia
+preferences-history-years-help = Aika lasketaan luokiteltavan tapahtuman päivästä, ennen ja jälkeen, ei tästä päivästä.
+preferences-history-hint = Näitä asetuksia käyttää toiminto ”Päättele historiasta” ikkunassa ”Tapahtumien nopea luokittelu”, avoinna olevasta tietokannasta riippumatta.
+preferences-history-years-1 = 1 vuosi
+preferences-history-years-2 = 2 vuotta
+preferences-history-years-3 = 3 vuotta
+preferences-history-years-4 = 4 vuotta
+preferences-history-years-5 = 5 vuotta
+quick-deduced = { $count ->
+    [one] 1 tapahtuma luokiteltu historian mukaan.
+   *[other] { $count } tapahtumaa luokiteltu historian mukaan.
+}
+quick-deduced-silent = { $count ->
+    [one] 1 ilman vastausta.
+   *[other] { $count } ilman vastausta.
+}
+quick-deduced-nothing = Mikään ei muuttunut: näillä riveillä on jo historian mukainen luokittelu.
+operations-from-history = Päättele luokittelu historiasta
+operations-history-question = Luokitellaanko valitut tapahtumat historian mukaan? Luokittelu tallennetaan heti.
+operations-history-many = Olet valinnut { $count } tapahtumaa, se on paljon. Haluatko varmasti muuttaa niiden luokittelua? Se tallennetaan heti.

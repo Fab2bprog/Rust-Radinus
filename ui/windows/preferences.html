@@ -259,6 +259,48 @@
           <p class="pane__hint" id="duplicates-hint"></p>
         </section>
 
+        <!-- La feuille « Classement d'après l'historique », sous la même
+             branche (Fabrice, 23/12/2026) : les quatre réglages de « Déduire
+             de l'historique », la commande de la classification rapide. Des
+             réglages du logiciel, comme ceux des doublons : la feuille vit
+             sans base ouverte. -->
+        <section class="pane" id="pane-history" hidden>
+          <h2 class="pane__title" id="history-title"></h2>
+          <div class="form">
+            <label class="form__label" for="history-scope" id="history-scope-label"></label>
+            <select class="form__field" id="history-scope">
+              <option value="all" id="history-scope-all"></option>
+              <option value="open-first" id="history-scope-open-first"></option>
+              <option value="open-only" id="history-scope-open-only"></option>
+            </select>
+
+            <label class="form__label" for="history-doubt" id="history-doubt-label"></label>
+            <select class="form__field" id="history-doubt">
+              <option value="frequent" id="history-doubt-frequent"></option>
+              <option value="recent" id="history-doubt-recent"></option>
+              <option value="nothing" id="history-doubt-nothing"></option>
+            </select>
+
+            <label class="form__label" for="history-names" id="history-names-label"></label>
+            <select class="form__field" id="history-names">
+              <option value="nearest" id="history-names-nearest"></option>
+              <option value="same" id="history-names-same"></option>
+            </select>
+
+            <label class="form__label" for="history-years" id="history-years-label"></label>
+            <select class="form__field" id="history-years">
+              <option value="1" id="history-years-1"></option>
+              <option value="2" id="history-years-2"></option>
+              <option value="3" id="history-years-3"></option>
+              <option value="4" id="history-years-4"></option>
+              <option value="5" id="history-years-5"></option>
+              <option value="0" id="history-years-0"></option>
+            </select>
+          </div>
+          <button class="table-layouts__reset" id="history-defaults" type="button"></button>
+          <p class="pane__hint" id="history-hint"></p>
+        </section>
+
         <!-- La feuille « Tarif d'électricité », sous la branche « Outils »
              (Fabrice, 09/10/2026 : « on pourra mémoriser cela, cela sera
              enregistré en tant que préférences et modifiable dans le panneau

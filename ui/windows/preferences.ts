@@ -88,6 +88,9 @@ const LEAVES: [string, string, string][] = [
   // La recherche des doublons est au menu Comptes : sa feuille aussi, sous le
   // même mot (29/10/2026).
   ["duplicates", "preferences-leaf-duplicates", "menu-accounts"],
+  // La classification rapide s'ouvre depuis la liste d'un compte : sa feuille
+  // va sous la même branche (23/12/2026).
+  ["history", "preferences-leaf-history", "menu-accounts"],
   ["electricity", "preferences-leaf-electricity", "preferences-branch-tools"],
   ["comfort", "preferences-leaf-comfort", "preferences-branch-reset"],
 ];
@@ -130,6 +133,7 @@ let reserve = {
   ofxLabel: "",
   ofxReference: "",
   duplicates: "",
+  history: "",
 };
 
 /// Les deux réglages des relevés OFX (19/10/2026).
@@ -153,6 +157,7 @@ function current(): {
   ofxLabel: string;
   ofxReference: string;
   duplicates: string;
+  history: string;
 } {
   return {
     choice: currencyField.value,
@@ -169,6 +174,7 @@ function current(): {
     ofxLabel: ofxLabelField.value,
     ofxReference: ofxReferenceField.value,
     duplicates: JSON.stringify(duplicatesFields()),
+    history: JSON.stringify(historyFields()),
   };
 }
 
@@ -225,6 +231,39 @@ function placeDuplicates(preferences: DuplicatesPreferences): void {
     box.checked = preferences.levels.includes(box.dataset.level ?? "");
   }
   duplicatesVentilation.value = preferences.ventilation;
+}
+
+// --- Le classement d'après l'historique (Fabrice, 23/12/2026) ---------------------
+
+interface HistoryPreferences {
+  scope: string;
+  doubt: string;
+  names: string;
+  /// De 1 à 5 ; 0 : tout l'historique.
+  years: number;
+}
+
+let historyDefaults: HistoryPreferences | null = null;
+
+const historyScope = element<HTMLSelectElement>("history-scope");
+const historyDoubt = element<HTMLSelectElement>("history-doubt");
+const historyNames = element<HTMLSelectElement>("history-names");
+const historyYears = element<HTMLSelectElement>("history-years");
+
+function historyFields(): HistoryPreferences {
+  return {
+    scope: historyScope.value,
+    doubt: historyDoubt.value,
+    names: historyNames.value,
+    years: Number(historyYears.value),
+  };
+}
+
+function placeHistory(preferences: HistoryPreferences): void {
+  historyScope.value = preferences.scope;
+  historyDoubt.value = preferences.doubt;
+  historyNames.value = preferences.names;
+  historyYears.value = String(preferences.years);
 }
 
 // --- Le tarif d'électricité (Fabrice, 09/10/2026) ---------------------------------
@@ -295,6 +334,7 @@ function modified(): boolean {
     now.ofxLabel !== reserve.ofxLabel ||
     now.ofxReference !== reserve.ofxReference ||
     now.duplicates !== reserve.duplicates ||
+    now.history !== reserve.history ||
     // Le signe personnalisé ne compte que si c'est lui qu'on emploie : l'avoir
     // tapé puis avoir choisi « Euros » ne modifie rien.
     (now.choice === "perso" && now.custom !== reserve.custom)
@@ -538,6 +578,11 @@ async function load(): Promise<void> {
     }>("preferences_duplicates");
     duplicatesDefaults = duplicates.defaults;
     placeDuplicates(duplicates.value);
+    const history = await invoke<{ value: HistoryPreferences; defaults: HistoryPreferences }>(
+      "preferences_history",
+    );
+    historyDefaults = history.defaults;
+    placeHistory(history.value);
 
     reserve = current();
     showCustomIfNeeded();
@@ -589,6 +634,9 @@ async function save(): Promise<void> {
         say(String(error), true);
         return;
       }
+    }
+    if (now.history !== reserve.history) {
+      await invoke("save_preferences_history", { preferences: historyFields() });
     }
     if (now.ofxLabel !== reserve.ofxLabel || now.ofxReference !== reserve.ofxReference) {
       await invoke("save_preferences_ofx", { label: now.ofxLabel, reference: now.ofxReference });
@@ -706,6 +754,11 @@ element<HTMLButtonElement>("duplicates-defaults").addEventListener("click", () =
     placeDuplicates(duplicatesDefaults);
   }
 });
+element<HTMLButtonElement>("history-defaults").addEventListener("click", () => {
+  if (historyDefaults !== null) {
+    placeHistory(historyDefaults);
+  }
+});
 element<HTMLButtonElement>("save").addEventListener("click", () => void save());
 element<HTMLButtonElement>("close").addEventListener("click", () => void leave());
 
@@ -798,6 +851,27 @@ async function dress(): Promise<void> {
     ["duplicates-ventilation-warn", "preferences-duplicates-ventilation-warn"],
     ["duplicates-defaults", "preferences-duplicates-defaults"],
     ["duplicates-hint", "preferences-duplicates-hint"],
+    ["history-title", "preferences-leaf-history"],
+    ["history-scope-label", "preferences-field-history-scope"],
+    ["history-scope-all", "preferences-history-scope-all"],
+    ["history-scope-open-first", "preferences-history-scope-open-first"],
+    ["history-scope-open-only", "preferences-history-scope-open-only"],
+    ["history-doubt-label", "preferences-field-history-doubt"],
+    ["history-doubt-frequent", "preferences-history-doubt-frequent"],
+    ["history-doubt-recent", "preferences-history-doubt-recent"],
+    ["history-doubt-nothing", "preferences-history-doubt-nothing"],
+    ["history-names-label", "preferences-field-history-names"],
+    ["history-names-nearest", "preferences-history-names-nearest"],
+    ["history-names-same", "preferences-history-names-same"],
+    ["history-years-label", "preferences-field-history-years"],
+    ["history-years-1", "preferences-history-years-1"],
+    ["history-years-2", "preferences-history-years-2"],
+    ["history-years-3", "preferences-history-years-3"],
+    ["history-years-4", "preferences-history-years-4"],
+    ["history-years-5", "preferences-history-years-5"],
+    ["history-years-0", "preferences-history-years-all"],
+    ["history-defaults", "preferences-duplicates-defaults"],
+    ["history-hint", "preferences-history-hint"],
     ["comfort-title", "preferences-leaf-comfort"],
     ["comfort-reset", "preferences-comfort-reset"],
     ["comfort-hint", "preferences-comfort-hint"],
@@ -821,6 +895,10 @@ async function dress(): Promise<void> {
       ["duplicates-ventilation-label", "duplicates-ventilation"],
       "preferences-duplicates-ventilation-help",
     ],
+    [["history-scope-label", "history-scope"], "preferences-history-scope-help"],
+    [["history-doubt-label", "history-doubt"], "preferences-history-doubt-help"],
+    [["history-names-label", "history-names"], "preferences-history-names-help"],
+    [["history-years-label", "history-years"], "preferences-history-years-help"],
   ] as const) {
     for (const id of ids) {
       element<HTMLElement>(id).title = t(key);

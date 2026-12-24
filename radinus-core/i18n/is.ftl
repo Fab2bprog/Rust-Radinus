@@ -3576,3 +3576,47 @@ regular-note = Árskostnaðurinn miðast við síðustu greiddu upphæð, eða g
 regular-column-remove = Taka út
 regular-restore = Endurheimta
 regular-bin-hint = Að taka línu út breytir engu á reikningunum þínum: hún fer aðeins úr þessari athugun.
+quick-from-history = Leiða af ferlinum
+quick-history-question = Sumar af völdu línunum eru þegar flokkaðar. „Fylla út“ fyllir aðeins auðu reitina. „Skipta út“ breytir einnig hinum þegar ferillinn á svar.
+quick-history-complete = Fylla út
+quick-history-replace = Skipta út
+quick-history-cell = Leitt af ferlinum, ekki enn vistað
+preferences-leaf-history = Flokkun eftir ferli
+preferences-field-history-scope = Hvar á að leita:
+preferences-history-scope-all = Allir reikningar
+preferences-history-scope-open-first = Opni reikningurinn fyrst
+preferences-history-scope-open-only = Aðeins opni reikningurinn
+preferences-history-scope-help = „Opni reikningurinn fyrst“: aðrir reikningar eru aðeins skoðaðir ef þessi á ekkert svar.
+preferences-field-history-doubt = Ef vafi leikur á:
+preferences-history-doubt-frequent = Algengasta flokkunin
+preferences-history-doubt-recent = Nýjasta flokkunin
+preferences-history-doubt-nothing = Stinga ekki upp á neinu
+preferences-history-doubt-help = Hvað gera skal þegar færslur með sama nafni hafa verið flokkaðar á ólíka vegu. Ef tíðnin er jöfn ræður sú nýjasta.
+preferences-field-history-names = Líkindi nafna:
+preferences-history-names-nearest = Sama nafn, annars það líkasta
+preferences-history-names-same = Aðeins sama nafn
+preferences-history-names-help = Nöfnin eru borin saman án dagsetninga, númera og orða bankans.
+preferences-field-history-years = Hversu langt aftur:
+preferences-history-years-all = Allur ferillinn
+preferences-history-years-help = Tímabilið er talið í kringum dagsetningu færslunnar sem á að flokka, fyrir og eftir, en ekki frá deginum í dag.
+preferences-history-hint = Þessar stillingar gilda fyrir „Leiða af ferlinum“ í glugganum „Hraðflokkun færslna“, hvaða gagnagrunnur sem er opinn.
+preferences-history-years-1 = 1 ár
+preferences-history-years-2 = 2 ár
+preferences-history-years-3 = 3 ár
+preferences-history-years-4 = 4 ár
+preferences-history-years-5 = 5 ár
+quick-deduced = { $count ->
+    [one] { $count } færsla flokkuð eftir ferli.
+   *[other] { $count } færslur flokkaðar eftir ferli.
+}
+quick-deduced-silent = { $count ->
+    [one] { $count } án svars.
+   *[other] { $count } án svars.
+}
+quick-deduced-nothing = Ekkert breyttist: þessar línur bera þegar það sem ferillinn segir.
+operations-from-history = Leiða flokkun af ferlinum
+operations-history-question = Flokka valdar færslur eftir ferli? Flokkunin verður vistuð strax.
+operations-history-many = { $count ->
+    [one] Þú hefur valið { $count } færslu, sem er mikið. Viltu örugglega breyta flokkun þeirra? Hún verður vistuð strax.
+   *[other] Þú hefur valið { $count } færslur, sem er mikið. Viltu örugglega breyta flokkun þeirra? Hún verður vistuð strax.
+}

@@ -3593,3 +3593,44 @@ regular-note = Το κόστος ενός έτους βασίζεται στο �
 regular-column-remove = Αφαίρεση
 regular-restore = Επαναφορά
 regular-bin-hint = Η αφαίρεση μιας γραμμής δεν αλλάζει τίποτα στους λογαριασμούς σας: φεύγει μόνο από αυτή τη μελέτη.
+quick-from-history = Συμπέρασμα από το ιστορικό
+quick-history-question = Ορισμένες από τις επιλεγμένες γραμμές είναι ήδη ταξινομημένες. Η «Συμπλήρωση» γεμίζει μόνο τα κενά πεδία. Η «Αντικατάσταση» αλλάζει και τα υπόλοιπα, όταν το ιστορικό έχει απάντηση.
+quick-history-complete = Συμπλήρωση
+quick-history-replace = Αντικατάσταση
+quick-history-cell = Προκύπτει από το ιστορικό, δεν έχει αποθηκευτεί ακόμη
+preferences-leaf-history = Ταξινόμηση βάσει ιστορικού
+preferences-field-history-scope = Πού να γίνεται αναζήτηση:
+preferences-history-scope-all = Όλοι οι λογαριασμοί
+preferences-history-scope-open-first = Πρώτα ο ανοιχτός λογαριασμός
+preferences-history-scope-open-only = Μόνο ο ανοιχτός λογαριασμός
+preferences-history-scope-help = «Πρώτα ο ανοιχτός λογαριασμός»: οι άλλοι λογαριασμοί εξετάζονται μόνο αν αυτός δεν έχει απάντηση.
+preferences-field-history-doubt = Σε περίπτωση δισταγμού:
+preferences-history-doubt-frequent = Η πιο συχνή ταξινόμηση
+preferences-history-doubt-recent = Η πιο πρόσφατη ταξινόμηση
+preferences-history-doubt-nothing = Καμία πρόταση
+preferences-history-doubt-help = Τι γίνεται όταν κινήσεις με το ίδιο όνομα έχουν ταξινομηθεί διαφορετικά. Σε ισοψηφία, ισχύει η πιο πρόσφατη.
+preferences-field-history-names = Ομοιότητα των ονομάτων:
+preferences-history-names-nearest = Ίδιο όνομα, αλλιώς το πιο κοντινό
+preferences-history-names-same = Μόνο ίδιο όνομα
+preferences-history-names-help = Τα ονόματα συγκρίνονται χωρίς τις ημερομηνίες, τους αριθμούς και τις λέξεις της τράπεζας.
+preferences-field-history-years = Πόσο πίσω:
+preferences-history-years-all = Όλο το ιστορικό
+preferences-history-years-help = Η διάρκεια μετράται γύρω από την ημερομηνία της κίνησης, πριν και μετά, και όχι από σήμερα.
+preferences-history-hint = Αυτές οι ρυθμίσεις χρησιμεύουν στην εντολή «Συμπέρασμα από το ιστορικό» του παραθύρου «Γρήγορη ταξινόμηση των κινήσεων», όποια βάση κι αν είναι ανοιχτή.
+preferences-history-years-1 = 1 έτος
+preferences-history-years-2 = 2 έτη
+preferences-history-years-3 = 3 έτη
+preferences-history-years-4 = 4 έτη
+preferences-history-years-5 = 5 έτη
+quick-deduced = { $count ->
+    [one] 1 κίνηση ταξινομήθηκε βάσει ιστορικού.
+   *[other] { $count } κινήσεις ταξινομήθηκαν βάσει ιστορικού.
+}
+quick-deduced-silent = { $count ->
+    [one] 1 χωρίς απάντηση.
+   *[other] { $count } χωρίς απάντηση.
+}
+quick-deduced-nothing = Τίποτα δεν άλλαξε: αυτές οι γραμμές έχουν ήδη ό,τι λέει το ιστορικό.
+operations-from-history = Συμπέρασμα ταξινόμησης από το ιστορικό
+operations-history-question = Να ταξινομηθούν οι επιλεγμένες κινήσεις βάσει ιστορικού; Η ταξινόμηση θα αποθηκευτεί αμέσως.
+operations-history-many = Έχετε επιλέξει { $count } κινήσεις, είναι πολλές. Θέλετε σίγουρα να αλλάξετε την ταξινόμησή τους; Θα αποθηκευτεί αμέσως.

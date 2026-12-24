@@ -3398,3 +3398,44 @@ regular-note = O custo de um ano parte do último montante pago, ou dos pagament
 regular-column-remove = Retirar
 regular-restore = Restaurar
 regular-bin-hint = Retirar uma linha não altera nada nas suas contas: apenas sai deste estudo.
+quick-from-history = Deduzir do histórico
+quick-history-question = Algumas das linhas escolhidas já estão classificadas. «Completar» preenche apenas as células vazias. «Substituir» altera também as outras, quando o histórico tem uma resposta.
+quick-history-complete = Completar
+quick-history-replace = Substituir
+quick-history-cell = Deduzido do histórico, ainda por guardar
+preferences-leaf-history = Classificação segundo o histórico
+preferences-field-history-scope = Onde procurar:
+preferences-history-scope-all = Todas as contas
+preferences-history-scope-open-first = Primeiro a conta aberta
+preferences-history-scope-open-only = Apenas a conta aberta
+preferences-history-scope-help = «Primeiro a conta aberta»: as outras contas só são consultadas se esta não tiver resposta.
+preferences-field-history-doubt = Em caso de dúvida:
+preferences-history-doubt-frequent = A classificação mais frequente
+preferences-history-doubt-recent = A classificação mais recente
+preferences-history-doubt-nothing = Não propor nada
+preferences-history-doubt-help = O que fazer quando operações com o mesmo nome foram classificadas de várias maneiras. Com igual frequência, vence a mais recente.
+preferences-field-history-names = Semelhança dos nomes:
+preferences-history-names-nearest = O mesmo nome, senão o mais parecido
+preferences-history-names-same = Apenas o mesmo nome
+preferences-history-names-help = Os nomes são comparados sem as datas, os números nem as palavras do banco.
+preferences-field-history-years = Até onde recuar:
+preferences-history-years-all = Todo o histórico
+preferences-history-years-help = A duração conta-se em torno da data da operação a classificar, antes e depois, e não a partir de hoje.
+preferences-history-hint = Estas definições servem para «Deduzir do histórico», na janela «Classificação rápida das operações», seja qual for a base aberta.
+preferences-history-years-1 = 1 ano
+preferences-history-years-2 = 2 anos
+preferences-history-years-3 = 3 anos
+preferences-history-years-4 = 4 anos
+preferences-history-years-5 = 5 anos
+quick-deduced = { $count ->
+    [one] 1 operação classificada segundo o histórico.
+   *[other] { $count } operações classificadas segundo o histórico.
+}
+quick-deduced-silent = { $count ->
+    [one] 1 sem resposta.
+   *[other] { $count } sem resposta.
+}
+quick-deduced-nothing = Nada mudou: estas linhas já têm o que diz o histórico.
+operations-from-history = Deduzir a classificação do histórico
+operations-history-question = Classificar as operações escolhidas segundo o histórico? A classificação será guardada de imediato.
+operations-history-many = Escolheu { $count } operações, são muitas. Tem a certeza de que quer alterar a sua classificação? Será guardada de imediato.

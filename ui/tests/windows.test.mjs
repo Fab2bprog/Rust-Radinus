@@ -1140,6 +1140,37 @@ const UI_TEXTS = {
   "regular-column-remove": "Retirer",
   "regular-restore": "Restaurer",
   "regular-bin-hint": "Retirer une ligne ne change rien dans vos comptes : elle quitte seulement cette étude.",
+  "quick-from-history": "Déduire de l'historique",
+  "quick-history-question": "Certaines des lignes choisies sont déjà classées. « Compléter » ne remplit que les cases vides. « Remplacer » change aussi les autres, quand l'historique a une réponse.",
+  "quick-history-complete": "Compléter",
+  "quick-history-replace": "Remplacer",
+  "quick-history-cell": "Déduit de l'historique, pas encore enregistré",
+  "preferences-leaf-history": "Classement d'après l'historique",
+  "preferences-field-history-scope": "Où chercher :",
+  "preferences-history-scope-all": "Tous les comptes",
+  "preferences-history-scope-open-first": "Le compte ouvert d'abord",
+  "preferences-history-scope-open-only": "Le compte ouvert seulement",
+  "preferences-history-scope-help": "« Le compte ouvert d'abord » : les autres comptes ne sont consultés que si celui-ci n'a pas de réponse.",
+  "preferences-field-history-doubt": "En cas d'hésitation :",
+  "preferences-history-doubt-frequent": "Le classement le plus fréquent",
+  "preferences-history-doubt-recent": "Le classement le plus récent",
+  "preferences-history-doubt-nothing": "Ne rien proposer",
+  "preferences-history-doubt-help": "Que faire quand des opérations du même nom ont été classées de plusieurs façons. À fréquence égale, c'est la plus récente qui l'emporte.",
+  "preferences-field-history-names": "Ressemblance des noms :",
+  "preferences-history-names-nearest": "Le même nom, sinon le plus proche",
+  "preferences-history-names-same": "Le même nom seulement",
+  "preferences-history-names-help": "Les noms sont comparés sans les dates, les numéros ni les mots de la banque.",
+  "preferences-field-history-years": "Jusqu'où remonter :",
+  "preferences-history-years-all": "Tout l'historique",
+  "preferences-history-years-help": "La durée se compte autour de la date de l'opération à classer, avant et après, et non depuis aujourd'hui.",
+  "preferences-history-hint": "Ces réglages servent à « Déduire de l'historique », dans la fenêtre « Classification rapide des opérations », quelle que soit la base ouverte.",
+  "preferences-history-years-1": "1 an",
+  "preferences-history-years-2": "2 ans",
+  "preferences-history-years-3": "3 ans",
+  "preferences-history-years-4": "4 ans",
+  "preferences-history-years-5": "5 ans",
+  "operations-from-history": "Déduire le classement de l'historique",
+  "operations-history-question": "Classer les opérations choisies d'après l'historique ? Le classement sera enregistré tout de suite.",
   "window-appliance-title": "Consommation d'un appareil électrique",
   "appliance-device-title": "L'appareil",
   "appliance-on-title": "Allumé",
@@ -2846,6 +2877,7 @@ function bridge({ startupError = null, needsConfirmation = true, plainQuestion =
               project: "Non précisé", status: "Pointé", verification: "Vérifiée",
               category_id: 0, assignment_id: 0, payment_mode_id: 3,
               payee_id: 0, project_id: 0, status_id: 1, verification_id: 2,
+              deduced: [],
             });
             window.__quickRows =
               args.accountId === 1
@@ -2920,6 +2952,26 @@ function bridge({ startupError = null, needsConfirmation = true, plainQuestion =
               pending: window.__quickPending,
             });
           }
+          // « Déduire de l'historique » (23/12/2026) : le faux historique ne
+          // connaît que La Poste, et demande dès qu'un mode est déjà posé.
+          case "quick_classification_deduce": {
+            window.__quickDeduced = [...(window.__quickDeduced ?? []), args];
+            const taken = window.__quickRows.filter((row) => args.ids.includes(row.id));
+            if ((args.onlyEmpty ?? null) === null && taken.some((row) => row.payment_mode_id !== 0)) {
+              return Promise.resolve({ ask: true, said: "", pending: window.__quickPending });
+            }
+            for (const row of taken.filter((row) => row.id === 11)) {
+              row.category_id = 1;
+              row.category = "Alimentation";
+              row.deduced = ["category"];
+              window.__quickPending += 1;
+            }
+            return Promise.resolve({
+              ask: false,
+              said: "1 opération classée d'après l'historique. 1 sans réponse.",
+              pending: window.__quickPending,
+            });
+          }
           case "quick_classification_set":
             window.__quickSet = args;
             window.__quickPending = (window.__quickPending ?? 0) + 1;
@@ -2962,6 +3014,14 @@ function bridge({ startupError = null, needsConfirmation = true, plainQuestion =
             return Promise.resolve(args.ids.length);
           case "set_operations_status":
             return Promise.resolve(args.ids.length);
+          // « Déduire le classement de l'historique » (24/12/2026) : la page
+          // dit elle-même si des lignes sont déjà classées.
+          case "operations_deduce":
+            return Promise.resolve(
+              (args.onlyEmpty ?? null) === null
+                ? { ask: window.__alreadyClassified ? "choose" : "confirm", many: window.__manyChosen ?? "", said: "" }
+                : { ask: "", many: "", said: "2 opérations classées d'après l'historique." },
+            );
           case "list_operation_verifications":
             return Promise.resolve([
               { id: 1, label: "À vérifier" },
@@ -3006,6 +3066,14 @@ function bridge({ startupError = null, needsConfirmation = true, plainQuestion =
             };
             return Promise.resolve({ value: window.__duplicatesPreferences ?? defaults, defaults });
           }
+          case "preferences_history": {
+            const defaults = { scope: "all", doubt: "frequent", names: "nearest", years: 1 };
+            return Promise.resolve({ value: window.__historyPreferences ?? defaults, defaults });
+          }
+          case "save_preferences_history":
+            window.__historyPreferences = args.preferences;
+            window.__historySaves = (window.__historySaves ?? 0) + 1;
+            return Promise.resolve(null);
           case "save_preferences_duplicates":
             if (args.preferences.levels.length === 0) {
               return Promise.reject("Cochez au moins un niveau à montrer.");
@@ -10498,12 +10566,14 @@ async function openWindow(page, url, options) {
   // s'ouvrent, et plus rien à plat.
   const openers = page.locator(".context-menu > .context-menu__nest > .context-menu__entry--opener");
   const submenu = (rank) =>
-    page.locator(`.context-menu > .context-menu__nest >> nth=${rank}`).locator(".context-menu__submenu");
+    page
+      .locator(`.context-menu > .context-menu__nest:has(> .context-menu__entry--opener) >> nth=${rank}`)
+      .locator(".context-menu__submenu");
   check(
     "clic droit : trois entrées qui s'ouvrent — Statut opération, Vérification, Exporter vers",
     // Depuis le 07/10/2026, les deux entrées de copie et leur trait les
     // précèdent.
-    JSON.stringify(shape) === JSON.stringify(["entry", "entry", "—", "nest", "nest", "nest"]) &&
+    JSON.stringify(shape) === JSON.stringify(["entry", "entry", "—", "nest", "nest", "nest", "—", "nest"]) &&
       (await openers.allTextContents()).join("|") === "Statut opération|Vérification|Exporter vers",
     JSON.stringify(shape) + " " + (await openers.allTextContents()).join("|"),
   );
@@ -10662,6 +10732,112 @@ async function openWindow(page, url, options) {
     ),
     await page.evaluate(() => JSON.stringify(window.__exported && window.__exported.path)),
   );
+  await page.close();
+}
+
+// --- F02 : « Déduire le classement de l'historique » (Fabrice, 24/12/2026) -
+{
+  const page = await browser.newPage();
+  await openWindow(page, "http://localhost:4173/ui/windows/operations-list.html?account=1");
+  const item = page.locator(".context-menu__nest > .context-menu__entry", {
+    hasText: "Déduire le classement de l'historique",
+  });
+  const asked = () =>
+    page.evaluate(() =>
+      window.__calls.filter(([command]) => command === "operations_deduce").map(([, args]) => args.onlyEmpty),
+    );
+  const choose = async () => {
+    await page.click(".list__rows", { button: "right" });
+    await item.click();
+    await page.waitForTimeout(200);
+  };
+  await page.click(".list__rows", { button: "right" });
+  check("historique, liste : sans ligne choisie, l'entrée est grise", await item.isDisabled());
+  check(
+    "historique, liste : l'entrée est la dernière du menu, sous un trait",
+    await page.evaluate(() => {
+      const last = document.querySelector(".context-menu").lastElementChild;
+      return (
+        last.textContent === "Déduire le classement de l'historique" &&
+        last.previousElementSibling.matches("hr") &&
+        last.previousElementSibling.previousElementSibling.textContent.startsWith("Exporter vers")
+      );
+    }),
+  );
+  await page.mouse.click(5, 5);
+  await page.click(".list__row >> nth=0");
+
+  // Rien de classé : une confirmation tout de même, et « Non » n'écrit pas.
+  await choose();
+  check(
+    "historique, liste : rien de classé, on demande oui ou non",
+    (await page.locator(".dialog__question").textContent()).startsWith("Classer les opérations choisies") &&
+      (await page.locator(".dialog__button").count()) === 2,
+  );
+  if (process.env.SHOT) await page.screenshot({ path: `${process.env.SHOT}/list-question.png` });
+  await page.click(".dialog__button >> nth=1");
+  await page.waitForTimeout(100);
+  check("historique, liste : « Non » n'écrit rien", JSON.stringify(await asked()) === "[null]");
+  await choose();
+  await page.click(".dialog__button >> nth=0");
+  await page.waitForTimeout(250);
+  check(
+    "historique, liste : « Oui » écrit, relit, et dit le bilan",
+    JSON.stringify(await asked()) === "[null,null,true]" &&
+      (await page.locator("#info-bar").textContent()) === "2 opérations classées d'après l'historique.",
+  );
+
+  // Des classements existent : la question à trois issues.
+  await page.evaluate(() => {
+    window.__alreadyClassified = true;
+    window.__calls.length = 0;
+  });
+  await choose();
+  check(
+    "historique, liste : déjà classées, « Compléter, Remplacer, Annuler »",
+    (await page.locator(".dialog__button").allTextContents()).join() === "Compléter,Remplacer,Annuler",
+  );
+  await page.click(".dialog__button >> nth=2");
+  await page.waitForTimeout(100);
+  check("historique, liste : « Annuler » n'écrit rien", JSON.stringify(await asked()) === "[null]");
+  await choose();
+  await page.click(".dialog__button >> nth=1");
+  await page.waitForTimeout(200);
+  check(
+    "historique, liste : « Remplacer » le dit au noyau",
+    JSON.stringify(await asked()) === "[null,null,false]",
+    JSON.stringify(await asked()),
+  );
+  // Beaucoup d'opérations : une confirmation de plus, après la première.
+  await page.evaluate(() => {
+    window.__manyChosen = "Vous avez choisi 51 opérations, c'est beaucoup.";
+    window.__calls.length = 0;
+  });
+  await choose();
+  await page.click(".dialog__button >> nth=0");
+  await page.waitForTimeout(150);
+  check(
+    "historique, liste : une grande sélection demande une seconde fois, oui ou non",
+    (await page.locator(".dialog__question").textContent()).startsWith("Vous avez choisi 51") &&
+      (await page.locator(".dialog__button").count()) === 2 &&
+      JSON.stringify(await asked()) === "[null]",
+  );
+  await page.click(".dialog__button >> nth=1");
+  await page.waitForTimeout(100);
+  check("historique, liste : et « Non » n'écrit rien", JSON.stringify(await asked()) === "[null]");
+  await choose();
+  await page.click(".dialog__button >> nth=0");
+  await page.waitForTimeout(150);
+  await page.click(".dialog__button >> nth=0");
+  await page.waitForTimeout(200);
+  check(
+    "historique, liste : deux fois oui, et c'est écrit avec le premier choix",
+    JSON.stringify(await asked()) === "[null,null,true]",
+  );
+  if (process.env.SHOT) {
+    await page.click(".list__rows", { button: "right" });
+    await page.screenshot({ path: `${process.env.SHOT}/list-menu.png` });
+  }
   await page.close();
 }
 
@@ -11507,7 +11683,7 @@ async function openWindow(page, url, options) {
     "préférences : la feuille « Colonnes des tableaux » est sous « Affichage »",
     (await page.locator(".tree > *").evaluateAll((all) =>
       all.map((piece) => piece.dataset.leaf ?? piece.textContent).join("|"),
-    )) === "Affichage|language|currency|zoom|appearance|columns|Importation|verification|ofx|qif|Comptes|duplicates|Outils|electricity|Réinitialisation|comfort" &&
+    )) === "Affichage|language|currency|zoom|appearance|columns|Importation|verification|ofx|qif|Comptes|duplicates|history|Outils|electricity|Réinitialisation|comfort" &&
       (await page.locator('.tree__leaf[data-leaf="columns"]').textContent()) === "Colonnes des tableaux",
   );
   await page.click('.tree__leaf[data-leaf="columns"]');
@@ -13232,6 +13408,129 @@ async function openWindow(page, url, options) {
     (await page.evaluate(() => document.getElementById("header").style.transform)) ===
       "translateX(-120px)",
     await page.evaluate(() => document.getElementById("header").style.transform),
+  );
+  await page.close();
+}
+
+// --- F05 : « Déduire de l'historique » (Fabrice, 23/12/2026) ---------------
+{
+  const page = await browser.newPage();
+  await openWindow(
+    page,
+    "http://localhost:4173/ui/windows/quick-classification.html?account=1",
+  );
+  const item = page.locator(".context-menu__nest > .context-menu__entry", {
+    hasText: "Déduire de l'historique",
+  });
+  await page.click(".list__row >> nth=0", { button: "right" });
+  check("historique : sans ligne choisie, l'entrée du clic droit est grise", await item.isDisabled());
+  await page.keyboard.press("Escape");
+  await page.mouse.click(5, 5);
+
+  // Les menus du bandeau : sous « Non précisé », dans cinq des sept.
+  const offered = await page.evaluate(() =>
+    ["category", "assignment", "payment-mode", "payee", "project", "status", "verification"].map(
+      (key) =>
+        [...document.querySelector(`#check-${key} ~ .characteristic__menu`).options].findIndex(
+          (option) => option.textContent === "Déduire de l'historique",
+        ),
+    ),
+  );
+  check(
+    "historique : proposé juste sous « Non précisé » dans les cinq classements, ni statut ni vérification",
+    JSON.stringify(offered) === "[1,1,1,1,1,-1,-1]",
+    JSON.stringify(offered),
+  );
+  await page.check("#check-category");
+  await page.selectOption("#check-category ~ .characteristic__menu", { label: "Déduire de l'historique" });
+  await page.check("#check-payment-mode");
+  await page.selectOption("#check-payment-mode ~ .characteristic__menu", {
+    label: "Déduire de l'historique",
+  });
+  await page.check("#check-assignment");
+  await page.selectOption("#check-assignment ~ .characteristic__menu", "2");
+  await page.click(".list__row >> nth=0");
+  await page.click("#apply");
+  await page.waitForTimeout(200);
+  const applied = await page.evaluate(() => window.__quickApplied);
+  check(
+    "historique : les menus envoient les noms à déduire, et les autres choix à côté",
+    JSON.stringify(applied.deduce) === '["category","payment-mode"]' &&
+      applied.change.category === null &&
+      applied.change.payment_mode === null &&
+      applied.change.assignment === 2,
+    JSON.stringify(applied),
+  );
+  check("historique : et ne posent aucune question", (await page.locator(".dialog").count()) === 0);
+
+  // Le clic droit, sur des lignes déjà classées : la question, et Annuler.
+  const deduce = async () => {
+    await page.click(".list__row >> nth=0", { button: "right" });
+    await item.click();
+    await page.waitForTimeout(200);
+  };
+  await page.click(".list__row >> nth=1", { modifiers: ["Control"] });
+  await deduce();
+  const answers = await page.locator(".dialog__button").allTextContents();
+  check(
+    "historique : des lignes déjà classées, « Compléter, Remplacer, Annuler »",
+    JSON.stringify(answers) === '["Compléter","Remplacer","Annuler"]',
+    JSON.stringify(answers),
+  );
+  await page.click(".dialog__button >> nth=2");
+  await page.waitForTimeout(100);
+  check(
+    "historique : « Annuler » ne rappelle pas le noyau",
+    await page.evaluate(() => window.__quickDeduced.length === 1),
+  );
+  await deduce();
+  await page.click(".dialog__button >> nth=0");
+  await page.waitForTimeout(250);
+  const asked = await page.evaluate(() => window.__quickDeduced.at(-1));
+  check(
+    "historique : « Compléter » ne remplit que le vide, pour toute la sélection",
+    asked.onlyEmpty === true && JSON.stringify([...asked.ids].sort()) === "[11,12]",
+    JSON.stringify(asked),
+  );
+  check(
+    "historique : la barre dit ce qui a été fait",
+    (await page.textContent("#info-bar")) === "1 opération classée d'après l'historique. 1 sans réponse.",
+  );
+  if (process.env.SHOT) {
+    await page.setViewportSize({ width: 1400, height: 700 });
+    await page.waitForTimeout(150);
+    await page.screenshot({ path: `${process.env.SHOT}/quick-combo.png` });
+  }
+  const combo = page.locator(".list__combo--deduced");
+  check("historique : sur la ligne choisie, la liste déduite est teintée", (await combo.count()) === 1);
+  // Sur la date : le milieu de la ligne porte un menu déroulant.
+  await page.click(".list__row >> nth=1 >> .list__cell >> nth=0");
+  await page.waitForTimeout(100);
+  const cell = page.locator(".list__row >> nth=0 >> .list__cell--deduced");
+  check(
+    "historique : et la case, elle seule, avec sa bulle",
+    (await page.locator(".list__cell--deduced").count()) === 1 &&
+      (await cell.textContent()) === "Alimentation" &&
+      (await cell.evaluate((one) => getComputedStyle(one).backgroundColor)) === "rgb(255, 240, 173)" &&
+      (await cell.getAttribute("title")) === "Déduit de l'historique, pas encore enregistré",
+  );
+  if (process.env.SHOT) {
+    await page.screenshot({ path: `${process.env.SHOT}/quick-cell.png` });
+    await page.click(".list__row >> nth=0", { button: "right" });
+    await page.waitForTimeout(100);
+    await page.screenshot({ path: `${process.env.SHOT}/quick-menu.png` });
+    await page.mouse.click(5, 5);
+  }
+  await deduce();
+  await page.click(".dialog__button >> nth=1");
+  await page.waitForTimeout(200);
+  check(
+    "historique : « Remplacer » le dit au noyau",
+    await page.evaluate(() => window.__quickDeduced.at(-1).onlyEmpty === false),
+  );
+  check(
+    "historique : et rien n'est écrit sur le disque",
+    await page.evaluate(() => !window.__calls.some(([command]) => command === "quick_classification_save")),
   );
   await page.close();
 }
@@ -19253,6 +19552,55 @@ async function openWindow(page, url, options) {
 // la ressemblance des textes, les textes comparés, les niveaux montrés à
 // l'ouverture et le sort d'une ventilation. « Rétablir les valeurs par
 // défaut » remplit les champs ; la disquette enregistre.
+{
+  // « Classement d'après l'historique » (Fabrice, 23/12/2026).
+  const page = await browser.newPage();
+  await openWindow(page, "http://localhost:4173/ui/windows/preferences.html", { databaseOpen: false });
+  await page.click('.tree__leaf[data-leaf="history"]');
+  await page.waitForTimeout(100);
+  const state = () =>
+    page.evaluate(() =>
+      ["scope", "doubt", "names", "years"].map((id) => document.getElementById(`history-${id}`).value).join(),
+    );
+  check(
+    "préférences historique : la feuille, sans base, et ses valeurs par défaut",
+    (await page.locator("#history-title").textContent()) === "Classement d'après l'historique" &&
+      (await state()) === "all,frequent,nearest,1",
+    await state(),
+  );
+  const years = await page.locator("#history-years option").allTextContents();
+  check(
+    "préférences historique : 1 à 5 ans, ou tout l'historique",
+    years.join() === "1 an,2 ans,3 ans,4 ans,5 ans,Tout l'historique",
+    years.join(),
+  );
+  if (process.env.SHOT) await page.screenshot({ path: `${process.env.SHOT}/pref.png` });
+  await page.click("#save");
+  await page.waitForTimeout(100);
+  check(
+    "préférences historique : rien de changé, rien d'écrit",
+    await page.evaluate(() => (window.__historySaves ?? 0) === 0),
+  );
+  await page.selectOption("#history-scope", "open-first");
+  await page.selectOption("#history-doubt", "nothing");
+  await page.selectOption("#history-names", "same");
+  await page.selectOption("#history-years", "0");
+  await page.click("#save");
+  await page.waitForTimeout(150);
+  const saved = await page.evaluate(() => JSON.stringify(window.__historyPreferences));
+  check(
+    "préférences historique : la disquette enregistre les quatre réglages",
+    saved === JSON.stringify({ scope: "open-first", doubt: "nothing", names: "same", years: 0 }),
+    saved,
+  );
+  await page.click("#history-defaults");
+  check(
+    "préférences historique : « Rétablir les valeurs par défaut » remplit, sans enregistrer",
+    (await state()) === "all,frequent,nearest,1" &&
+      (await page.evaluate(() => window.__historySaves === 1)),
+  );
+  await page.close();
+}
 {
   const page = await browser.newPage();
   await openWindow(page, "http://localhost:4173/ui/windows/preferences.html");

@@ -11,6 +11,25 @@ Two version numbers live in this project and they do not move together:
   the line Radinus 1.x walked from 0 to 9 and is at 11 today. A database is
   migrated forward when it is opened, never backward.
 
+## [3.5.0] — 23/12/2026
+
+### Added
+
+- **« Déduire de l'historique »** (Fabrice, 23/12/2026, P-86), in the quick
+  classification of operations: Radinus looks at how operations of the same
+  name were classified before and proposes the same category, assignment,
+  payment mode, payee and project. Right-click on the selected lines for all
+  five at once — if some are already classified it asks whether to complete
+  or to replace —, or pick it in one of the drop-down lists, just under « Non
+  précisé ». The boxes filled this way are tinted until they are saved, and
+  nothing is written before the floppy disk. Four settings in a new
+  preferences sheet, « Classement d'après l'historique ».
+- **« Déduire le classement de l'historique »** (Fabrice, 24/12/2026, P-86),
+  in the right-click menu of an account's operations list: the same search
+  and the same settings, on the selected operations. It always asks first —
+  complete, replace or cancel when some are already classified —, because
+  this list writes at once, and once more above fifty operations.
+
 ## [3.4.0] — 22/12/2026
 
 ### Added

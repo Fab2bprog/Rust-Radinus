@@ -36,6 +36,8 @@
 //! parce qu'elles reçoivent ce qui descend et qu'il faudra l'écrire.
 
 use crate::domain::NaiveDate;
+use crate::from_history::Answer;
+use crate::nomenclatures::UNSPECIFIED;
 use rusqlite::{Connection, Result};
 use std::collections::HashMap;
 
@@ -57,7 +59,7 @@ pub struct Classification {
 /// les distingue, et il a raison : les cinq premières **nomment** l'opération,
 /// le statut dit **où elle en est**, et c'est le trio qui pilote les
 /// interrupteurs des statistiques et du tableau de bord.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Characteristic {
     Category,
     Assignment,
@@ -201,6 +203,10 @@ pub struct Line {
     /// Le classement lu en base. Écrit une fois, au chargement, et à chaque
     /// enregistrement réussi ; jamais ailleurs.
     reserve: Classification,
+    /// Ce qui vient de « Déduire de l'historique » et n'est pas encore
+    /// enregistré : la fenêtre teinte ces cases-là, pour qu'on les relise
+    /// (Fabrice, 23/12/2026). Un choix fait à la main efface la marque.
+    deduced: Vec<Characteristic>,
 }
 
 impl Line {
@@ -213,6 +219,12 @@ impl Line {
     /// pose l'enregistrement.
     pub fn is_modified(&self) -> bool {
         self.current != self.reserve
+    }
+
+    /// Les caractéristiques déduites de l'historique et pas encore
+    /// enregistrées.
+    pub fn deduced(&self) -> &[Characteristic] {
+        &self.deduced
     }
 
     /// Le classement tel qu'il a été lu.
@@ -262,6 +274,15 @@ impl Change {
             .into_iter()
             .all(|which| self.value(which).is_none())
     }
+}
+
+/// Ce que [`Workbench::deduce`] a fait, en lignes.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub struct Deduced {
+    /// Celles qui ont changé.
+    pub classified: usize,
+    /// Celles dont l'historique n'a rien pu dire.
+    pub silent: usize,
 }
 
 /// La structure en RAM : toutes les opérations d'**un** compte, et leur
@@ -324,6 +345,7 @@ pub fn load(conn: &Connection, account_id: i64) -> Result<Workbench> {
                 parent_id: row.get(4)?,
                 current: classification,
                 reserve: classification,
+                deduced: Vec::new(),
             })
         })?
         .collect::<Result<_>>()?;
@@ -402,6 +424,7 @@ impl Workbench {
             for which in CHARACTERISTICS {
                 if let Some(value) = change.value(which) {
                     which.write(&mut self.lines[index].current, value);
+                    self.lines[index].deduced.retain(|marked| *marked != which);
                 }
             }
             if self.lines[index].current != before {
@@ -426,6 +449,7 @@ impl Workbench {
             return false;
         }
         which.write(&mut self.lines[index].current, value);
+        self.lines[index].deduced.retain(|marked| *marked != which);
         let mut change = Change::default();
         match which {
             Characteristic::Category => change.category = Some(value),
@@ -438,6 +462,57 @@ impl Workbench {
         }
         self.push_down(index, &change);
         true
+    }
+
+    /// Pose les réponses de l'historique ([`crate::from_history::search`]) —
+    /// par le même chemin qu'un choix fait à la main, puis **marque la case**
+    /// quand elle a changé.
+    ///
+    /// `only_empty` : « Compléter » — une case déjà remplie garde ce qu'elle a.
+    ///
+    /// `ids` et `wanted` sont ce qui avait été demandé : une ligne à qui l'on
+    /// voulait remplir quelque chose et dont l'historique ne sait rien est
+    /// comptée « sans réponse ».
+    pub fn deduce(
+        &mut self,
+        ids: &[i64],
+        wanted: &[Characteristic],
+        answers: &[Answer],
+        only_empty: bool,
+    ) -> Deduced {
+        let mut answers_of: HashMap<i64, Vec<Answer>> = HashMap::new();
+        for answer in answers {
+            answers_of.entry(answer.id).or_default().push(*answer);
+        }
+        let mut done = Deduced::default();
+        for id in ids {
+            let Some(before) = self.line(*id).map(|line| line.current) else {
+                continue;
+            };
+            let to_fill = |which: Characteristic| !only_empty || which.read(&before) == UNSPECIFIED;
+            let useful: Vec<Answer> =
+                answers_of.remove(id).unwrap_or_default().into_iter().filter(|one| to_fill(one.which)).collect();
+            if useful.is_empty() {
+                done.silent += usize::from(wanted.iter().any(|which| to_fill(*which)));
+                continue;
+            }
+            for answer in useful {
+                if answer.which.read(&before) != answer.value && self.set(*id, answer.which, answer.value) {
+                    let index = self.at[id];
+                    self.lines[index].deduced.push(answer.which);
+                }
+            }
+            done.classified += usize::from(self.lines[self.at[id]].current != before);
+        }
+        done
+    }
+
+    /// L'une de ces lignes porte-t-elle déjà un classement ? C'est ce qui
+    /// décide si l'on demande « Compléter ou Remplacer ? ».
+    pub fn any_classified(&self, ids: &[i64]) -> bool {
+        ids.iter().filter_map(|id| self.line(*id)).any(|line| {
+            crate::from_history::DEDUCIBLE.into_iter().any(|which| which.read(&line.current) != UNSPECIFIED)
+        })
     }
 
     /// Fait descendre aux filles ce qui doit descendre — le mode de paiement et
@@ -541,6 +616,7 @@ impl Workbench {
         // prochain enregistrement réécrirait les mêmes lignes pour rien.
         for index in &to_write {
             self.lines[*index].reserve = self.lines[*index].current;
+            self.lines[*index].deduced.clear();
         }
 
         crate::balances::update_all(conn, self.account_id)?;
@@ -552,7 +628,6 @@ impl Workbench {
 mod tests {
     use super::*;
     use crate::database::{schema, seed};
-    use crate::nomenclatures::UNSPECIFIED;
 
     /// Une base avec deux comptes et de quoi classer.
     fn database() -> Connection {

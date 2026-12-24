@@ -3402,3 +3402,44 @@ regular-note = The cost of a year is based on the last amount paid, or on the pa
 regular-column-remove = Remove
 regular-restore = Restore
 regular-bin-hint = Removing a line changes nothing in your accounts: it only leaves this study.
+quick-from-history = Deduce from history
+quick-history-question = Some of the selected rows are already classified. “Complete” only fills the empty boxes. “Replace” also changes the others, when the history has an answer.
+quick-history-complete = Complete
+quick-history-replace = Replace
+quick-history-cell = Deduced from history, not saved yet
+preferences-leaf-history = Classification from history
+preferences-field-history-scope = Where to search:
+preferences-history-scope-all = All accounts
+preferences-history-scope-open-first = The open account first
+preferences-history-scope-open-only = The open account only
+preferences-history-scope-help = “The open account first”: the other accounts are consulted only if this one has no answer.
+preferences-field-history-doubt = When in doubt:
+preferences-history-doubt-frequent = The most frequent classification
+preferences-history-doubt-recent = The most recent classification
+preferences-history-doubt-nothing = Suggest nothing
+preferences-history-doubt-help = What to do when operations with the same name have been classified in different ways. If they are equally frequent, the most recent one wins.
+preferences-field-history-names = Likeness of names:
+preferences-history-names-nearest = Same name, otherwise the closest
+preferences-history-names-same = Same name only
+preferences-history-names-help = Names are compared without the dates, the numbers and the bank's own words.
+preferences-field-history-years = How far back:
+preferences-history-years-all = The whole history
+preferences-history-years-help = The period is counted around the date of the operation being classified, before and after it, not from today.
+preferences-history-hint = These settings are used by “Deduce from history” in the “Quick classification of operations” window, whichever database is open.
+preferences-history-years-1 = 1 year
+preferences-history-years-2 = 2 years
+preferences-history-years-3 = 3 years
+preferences-history-years-4 = 4 years
+preferences-history-years-5 = 5 years
+quick-deduced = { $count ->
+    [one] 1 operation classified from history.
+   *[other] { $count } operations classified from history.
+}
+quick-deduced-silent = { $count ->
+    [one] 1 without an answer.
+   *[other] { $count } without an answer.
+}
+quick-deduced-nothing = Nothing changed: those rows already carry what the history says.
+operations-from-history = Deduce classification from history
+operations-history-question = Classify the selected operations from history? The classification will be saved immediately.
+operations-history-many = You have selected { $count } operations, which is a lot. Are you sure you want to change their classification? It will be saved immediately.

@@ -3722,3 +3722,50 @@ regular-note = Koszt roku opiera się na ostatniej zapłaconej kwocie albo na p�
 regular-column-remove = Usuń
 regular-restore = Przywróć
 regular-bin-hint = Usunięcie wiersza niczego nie zmienia na Twoich kontach: znika on tylko z tej analizy.
+quick-from-history = Wywnioskuj z historii
+quick-history-question = Część wybranych wierszy jest już sklasyfikowana. „Uzupełnij” wypełnia tylko puste pola. „Zastąp” zmienia też pozostałe, gdy historia zna odpowiedź.
+quick-history-complete = Uzupełnij
+quick-history-replace = Zastąp
+quick-history-cell = Wywnioskowane z historii, jeszcze niezapisane
+preferences-leaf-history = Klasyfikacja według historii
+preferences-field-history-scope = Gdzie szukać:
+preferences-history-scope-all = Wszystkie konta
+preferences-history-scope-open-first = Najpierw otwarte konto
+preferences-history-scope-open-only = Tylko otwarte konto
+preferences-history-scope-help = „Najpierw otwarte konto”: pozostałe konta są sprawdzane tylko wtedy, gdy to nie zna odpowiedzi.
+preferences-field-history-doubt = W razie wątpliwości:
+preferences-history-doubt-frequent = Najczęstsza klasyfikacja
+preferences-history-doubt-recent = Najnowsza klasyfikacja
+preferences-history-doubt-nothing = Nic nie proponować
+preferences-history-doubt-help = Co zrobić, gdy operacje o tej samej nazwie sklasyfikowano na różne sposoby. Przy równej częstości decyduje najnowsza.
+preferences-field-history-names = Podobieństwo nazw:
+preferences-history-names-nearest = Ta sama nazwa, a jeśli jej brak, najbliższa
+preferences-history-names-same = Tylko ta sama nazwa
+preferences-history-names-help = Nazwy są porównywane bez dat, numerów i słów banku.
+preferences-field-history-years = Jak daleko wstecz:
+preferences-history-years-all = Cała historia
+preferences-history-years-help = Okres liczy się wokół daty klasyfikowanej operacji, przed nią i po niej, a nie od dzisiaj.
+preferences-history-hint = Te ustawienia służą poleceniu „Wywnioskuj z historii” w oknie „Szybka klasyfikacja operacji”, niezależnie od otwartej bazy.
+preferences-history-years-1 = 1 rok
+preferences-history-years-2 = 2 lata
+preferences-history-years-3 = 3 lata
+preferences-history-years-4 = 4 lata
+preferences-history-years-5 = 5 lat
+quick-deduced = { $count ->
+    [one] Sklasyfikowano { $count } operację według historii.
+    [few] Sklasyfikowano { $count } operacje według historii.
+    [many] Sklasyfikowano { $count } operacji według historii.
+   *[other] Sklasyfikowano { $count } operacji według historii.
+}
+quick-deduced-silent = { $count ->
+    [one] { $count } bez odpowiedzi.
+   *[other] { $count } bez odpowiedzi.
+}
+quick-deduced-nothing = Nic się nie zmieniło: te wiersze mają już to, co mówi historia.
+operations-from-history = Wywnioskuj klasyfikację z historii
+operations-history-question = Sklasyfikować wybrane operacje według historii? Klasyfikacja zostanie zapisana od razu.
+operations-history-many = { $count ->
+    [few] Wybrano { $count } operacje, to dużo. Czy na pewno zmienić ich klasyfikację? Zostanie zapisana od razu.
+    [many] Wybrano { $count } operacji, to dużo. Czy na pewno zmienić ich klasyfikację? Zostanie zapisana od razu.
+   *[other] Wybrano { $count } operacji, to dużo. Czy na pewno zmienić ich klasyfikację? Zostanie zapisana od razu.
+}

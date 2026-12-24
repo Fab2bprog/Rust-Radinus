@@ -3658,6 +3658,62 @@ pub fn set_operations_verification<R: Runtime>(
     Ok(changed)
 }
 
+/// Ce que « Déduire le classement de l'historique » répond à la liste.
+#[derive(Serialize)]
+pub struct OperationsDeducedDto {
+    /// `choose` : « Compléter ou Remplacer ? » ; `confirm` : oui ou non ;
+    /// vide : c'est fait.
+    pub ask: &'static str,
+    /// La seconde question, quand la sélection est grande ; vide sinon.
+    pub many: String,
+    pub said: String,
+}
+
+/// **Le clic droit de F02 « Déduire le classement de l'historique »**
+/// (Fabrice, 24/12/2026). Sans `only_empty`, rien n'est écrit : la fenêtre
+/// apprend quelle question poser. Avec, l'écriture est immédiate.
+#[tauri::command]
+pub fn operations_deduce<R: Runtime>(
+    app: AppHandle<R>,
+    state: State<'_, AppState>,
+    account_id: i64,
+    ids: Vec<i64>,
+    only_empty: Option<bool>,
+) -> Result<OperationsDeducedDto, String> {
+    use radinus_core::from_history::{MANY, Outcome, classify};
+    let preferences = radinus_core::location::read_config(&state.data_root)
+        .unwrap_or_default()
+        .history_preferences();
+    let mut conn = state.database()?;
+    let outcome =
+        classify(&mut conn, account_id, &ids, only_empty, &preferences).map_err(to_ipc_error)?;
+    drop(conn);
+    Ok(match outcome {
+        Outcome::Ask { classified, count } => OperationsDeducedDto {
+            ask: if classified { "choose" } else { "confirm" },
+            many: if count > MANY {
+                radinus_core::i18n::message_of(
+                    ui_language(),
+                    "operations-history-many",
+                    &[],
+                    &[("count", count as i64)],
+                )
+            } else {
+                String::new()
+            },
+            said: String::new(),
+        },
+        Outcome::Done(done) => {
+            operations_changed(&app);
+            OperationsDeducedDto {
+                ask: "",
+                many: String::new(),
+                said: deduced_text(ui_language(), done),
+            }
+        }
+    })
+}
+
 // --- F19 — le tableau de bord --------------------------------------------
 
 /// **Les trois interrupteurs du tableau de bord, et eux seuls.**
@@ -6659,6 +6715,9 @@ pub struct QuickLineDto {
     pub project_id: i64,
     pub status_id: i64,
     pub verification_id: i64,
+    /// Les caractéristiques déduites de l'historique et pas encore
+    /// enregistrées, par leur nom : la fenêtre teinte ces cases-là.
+    pub deduced: Vec<&'static str>,
 }
 
 /// Ce que la fenêtre reçoit à chaque lecture : les lignes de la période, et
@@ -6836,6 +6895,7 @@ pub fn quick_classification_lines(
                 project_id: line.current.project_id,
                 status_id: line.current.status_id,
                 verification_id: line.current.verification_id,
+                deduced: line.deduced().iter().map(|which| which.key()).collect(),
             })
             .collect();
         let pending = bench.pending();
@@ -6855,28 +6915,120 @@ pub fn quick_classification_lines(
 
 /// Le premier icône du panneau bleu : applique les caractéristiques cochées
 /// aux lignes sélectionnées, **en mémoire seulement**.
+///
+/// `deduce` nomme celles dont le menu dit « Déduire de l'historique »
+/// (23/12/2026) : chaque ligne y reçoit sa propre réponse, qui remplace ce
+/// qu'elle avait ; sans réponse, elle le garde.
 #[tauri::command]
 pub fn quick_classification_apply(
     state: State<'_, AppState>,
     account_id: i64,
     ids: Vec<i64>,
     change: ChangeInput,
+    deduce: Option<Vec<String>>,
 ) -> Result<QuickAppliedDto, String> {
-    let conn = state.database()?;
+    use radinus_core::quick_classification::Characteristic;
     let language = ui_language();
-    drop(conn);
-
     let change = radinus_core::quick_classification::Change::from(&change);
+    let wanted = deduce
+        .unwrap_or_default()
+        .iter()
+        .map(|key| {
+            Characteristic::from_key(key).ok_or_else(|| format!("Caractéristique inconnue : « {key} »"))
+        })
+        .collect::<Result<Vec<_>, String>>()?;
+
+    let mut said = Vec::new();
+    if !wanted.is_empty() {
+        let done = deduce_from_history(&state, account_id, &ids, &wanted, false)?;
+        said.push(deduced_text(language, done));
+    }
     let (touched, pending) =
         state.with_workbench(account_id, |bench| (bench.apply(&ids, &change), bench.pending()))?;
-    Ok(QuickAppliedDto {
-        said: radinus_core::i18n::message_of(
-            language,
-            "quick-applied",
-            &[],
-            &[("count", touched as i64)],
-        ),
-        pending,
+    // Le bilan des valeurs choisies d'abord. À côté d'une déduction, il ne
+    // parle que s'il a quelque chose à dire.
+    if wanted.is_empty() || touched > 0 {
+        said.insert(
+            0,
+            radinus_core::i18n::message_of(language, "quick-applied", &[], &[("count", touched as i64)]),
+        );
+    }
+    Ok(QuickAppliedDto { said: said.join(" "), pending })
+}
+
+/// Demande à l'historique, et pose ses réponses dans le brouillon.
+fn deduce_from_history(
+    state: &AppState,
+    account_id: i64,
+    ids: &[i64],
+    wanted: &[radinus_core::quick_classification::Characteristic],
+    only_empty: bool,
+) -> Result<radinus_core::quick_classification::Deduced, String> {
+    let preferences = radinus_core::location::read_config(&state.data_root)
+        .unwrap_or_default()
+        .history_preferences();
+    let conn = state.database()?;
+    state.with_workbench(account_id, |bench| {
+        let answers = radinus_core::from_history::search(&conn, bench, ids, wanted, &preferences)
+            .map_err(to_ipc_error)?;
+        Ok(bench.deduce(ids, wanted, &answers, only_empty))
+    })?
+}
+
+/// « 12 opérations classées d'après l'historique. 3 sans réponse. »
+fn deduced_text(language: Language, done: radinus_core::quick_classification::Deduced) -> String {
+    let sentence = |key: &str, count: usize| {
+        (count > 0)
+            .then(|| radinus_core::i18n::message_of(language, key, &[], &[("count", count as i64)]))
+    };
+    let parts: Vec<String> =
+        [sentence("quick-deduced", done.classified), sentence("quick-deduced-silent", done.silent)]
+            .into_iter()
+            .flatten()
+            .collect();
+    if parts.is_empty() {
+        radinus_core::i18n::text(language, "quick-deduced-nothing")
+    } else {
+        parts.join(" ")
+    }
+}
+
+/// Ce que le clic droit « Déduire de l'historique » reçoit.
+#[derive(Serialize)]
+pub struct QuickDeducedDto {
+    /// Des lignes sont déjà classées : **rien n'a été fait**, il faut demander
+    /// « Compléter ou Remplacer ? » et rappeler avec la réponse.
+    pub ask: bool,
+    pub said: String,
+    pub pending: usize,
+}
+
+/// Le clic droit « Déduire de l'historique » (Fabrice, 23/12/2026) : les cinq
+/// caractéristiques d'un coup, en mémoire seulement. `only_empty` absent, la
+/// question n'a pas encore été posée.
+#[tauri::command]
+pub fn quick_classification_deduce(
+    state: State<'_, AppState>,
+    account_id: i64,
+    ids: Vec<i64>,
+    only_empty: Option<bool>,
+) -> Result<QuickDeducedDto, String> {
+    let (classified, pending) =
+        state.with_workbench(account_id, |bench| (bench.any_classified(&ids), bench.pending()))?;
+    if classified && only_empty.is_none() {
+        return Ok(QuickDeducedDto { ask: true, said: String::new(), pending });
+    }
+    let done = deduce_from_history(
+        &state,
+        account_id,
+        &ids,
+        &radinus_core::from_history::DEDUCIBLE,
+        only_empty.unwrap_or(true),
+    )?;
+    Ok(QuickDeducedDto {
+        ask: false,
+        said: deduced_text(ui_language(), done),
+        pending: state.with_workbench(account_id, |bench| bench.pending())?,
     })
 }
 
@@ -13495,6 +13647,65 @@ pub fn save_preferences_duplicates(
     let root = state.data_root.clone();
     let mut config = radinus_core::location::read_config(&root).map_err(to_ipc_error)?;
     config.set_duplicates_preferences(&chosen);
+    radinus_core::location::write_config(&root, &config).map_err(to_ipc_error)
+}
+
+/// Les préférences « Classement d'après l'historique » (23/12/2026), chacune
+/// par son mot. Réglages du logiciel : la feuille vit sans base ouverte.
+#[derive(Serialize, serde::Deserialize, Debug, Clone, PartialEq)]
+pub struct HistoryPreferencesDto {
+    pub scope: String,
+    pub doubt: String,
+    pub names: String,
+    /// De 1 à 5 ; 0 : tout l'historique.
+    pub years: i64,
+}
+
+impl HistoryPreferencesDto {
+    fn of(preferences: &radinus_core::from_history::Preferences) -> Self {
+        HistoryPreferencesDto {
+            scope: preferences.scope.key().to_string(),
+            doubt: preferences.doubt.key().to_string(),
+            names: preferences.names.key().to_string(),
+            years: preferences.years.map_or(0, i64::from),
+        }
+    }
+}
+
+#[derive(Serialize)]
+pub struct HistoryPreferencesSheetDto {
+    pub value: HistoryPreferencesDto,
+    pub defaults: HistoryPreferencesDto,
+}
+
+#[tauri::command]
+pub fn preferences_history(state: State<'_, AppState>) -> HistoryPreferencesSheetDto {
+    let preferences = radinus_core::location::read_config(&state.data_root)
+        .unwrap_or_default()
+        .history_preferences();
+    HistoryPreferencesSheetDto {
+        value: HistoryPreferencesDto::of(&preferences),
+        defaults: HistoryPreferencesDto::of(&radinus_core::from_history::Preferences::default()),
+    }
+}
+
+#[tauri::command]
+pub fn save_preferences_history(
+    state: State<'_, AppState>,
+    preferences: HistoryPreferencesDto,
+) -> Result<(), String> {
+    use radinus_core::from_history::{Doubt, Names, Preferences, Scope, years_from_number};
+    let unknown = |word: &str| format!("Historique : « {word} » ?");
+    let chosen = Preferences {
+        scope: Scope::from_key(&preferences.scope).ok_or_else(|| unknown(&preferences.scope))?,
+        doubt: Doubt::from_key(&preferences.doubt).ok_or_else(|| unknown(&preferences.doubt))?,
+        names: Names::from_key(&preferences.names).ok_or_else(|| unknown(&preferences.names))?,
+        years: years_from_number(preferences.years)
+            .ok_or_else(|| unknown(&preferences.years.to_string()))?,
+    };
+    let root = state.data_root.clone();
+    let mut config = radinus_core::location::read_config(&root).map_err(to_ipc_error)?;
+    config.set_history_preferences(&chosen);
     radinus_core::location::write_config(&root, &config).map_err(to_ipc_error)
 }
 

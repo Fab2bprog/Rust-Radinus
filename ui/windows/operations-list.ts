@@ -20,7 +20,7 @@
 import "./shortcuts";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
-import { askYesNo } from "./dialog";
+import { askThreeWays, askYesNo } from "./dialog";
 import { askWhereToSave, exportSheet, FORMATS, type MenuAddition } from "./export";
 import { buildPeriodMenu, currentMonth, periodIsComplete } from "./period";
 import { askForPrinter } from "./printers";
@@ -1799,7 +1799,52 @@ function verificationOfTheSelection(): MenuAddition[] {
         },
       })),
     },
+    // **« Déduire le classement de l'historique »** (Fabrice, 24/12/2026) :
+    // la même logique que dans la classification rapide. Des sous-opérations
+    // seules ne se classent pas ainsi : l'entrée est alors grise.
+    {
+      label: t("operations-from-history"),
+      enabled: everything.some((row) => row.parent_id === 0 && table.selected().includes(row.id)),
+      run: () => void deduceTheSelection(),
+      last: true,
+      choices: [],
+    },
   ];
+}
+
+/// Ici, rien n'attend de disquette : on demande **toujours** avant d'écrire.
+/// Le noyau dit quelle question — des classements existent, ou non.
+async function deduceTheSelection(): Promise<void> {
+  const ids = table.selected();
+  const ask = (onlyEmpty: boolean | null): Promise<{ ask: string; many: string; said: string }> =>
+    invoke("operations_deduce", { accountId, ids, onlyEmpty });
+  try {
+    let onlyEmpty = true;
+    const question = await ask(null);
+    if (question.ask === "choose") {
+      const answer = await askThreeWays(
+        t("quick-history-question"),
+        t("quick-history-complete"),
+        t("quick-history-replace"),
+        t("ui-cancel"),
+      );
+      if (answer === "stay") {
+        return;
+      }
+      onlyEmpty = answer === "first";
+    } else if (!(await askYesNo(t("operations-history-question"), t("ui-yes"), t("ui-no")))) {
+      return;
+    }
+    // Plus de cinquante opérations : on demande une seconde fois.
+    if (question.many !== "" && !(await askYesNo(question.many, t("ui-yes"), t("ui-no")))) {
+      return;
+    }
+    const done = await ask(onlyEmpty);
+    await reload();
+    say(done.said);
+  } catch (error) {
+    say(tError("ui-save-failed", error), true);
+  }
 }
 
 async function dress(): Promise<void> {

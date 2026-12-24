@@ -191,6 +191,11 @@ The duplicate search keeps its preferences there too (29/10/2026, P-79), under
 (`take-over` or `warn`). Each setting is read on its own: an unreadable value
 takes its default and costs nothing else.
 
+« Déduire de l'historique » does the same (23/12/2026, P-86), under
+`from_history`: `scope` (`all`, `open-first`, `open-only`), `doubt`
+(`frequent`, `recent`, `nothing`), `names` (`nearest`, `same`) and `years`
+(1 to 5, or 0 for the whole history).
+
 The theme is a software setting too (30/10/2026, P-80), under `appearance`:
 `system`, `light`, `sepia` or `dark`. Absent or unknown, it is `system`: the
 light or dark of the computer (31/10/2026). « Réinitialiser les réglages de
