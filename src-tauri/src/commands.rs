@@ -822,10 +822,10 @@ pub fn list_may_close<R: Runtime>(
                 (),
             )
             .map_err(to_ipc_error)?;
-        window.hide().map_err(to_ipc_error)?;
+        crate::windows::hide(&window).map_err(to_ipc_error)?;
     }
     if let Some(window) = app.get_webview_window(&list.label) {
-        window.hide().map_err(to_ipc_error)?;
+        crate::windows::hide(&window).map_err(to_ipc_error)?;
     }
     state.set_form_record(kind, None)?;
     state.set_form_dirty(kind, false)
@@ -1442,11 +1442,11 @@ pub fn accounts_list_may_close<R: Runtime>(
                     (),
                 )
                 .map_err(to_ipc_error)?;
-            window.hide().map_err(to_ipc_error)?;
+            crate::windows::hide(&window).map_err(to_ipc_error)?;
         }
     }
     if let Some(window) = app.get_webview_window(&list.label) {
-        window.hide().map_err(to_ipc_error)?;
+        crate::windows::hide(&window).map_err(to_ipc_error)?;
     }
     state.set_account_form_record(None)?;
     state.set_account_form_dirty(false)
@@ -1909,11 +1909,11 @@ pub fn close_operations_list<R: Runtime>(
                     (),
                 )
                 .map_err(to_ipc_error)?;
-            window.hide().map_err(to_ipc_error)?;
+            crate::windows::hide(&window).map_err(to_ipc_error)?;
         }
     }
     if let Some(window) = app.get_webview_window("operations") {
-        window.hide().map_err(to_ipc_error)?;
+        crate::windows::hide(&window).map_err(to_ipc_error)?;
     }
     state.set_operation_form_record(None)?;
     state.set_operation_form_dirty(false)
@@ -3314,7 +3314,7 @@ pub fn open_update_page(session: State<'_, crate::updates::Session>) {
 #[tauri::command]
 pub fn close_crossed_balance<R: Runtime>(app: AppHandle<R>) -> Result<(), String> {
     if let Some(window) = app.get_webview_window("crossed-balance") {
-        window.hide().map_err(to_ipc_error)?;
+        crate::windows::hide(&window).map_err(to_ipc_error)?;
     }
     Ok(())
 }
@@ -3552,7 +3552,7 @@ pub fn open_statistics<R: Runtime>(
 pub fn close_statistics<R: Runtime>(app: AppHandle<R>, axis: String) -> Result<(), String> {
     let axis = statistics_axis(&axis)?;
     if let Some(window) = app.get_webview_window(&format!("statistics-{}", axis.key())) {
-        window.hide().map_err(to_ipc_error)?;
+        crate::windows::hide(&window).map_err(to_ipc_error)?;
     }
     Ok(())
 }
@@ -4079,7 +4079,7 @@ pub fn open_dashboard<R: Runtime>(
 #[tauri::command]
 pub fn close_dashboard<R: Runtime>(app: AppHandle<R>) -> Result<(), String> {
     if let Some(window) = app.get_webview_window("dashboard") {
-        window.hide().map_err(to_ipc_error)?;
+        crate::windows::hide(&window).map_err(to_ipc_error)?;
     }
     Ok(())
 }
@@ -4223,7 +4223,7 @@ pub fn open_balance_curves<R: Runtime>(
 #[tauri::command]
 pub fn close_balance_curves<R: Runtime>(app: AppHandle<R>) -> Result<(), String> {
     if let Some(window) = app.get_webview_window("balance-curves") {
-        window.hide().map_err(to_ipc_error)?;
+        crate::windows::hide(&window).map_err(to_ipc_error)?;
     }
     Ok(())
 }
@@ -4322,11 +4322,19 @@ pub fn open_balance_analysis<R: Runtime>(
     .map_err(to_ipc_error)
 }
 
+/// La porte des fenêtres qui n'ont rien d'autre à faire en partant
+/// (`closeCurrentWindow` dans `window-frame.ts`) : la fenêtre qui appelle est
+/// cachée, par le même chemin que toutes les autres.
+#[tauri::command]
+pub fn hide_this_window<R: Runtime>(window: tauri::WebviewWindow<R>) -> Result<(), String> {
+    crate::windows::hide(&window).map_err(to_ipc_error)
+}
+
 /// Quitte F40. Masquée, jamais détruite, comme toutes les fenêtres.
 #[tauri::command]
 pub fn close_balance_analysis<R: Runtime>(app: AppHandle<R>) -> Result<(), String> {
     if let Some(window) = app.get_webview_window("balance-analysis") {
-        window.hide().map_err(to_ipc_error)?;
+        crate::windows::hide(&window).map_err(to_ipc_error)?;
     }
     Ok(())
 }
@@ -4808,7 +4816,7 @@ pub fn print_loan_report(
 #[tauri::command]
 pub fn close_loan_simulation<R: Runtime>(app: AppHandle<R>) -> Result<(), String> {
     if let Some(window) = app.get_webview_window("loan-simulation") {
-        window.hide().map_err(to_ipc_error)?;
+        crate::windows::hide(&window).map_err(to_ipc_error)?;
     }
     Ok(())
 }
@@ -4929,7 +4937,7 @@ pub fn appliance_compute(request: ApplianceRequestDto) -> ApplianceDto {
 #[tauri::command]
 pub fn close_appliance_cost<R: Runtime>(app: AppHandle<R>) -> Result<(), String> {
     if let Some(window) = app.get_webview_window("appliance-cost") {
-        window.hide().map_err(to_ipc_error)?;
+        crate::windows::hide(&window).map_err(to_ipc_error)?;
     }
     Ok(())
 }
@@ -5084,7 +5092,7 @@ pub fn export_tobacco(
 #[tauri::command]
 pub fn close_tobacco<R: Runtime>(app: AppHandle<R>) -> Result<(), String> {
     if let Some(window) = app.get_webview_window("tobacco") {
-        window.hide().map_err(to_ipc_error)?;
+        crate::windows::hide(&window).map_err(to_ipc_error)?;
     }
     Ok(())
 }
@@ -5301,7 +5309,7 @@ pub async fn load_regular_study<R: Runtime>(
 #[tauri::command]
 pub fn close_regular<R: Runtime>(app: AppHandle<R>) -> Result<(), String> {
     if let Some(window) = app.get_webview_window("regular") {
-        window.hide().map_err(to_ipc_error)?;
+        crate::windows::hide(&window).map_err(to_ipc_error)?;
     }
     Ok(())
 }
@@ -5434,7 +5442,7 @@ pub fn cushion_compute(state: State<'_, AppState>, request: CushionRequestDto) -
 #[tauri::command]
 pub fn close_safety_cushion<R: Runtime>(app: AppHandle<R>) -> Result<(), String> {
     if let Some(window) = app.get_webview_window("safety-cushion") {
-        window.hide().map_err(to_ipc_error)?;
+        crate::windows::hide(&window).map_err(to_ipc_error)?;
     }
     Ok(())
 }
@@ -5628,7 +5636,7 @@ pub fn goal_compute(state: State<'_, AppState>, request: GoalRequestDto) -> Resu
 #[tauri::command]
 pub fn close_savings_goal<R: Runtime>(app: AppHandle<R>) -> Result<(), String> {
     if let Some(window) = app.get_webview_window("savings-goal") {
-        window.hide().map_err(to_ipc_error)?;
+        crate::windows::hide(&window).map_err(to_ipc_error)?;
     }
     Ok(())
 }
@@ -5955,7 +5963,7 @@ pub async fn load_cut_project<R: Runtime>(
 #[tauri::command]
 pub fn close_spending_cut<R: Runtime>(app: AppHandle<R>) -> Result<(), String> {
     if let Some(window) = app.get_webview_window("spending-cut") {
-        window.hide().map_err(to_ipc_error)?;
+        crate::windows::hide(&window).map_err(to_ipc_error)?;
     }
     Ok(())
 }
@@ -6192,7 +6200,7 @@ pub async fn load_holiday_project<R: Runtime>(
 #[tauri::command]
 pub fn close_holiday<R: Runtime>(app: AppHandle<R>) -> Result<(), String> {
     if let Some(window) = app.get_webview_window("holiday") {
-        window.hide().map_err(to_ipc_error)?;
+        crate::windows::hide(&window).map_err(to_ipc_error)?;
     }
     Ok(())
 }
@@ -6412,7 +6420,7 @@ pub async fn load_car_logbook<R: Runtime>(
 pub fn close_car_logbook<R: Runtime>(app: AppHandle<R>, state: State<'_, AppState>) -> Result<(), String> {
     state.set_car(None)?;
     if let Some(window) = app.get_webview_window("car-logbook") {
-        window.hide().map_err(to_ipc_error)?;
+        crate::windows::hide(&window).map_err(to_ipc_error)?;
     }
     Ok(())
 }
@@ -6663,7 +6671,7 @@ pub async fn load_sharing_project<R: Runtime>(app: AppHandle<R>) -> Result<Optio
 #[tauri::command]
 pub fn close_sharing<R: Runtime>(app: AppHandle<R>) -> Result<(), String> {
     if let Some(window) = app.get_webview_window("sharing") {
-        window.hide().map_err(to_ipc_error)?;
+        crate::windows::hide(&window).map_err(to_ipc_error)?;
     }
     Ok(())
 }
@@ -7122,7 +7130,7 @@ pub fn close_quick_classification<R: Runtime>(
 ) -> Result<(), String> {
     state.drop_workbench()?;
     if let Some(window) = app.get_webview_window("quick-classification") {
-        window.hide().map_err(to_ipc_error)?;
+        crate::windows::hide(&window).map_err(to_ipc_error)?;
     }
     Ok(())
 }
@@ -7643,7 +7651,7 @@ pub fn open_duplicates<R: Runtime>(
 #[tauri::command]
 pub fn close_duplicates<R: Runtime>(app: AppHandle<R>) -> Result<(), String> {
     if let Some(window) = app.get_webview_window("duplicates") {
-        window.hide().map_err(to_ipc_error)?;
+        crate::windows::hide(&window).map_err(to_ipc_error)?;
     }
     Ok(())
 }
@@ -8298,7 +8306,7 @@ pub fn close_statement_import<R: Runtime>(
     state.drop_import()?;
     for label in ["statement-form", "statement-import"] {
         if let Some(window) = app.get_webview_window(label) {
-            window.hide().map_err(to_ipc_error)?;
+            crate::windows::hide(&window).map_err(to_ipc_error)?;
         }
     }
     Ok(())
@@ -8325,7 +8333,7 @@ pub fn open_statement_form<R: Runtime>(
 #[tauri::command]
 pub fn close_statement_form<R: Runtime>(app: AppHandle<R>) -> Result<(), String> {
     if let Some(window) = app.get_webview_window("statement-form") {
-        window.hide().map_err(to_ipc_error)?;
+        crate::windows::hide(&window).map_err(to_ipc_error)?;
     }
     Ok(())
 }
@@ -8520,7 +8528,7 @@ pub fn csv_statement_apply<R: Runtime>(
     // relevé est désormais ouvert.
     let _ = app.emit("data-changed:statement-import", path);
     if let Some(window) = app.get_webview_window("csv-statement") {
-        window.hide().map_err(to_ipc_error)?;
+        crate::windows::hide(&window).map_err(to_ipc_error)?;
     }
     Ok(said)
 }
@@ -8546,7 +8554,7 @@ pub fn open_csv_statement<R: Runtime>(
 #[tauri::command]
 pub fn close_csv_statement<R: Runtime>(app: AppHandle<R>) -> Result<(), String> {
     if let Some(window) = app.get_webview_window("csv-statement") {
-        window.hide().map_err(to_ipc_error)?;
+        crate::windows::hide(&window).map_err(to_ipc_error)?;
     }
     Ok(())
 }
@@ -9109,7 +9117,7 @@ pub fn choose_cheque_in_chequebook<R: Runtime>(
 pub fn close_cheque_choice<R: Runtime>(app: AppHandle<R>) -> Result<(), String> {
     for label in ["cheques-select", "chequebooks-select"] {
         if let Some(window) = app.get_webview_window(label) {
-            window.hide().map_err(to_ipc_error)?;
+            crate::windows::hide(&window).map_err(to_ipc_error)?;
         }
     }
     Ok(())
@@ -9255,7 +9263,7 @@ pub fn close_cheque_window<R: Runtime>(app: AppHandle<R>, label: String) -> Resu
     };
     for label in closing {
         if let Some(window) = app.get_webview_window(label) {
-            window.hide().map_err(to_ipc_error)?;
+            crate::windows::hide(&window).map_err(to_ipc_error)?;
         }
     }
     Ok(())
@@ -9539,7 +9547,7 @@ pub fn apply_operation_template<R: Runtime>(
     )
     .map_err(to_ipc_error)?;
     if let Some(window) = app.get_webview_window("operation-templates-select") {
-        window.hide().map_err(to_ipc_error)?;
+        crate::windows::hide(&window).map_err(to_ipc_error)?;
     }
     Ok(true)
 }
@@ -9558,7 +9566,7 @@ pub fn close_operation_template_window<R: Runtime>(
     };
     for label in closing {
         if let Some(window) = app.get_webview_window(label) {
-            window.hide().map_err(to_ipc_error)?;
+            crate::windows::hide(&window).map_err(to_ipc_error)?;
         }
     }
     Ok(())
@@ -10753,7 +10761,7 @@ pub fn open_excel_association<R: Runtime>(
 #[tauri::command]
 pub fn close_excel_window<R: Runtime>(app: AppHandle<R>, label: String) -> Result<(), String> {
     if let Some(window) = app.get_webview_window(&label) {
-        window.hide().map_err(to_ipc_error)?;
+        crate::windows::hide(&window).map_err(to_ipc_error)?;
     }
     Ok(())
 }
@@ -11286,7 +11294,7 @@ pub fn open_attachments_window<R: Runtime>(
 #[tauri::command]
 pub fn close_attachments_window(app: AppHandle<impl Runtime>) -> Result<(), String> {
     if let Some(window) = app.get_webview_window("attachments") {
-        window.hide().map_err(to_ipc_error)?;
+        crate::windows::hide(&window).map_err(to_ipc_error)?;
     }
     Ok(())
 }
@@ -11482,7 +11490,7 @@ pub fn print_bank_details(
 #[tauri::command]
 pub fn close_journal_window(app: AppHandle<impl Runtime>) -> Result<(), String> {
     if let Some(window) = app.get_webview_window("journal") {
-        window.hide().map_err(to_ipc_error)?;
+        crate::windows::hide(&window).map_err(to_ipc_error)?;
     }
     Ok(())
 }
@@ -11531,7 +11539,7 @@ pub fn open_bank_details<R: Runtime>(
 #[tauri::command]
 pub fn close_rib_window(app: AppHandle<impl Runtime>) -> Result<(), String> {
     if let Some(window) = app.get_webview_window("rib") {
-        window.hide().map_err(to_ipc_error)?;
+        crate::windows::hide(&window).map_err(to_ipc_error)?;
     }
     Ok(())
 }
@@ -12030,7 +12038,7 @@ pub fn close_recurring_window(
     label: String,
 ) -> Result<(), String> {
     if let Some(window) = app.get_webview_window(&label) {
-        window.hide().map_err(to_ipc_error)?;
+        crate::windows::hide(&window).map_err(to_ipc_error)?;
     }
     Ok(())
 }
@@ -12132,7 +12140,7 @@ pub fn choose_language(app: AppHandle<impl Runtime>, code: i64) -> Result<(), St
     crate::windows::open(&app, &crate::windows::database_selector_window(language), None)
         .map_err(to_ipc_error)?;
     if let Some(window) = app.get_webview_window("language-choice") {
-        let _ = window.hide();
+        let _ = crate::windows::hide(&window);
     }
     Ok(())
 }
@@ -12194,7 +12202,7 @@ fn connect_and_start<R: Runtime>(
     // fermée sans qu'on y pense.
     for (label, window) in app.webview_windows() {
         if label != "main" && label != "database-selector" {
-            let _ = window.hide();
+            let _ = crate::windows::hide(&window);
         }
     }
 
@@ -12261,11 +12269,12 @@ fn connect_and_start<R: Runtime>(
     crate::menu::install(app, menu).map_err(to_ipc_error)?;
 
     if let Some(main) = app.get_webview_window("main") {
+        crate::windows::keep_shown("main");
         let _ = main.show();
         let _ = main.set_focus();
     }
     if let Some(window) = app.get_webview_window("database-selector") {
-        let _ = window.hide();
+        let _ = crate::windows::hide(&window);
     }
     Ok(())
 }
@@ -12583,7 +12592,7 @@ pub fn leave_database_selector(app: AppHandle<impl Runtime>, state: State<'_, Ap
         return;
     }
     if let Some(window) = app.get_webview_window("database-selector") {
-        let _ = window.hide();
+        let _ = crate::windows::hide(&window);
     }
 }
 
@@ -12612,7 +12621,7 @@ pub fn leave_language_choice<R: Runtime>(app: AppHandle<R>) {
         return;
     }
     if let Some(window) = app.get_webview_window("language-choice") {
-        let _ = window.hide();
+        let _ = crate::windows::hide(&window);
     }
 }
 
@@ -13833,7 +13842,7 @@ pub fn open_licence_page() {
 #[tauri::command]
 pub fn close_preferences<R: Runtime>(app: AppHandle<R>) -> Result<(), String> {
     if let Some(window) = app.get_webview_window("preferences") {
-        window.hide().map_err(to_ipc_error)?;
+        crate::windows::hide(&window).map_err(to_ipc_error)?;
     }
     Ok(())
 }
@@ -14123,7 +14132,7 @@ pub fn close_mny_import<R: Runtime>(
 ) -> Result<(), String> {
     state.drop_mny()?;
     if let Some(window) = app.get_webview_window("mny-import") {
-        window.hide().map_err(to_ipc_error)?;
+        crate::windows::hide(&window).map_err(to_ipc_error)?;
     }
     Ok(())
 }

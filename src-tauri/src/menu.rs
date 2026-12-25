@@ -1490,7 +1490,7 @@ pub fn on_event<R: Runtime>(app: &AppHandle<R>, event: tauri::menu::MenuEvent) {
     if event.id() == DISCONNECT_ITEM_ID {
         for (label, window) in app.webview_windows() {
             if label != "database-selector" {
-                let _ = window.hide();
+                let _ = crate::windows::hide(&window);
             }
         }
         if let Some(state) = app.try_state::<crate::state::AppState>()
@@ -1509,6 +1509,7 @@ pub fn on_event<R: Runtime>(app: &AppHandle<R>, event: tauri::menu::MenuEvent) {
     if event.id() == SHOW_MAIN_ITEM_ID {
         if let Some(window) = app.get_webview_window("main") {
             let _ = window.unminimize();
+            crate::windows::keep_shown("main");
             let _ = window.show();
             let _ = window.set_focus();
         }

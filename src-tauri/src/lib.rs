@@ -205,7 +205,7 @@ pub fn run() {
                 FirstScreen::Language => {
                     windows::open(handle, &windows::language_choice_window(), None)?;
                     if let Some(main) = main {
-                        let _ = main.hide();
+                        let _ = windows::hide(&main);
                     }
                 }
                 FirstScreen::Database => {
@@ -215,7 +215,7 @@ pub fn run() {
                         None,
                     )?;
                     if let Some(main) = main {
-                        let _ = main.hide();
+                        let _ = windows::hide(&main);
                     }
                 }
             }
@@ -255,7 +255,7 @@ pub fn run() {
                     if let tauri::WindowEvent::CloseRequested { api, .. } = event {
                         if cfg!(target_os = "macos") {
                             api.prevent_close();
-                            let _ = hidden.hide();
+                            let _ = windows::hide(&hidden);
                         } else {
                             handle.exit(0);
                         }
@@ -284,6 +284,7 @@ pub fn run() {
         .manage(updates::Session::default())
         .invoke_handler(tauri::generate_handler![
             commands::welcome,
+            commands::hide_this_window,
             commands::preferences_currency,
             commands::save_preferences_currency,
             commands::save_preferences_zoom,

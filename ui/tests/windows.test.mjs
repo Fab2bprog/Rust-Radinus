@@ -3735,7 +3735,7 @@ function bridge({ startupError = null, needsConfirmation = true, plainQuestion =
           case "update_element":
             return Promise.resolve(true);
           // A window is hidden, never destroyed — see ui/windows/window-frame.ts.
-          case "plugin:window|hide":
+          case "hide_this_window":
             window.__closed = true;
             return Promise.resolve();
           case "plugin:window|close":
@@ -20389,7 +20389,7 @@ async function openWindow(page, url, options) {
   check(
     "assistant d'exportation : la porte fait oublier la clé, puis ferme",
     await page.evaluate(
-      () => window.__exportForgotten === 1 && window.__calls.some(([command]) => command === "plugin:window|hide"),
+      () => window.__exportForgotten === 1 && window.__calls.some(([command]) => command === "hide_this_window"),
     ),
   );
   await page.close();

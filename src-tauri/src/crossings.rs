@@ -2443,3 +2443,24 @@ fn les_listes_de_comptes_suivent_les_comptes_et_la_base() {
         "l'ouverture d'une base ne fait pas relire comptes et nomenclatures"
     );
 }
+
+/// **Toute fenêtre se cache par `windows::hide`** (Fabrice, 25/12/2026).
+/// Cachée directement, une fenêtre en plein écran laisse un écran noir sur
+/// macOS — et rien ne le signale sous Linux, où ces tests tournent.
+#[test]
+fn toute_fenetre_se_cache_par_le_meme_chemin() {
+    for file in ["src-tauri/src/commands.rs", "src-tauri/src/menu.rs", "src-tauri/src/lib.rs"] {
+        assert!(!read(file).contains(".hide()"), "{file} cache une fenêtre sans passer par windows::hide");
+    }
+    // Ni depuis une page : dix-neuf fenêtres se cachaient elles-mêmes, et la
+    // première correction les avait oubliées.
+    let pages = std::fs::read_dir(root().join("ui/windows")).expect("les pages");
+    for page in pages.map(|entry| entry.expect("une page").path()) {
+        if page.extension().is_some_and(|extension| extension == "ts") {
+            let text = std::fs::read_to_string(&page).expect("une page lisible");
+            for gesture in ["getCurrentWindow", "getCurrentWebviewWindow"] {
+                assert!(!text.contains(gesture), "{} : {gesture} contourne windows::hide", page.display());
+            }
+        }
+    }
+}

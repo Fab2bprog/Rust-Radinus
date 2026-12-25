@@ -1453,6 +1453,7 @@ pub fn open<R: Runtime>(
     spec: &WindowSpec,
     query: Option<&str>,
 ) -> tauri::Result<()> {
+    keep_shown(&spec.label);
     if let Some(existing) = app.get_webview_window(&spec.label) {
         // Addressed to that one window *and* named after it — see
         // [`reopen_event`]: addressing alone does not keep the other windows
@@ -1559,6 +1560,91 @@ pub fn open<R: Runtime>(
 
     #[cfg(not(target_os = "windows"))]
     build_the_window(app, spec, query)
+}
+
+// --- Cacher une fenêtre ---------------------------------------------------
+
+/// Les fenêtres qui quittent le plein écran et seront cachées ensuite, chacune
+/// avec le numéro de sa demande.
+static LEAVING: std::sync::Mutex<Vec<(String, u64)>> = std::sync::Mutex::new(Vec::new());
+
+fn leaving() -> std::sync::MutexGuard<'static, Vec<(String, u64)>> {
+    LEAVING.lock().unwrap_or_else(std::sync::PoisonError::into_inner)
+}
+
+/// **La seule façon de cacher une fenêtre de Radinus.**
+///
+/// Bug signalé par Fabrice le 25/12/2026 : sur macOS, une fenêtre en plein
+/// écran a son propre bureau. La cacher telle quelle laissait ce bureau
+/// affiché, vide — un écran noir par-dessus tout. Il faut quitter le plein
+/// écran, **attendre la fin de l'animation**, et cacher seulement alors.
+///
+/// Ailleurs, ou hors du plein écran, elle est cachée tout de suite.
+pub fn hide<R: Runtime>(window: &tauri::WebviewWindow<R>) -> tauri::Result<()> {
+    let label = window.label().to_string();
+    if leaving().iter().any(|(one, _)| *one == label) {
+        // Un second clic sur la porte pendant l'animation : la demande est
+        // déjà en route, et cacher maintenant rendrait l'écran noir.
+        return Ok(());
+    }
+    if !cfg!(target_os = "macos") || !window.is_fullscreen().unwrap_or(false) {
+        return window.hide();
+    }
+
+    static REQUESTS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+    let request = (label, REQUESTS.fetch_add(1, std::sync::atomic::Ordering::Relaxed));
+    leaving().push(request.clone());
+    if let Err(error) = window.set_fullscreen(false) {
+        leaving().retain(|one| *one != request);
+        return Err(error);
+    }
+
+    let window = window.clone();
+    std::thread::spawn(move || {
+        wait_for_the_animation(&window);
+        // Rouverte pendant l'animation : elle n'est plus dans la liste, et
+        // elle reste à l'écran. La liste reste tenue jusqu'à ce qu'elle soit
+        // cachée, pour qu'une réouverture ne passe pas entre les deux.
+        let mut held = leaving();
+        if let Some(rank) = held.iter().position(|one| *one == request) {
+            held.remove(rank);
+            if let Err(error) = window.hide() {
+                eprintln!("[radinus] Could not hide the {} window: {error}", window.label());
+            }
+        }
+    });
+    Ok(())
+}
+
+/// Une fenêtre qu'on redemande n'est plus à cacher.
+pub fn keep_shown(label: &str) {
+    leaving().retain(|(one, _)| one != label);
+}
+
+/// Attend que la fenêtre ait fini de quitter le plein écran.
+///
+/// Ni Tauri ni tao ne disent la fin de l'animation : `is_fullscreen` répond
+/// « non » dès qu'on la demande. On attend donc plus que sa durée ordinaire —
+/// moins d'une seconde —, puis que la fenêtre ne bouge plus ; et jamais plus
+/// de quatre secondes.
+fn wait_for_the_animation<R: Runtime>(window: &tauri::WebviewWindow<R>) {
+    use std::time::{Duration, Instant};
+    const AT_LEAST: Duration = Duration::from_millis(1200);
+    const STILL: Duration = Duration::from_millis(300);
+    const AT_MOST: Duration = Duration::from_secs(4);
+
+    let place = || (window.outer_position().ok(), window.outer_size().ok());
+    let start = Instant::now();
+    let mut last = place();
+    let mut since = start;
+    while start.elapsed() < AT_MOST && (start.elapsed() < AT_LEAST || since.elapsed() < STILL) {
+        std::thread::sleep(Duration::from_millis(50));
+        let now = place();
+        if now != last {
+            last = now;
+            since = Instant::now();
+        }
+    }
 }
 
 /// La construction proprement dite : tout ce que `open` faisait avant que

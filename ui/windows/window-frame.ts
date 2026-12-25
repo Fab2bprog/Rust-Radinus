@@ -11,11 +11,15 @@
 // handler that asked for it has finished running and the dialog it may have
 // been showing is really gone.
 
-import { getCurrentWindow } from "@tauri-apps/api/window";
+import { invoke } from "@tauri-apps/api/core";
 
 /// Hides this window once the current handler has finished running.
+///
+/// **By Rust, never from here** (Fabrice, 25/12/2026): on macOS a window in
+/// full screen must leave it first, or its empty desktop stays on display as
+/// a black screen. `windows::hide` knows how.
 export function closeCurrentWindow(): void {
   setTimeout(() => {
-    void getCurrentWindow().hide();
+    void invoke("hide_this_window");
   }, 0);
 }
