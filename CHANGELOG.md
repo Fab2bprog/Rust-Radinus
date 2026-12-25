@@ -11,6 +11,15 @@ Two version numbers live in this project and they do not move together:
   the line Radinus 1.x walked from 0 to 9 and is at 11 today. A database is
   migrated forward when it is opened, never backward.
 
+## [3.5.1] — 25/12/2026
+
+### Fixed
+
+- **Black screen on macOS when closing a full-screen window** (reported by
+  Fabrice, 25/12/2026). Every window was concerned: hidden while in full
+  screen, it left its own empty desktop on display. Radinus now leaves full
+  screen first, waits for the animation to end, then hides the window.
+
 ## [3.5.0] — 23/12/2026
 
 ### Added
@@ -29,13 +38,6 @@ Two version numbers live in this project and they do not move together:
   and the same settings, on the selected operations. It always asks first —
   complete, replace or cancel when some are already classified —, because
   this list writes at once, and once more above fifty operations.
-
-### Fixed
-
-- **Black screen on macOS when closing a full-screen window** (reported by
-  Fabrice, 25/12/2026). Every window was concerned: hidden while in full
-  screen, it left its own empty desktop on display. Radinus now leaves full
-  screen first, waits for the animation to end, then hides the window.
 
 ## [3.4.0] — 22/12/2026
 
