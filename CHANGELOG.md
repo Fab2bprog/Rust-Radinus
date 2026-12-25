@@ -20,6 +20,12 @@ Two version numbers live in this project and they do not move together:
   screen, it left its own empty desktop on display. Radinus now leaves full
   screen first, waits for the animation to end, then hides the window.
 
+### Changed
+
+- **The Linux package is filed under Office / Finance** in the applications
+  menu, instead of « Other » (Fabrice, 25/12/2026). It also carries a clear
+  description, the address of the web site and a 512-pixel icon.
+
 ## [3.5.0] — 23/12/2026
 
 ### Added

@@ -30,9 +30,14 @@
       "icons/32x32.png",
       "icons/128x128.png",
       "icons/128x128@2x.png",
+      "icons/icon.png",
       "icons/icon.icns",
       "icons/icon.ico"
     ],
+    "category": "Finance",
+    "shortDescription": "Gérez vos comptes bancaires et votre budget",
+    "longDescription": "Radinus est un logiciel libre de gestion de finances personnelles : comptes bancaires, relevés, budget, statistiques et simulations. Vos données restent sur votre ordinateur.",
+    "homepage": "https://www.radinus.fr",
     "windows": {
       "certificateThumbprint": "F8E9BFD527B5F1B586DEE3857CBE43C153EF182A",
       "digestAlgorithm": "sha256",

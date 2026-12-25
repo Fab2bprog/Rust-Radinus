@@ -65,7 +65,8 @@ validé par l'auteur sur sa propre machine.
 
 ## Contribuer
 
-Ce dépôt est pour l'instant privé et sous la seule direction de son auteur.
-Aucune contribution externe n'est acceptée à ce stade. Les règles sous
+Le code de Radinus est public, sous licence GPL v3 ou ultérieure. Le projet
+reste sous la seule direction de son auteur, et aucune contribution externe
+n'est acceptée à ce stade. Les règles sous
 lesquelles ce code est écrit sont dans `CONTRIBUTING.md` — à lire avant d'y
 toucher, y compris dans six mois.

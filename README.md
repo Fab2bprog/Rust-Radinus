@@ -63,7 +63,8 @@ validated by the author on his own machine.
 
 ## Contributing
 
-This repository is currently private and under the sole direction of its
-author. No external contributions are accepted at this stage. The rules the
+The code of Radinus is public, under the GPL v3 or later. The project remains
+under the sole direction of its author, and no external contributions are
+accepted at this stage. The rules the
 code is written under are in `CONTRIBUTING.md` — read them before changing
 anything, including six months from now.
