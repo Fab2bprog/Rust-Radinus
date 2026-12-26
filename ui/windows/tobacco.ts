@@ -9,6 +9,7 @@
 import "./shortcuts";
 import { invoke } from "@tauri-apps/api/core";
 import { save } from "@tauri-apps/plugin-dialog";
+import { followTheCurve } from "./chart-hover";
 import { askThreeWays, askYesNo } from "./dialog";
 import { asMoneyField, asNumberField, guardFields } from "./money-field";
 import { loadTexts, onLanguageChanged, t, tError } from "./texts";
@@ -734,6 +735,9 @@ function dress(): void {
 }
 
 // --- Les gestes -----------------------------------------------------------------
+
+// Promener la souris sur la courbe dit la date et les montants.
+followTheCurve(element<HTMLElement>("chart"));
 
 guardFields({
   "rise-tobacco": 2,

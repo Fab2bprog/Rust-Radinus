@@ -3769,3 +3769,49 @@ operations-history-many = { $count ->
     [many] Wybrano { $count } operacji, to dużo. Czy na pewno zmienić ich klasyfikację? Zostanie zapisana od razu.
    *[other] Wybrano { $count } operacji, to dużo. Czy na pewno zmienić ich klasyfikację? Zostanie zapisana od razu.
 }
+goal-hover-range = Od { $low } do { $high }, zależnie od miesięcy
+goal-hover-current = W obecnym tempie
+charts-open = Pokaż wykresy
+charts-share-spending = Dokąd idą pieniądze?
+charts-share-earning = Skąd biorą się pieniądze?
+charts-ranking-title = Ranking
+charts-year-title = Przebieg roku
+charts-show-all = Pokaż wszystko
+charts-hint = Przesuń mysz nad wykresem, aby odczytać wartości. Kliknij element, aby śledzić go w całym oknie.
+charts-steps-title = { $kind ->
+    [day] Dzień po dniu
+    [week] Tydzień po tygodniu
+    [year] Rok po roku
+   *[month] Miesiąc po miesiącu
+}
+charts-steps-of = { $kind ->
+    [day] { $label }, dzień po dniu
+    [week] { $label }, tydzień po tygodniu
+    [year] { $label }, rok po roku
+   *[month] { $label }, miesiąc po miesiącu
+}
+charts-others = Pozostałe ({ $count })
+charts-average = Średnia: { $amount }
+charts-difference = Różnica
+charts-average-spending = { $kind ->
+    [day] Średnie wydatki dziennie
+    [week] Średnie wydatki tygodniowo
+    [year] Średnie wydatki rocznie
+   *[month] Średnie wydatki miesięcznie
+}
+charts-no-spending = Brak wydatków w tym roku.
+charts-no-earning = Brak przychodów w tym roku.
+window-charts-title = Wykresy — { window-statistics-title }
+charts-unclassified = Pokaż lub ukryj te operacje na wykresach
+cube-open = Pokaż w 3D
+cube-all = Wszystko
+cube-hint = Przeciągnij, aby obrócić sześcian, użyj kółka, aby powiększyć, kliknij dwukrotnie, aby wrócić do widoku początkowego. Wskaż słupek, aby odczytać kwotę, kliknij, aby śledzić jego wiersz.
+cube-nothing = Brak danych do pokazania w tym roku.
+window-cube-title = Widok 3D — { window-statistics-title }
+charts-period-title = Przebieg okresu
+charts-subject = Pokaż według
+charts-period-no-spending = Brak wydatków w tym okresie.
+charts-period-no-earning = Brak przychodów w tym okresie.
+window-period-charts-title = Wykresy — { menu-statistics-balance-analysis }
+cube-period-nothing = Brak danych do pokazania w tym okresie.
+window-period-cube-title = Widok 3D — { menu-statistics-balance-analysis }

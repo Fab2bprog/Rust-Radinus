@@ -3634,3 +3634,49 @@ quick-deduced-nothing = Τίποτα δεν άλλαξε: αυτές οι γρα
 operations-from-history = Συμπέρασμα ταξινόμησης από το ιστορικό
 operations-history-question = Να ταξινομηθούν οι επιλεγμένες κινήσεις βάσει ιστορικού; Η ταξινόμηση θα αποθηκευτεί αμέσως.
 operations-history-many = Έχετε επιλέξει { $count } κινήσεις, είναι πολλές. Θέλετε σίγουρα να αλλάξετε την ταξινόμησή τους; Θα αποθηκευτεί αμέσως.
+goal-hover-range = Από { $low } έως { $high }, ανάλογα με τους μήνες
+goal-hover-current = Με τον τωρινό σας ρυθμό
+charts-open = Εμφάνιση γραφημάτων
+charts-share-spending = Πού πάνε τα χρήματα;
+charts-share-earning = Από πού έρχονται τα χρήματα;
+charts-ranking-title = Η κατάταξη
+charts-year-title = Η πορεία του έτους
+charts-show-all = Εμφάνιση όλων
+charts-hint = Περάστε το ποντίκι πάνω από ένα γράφημα για να διαβάσετε τις τιμές. Κάντε κλικ σε ένα στοιχείο για να το ακολουθήσετε σε όλο το παράθυρο.
+charts-steps-title = { $kind ->
+    [day] Μέρα με τη μέρα
+    [week] Εβδομάδα με την εβδομάδα
+    [year] Έτος με το έτος
+   *[month] Μήνα με τον μήνα
+}
+charts-steps-of = { $kind ->
+    [day] { $label }, μέρα με τη μέρα
+    [week] { $label }, εβδομάδα με την εβδομάδα
+    [year] { $label }, έτος με το έτος
+   *[month] { $label }, μήνα με τον μήνα
+}
+charts-others = Άλλα ({ $count })
+charts-average = Μέσος όρος: { $amount }
+charts-difference = Διαφορά
+charts-average-spending = { $kind ->
+    [day] Μέσα έξοδα ανά ημέρα
+    [week] Μέσα έξοδα ανά εβδομάδα
+    [year] Μέσα έξοδα ανά έτος
+   *[month] Μέσα έξοδα ανά μήνα
+}
+charts-no-spending = Κανένα έξοδο αυτό το έτος.
+charts-no-earning = Κανένα έσοδο αυτό το έτος.
+window-charts-title = Γραφήματα — { window-statistics-title }
+charts-unclassified = Εμφάνιση ή απόκρυψη αυτών των κινήσεων στα γραφήματα
+cube-open = Προβολή σε 3D
+cube-all = Όλα
+cube-hint = Σύρετε για να περιστρέψετε τον κύβο, χρησιμοποιήστε τη ροδέλα για ζουμ, κάντε διπλό κλικ για την αρχική προβολή. Περάστε πάνω από μια ράβδο για να δείτε το ποσό της, κάντε κλικ για να ακολουθήσετε τη σειρά της.
+cube-nothing = Τίποτα προς εμφάνιση για αυτό το έτος.
+window-cube-title = Προβολή 3D — { window-statistics-title }
+charts-period-title = Η πορεία της περιόδου
+charts-subject = Προβολή ανά
+charts-period-no-spending = Κανένα έξοδο αυτή την περίοδο.
+charts-period-no-earning = Κανένα έσοδο αυτή την περίοδο.
+window-period-charts-title = Γραφήματα — { menu-statistics-balance-analysis }
+cube-period-nothing = Τίποτα προς εμφάνιση για αυτή την περίοδο.
+window-period-cube-title = Προβολή 3D — { menu-statistics-balance-analysis }

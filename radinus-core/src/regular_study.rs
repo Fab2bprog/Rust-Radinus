@@ -14,7 +14,7 @@
 
 use crate::domain::NaiveDate;
 use crate::i18n::{self, Language};
-use crate::loan_charts::{self, axes, bounds_of, svg_open, text, ticks, Frame};
+use crate::loan_charts::{self, axes, bounds_of, named, svg_open, text, ticks, Frame, HoverPoint, HoverRow};
 use crate::money::{self, UNIT};
 use crate::printing::{self, Failure};
 use crate::regular::{self, Regular, Rhythm, DEFAULT_HISTORY, HISTORIES};
@@ -532,6 +532,16 @@ fn headline(reading: &Reading, language: Language) -> String {
     i18n::message_of(language, key, &texts, &[])
 }
 
+/// La part d'une année à ce jour, au centime ; l'année entière au dernier.
+fn to_the_cent(whole: i64, days: i64, length: i64) -> i64 {
+    if days >= length {
+        return whole;
+    }
+    let cent = i128::from(money::UNIT / 100);
+    let share = i128::from(whole) * i128::from(days) / i128::from(length);
+    i64::try_from(share / cent * cent).unwrap_or(whole)
+}
+
 /// **Le graphique** : à gauche ce qui a été payé depuis un an, paiement après
 /// paiement ; à droite l'année qui vient, sans et avec les choix. Les deux
 /// droites partent d'aujourd'hui, et la zone entre elles est l'économie.
@@ -645,6 +655,49 @@ fn chart(reading: &Reading, today: NaiveDate, language: Language) -> String {
         let word = crate::savings_goal::short_month(month(count));
         out.push_str(&text(x(month(count)), height - 12.0, 12.0, loan_charts::MUTED, anchor, "normal", &word));
     }
+
+    // L'info-bulle : un jour sur deux, plus chaque jour de paiement — et la
+    // veille, pour que la marche se lise des deux côtés.
+    let mut days: Vec<NaiveDate> = start
+        .iter_days()
+        .step_by(2)
+        .take_while(|day| *day < end)
+        .chain(payments.iter().flat_map(|(day, _)| [day.pred_opt().unwrap_or(*day), *day]))
+        .chain([today, end])
+        .filter(|day| *day >= start)
+        .collect();
+    days.sort_unstable();
+    days.dedup();
+    let coming = (end - today).num_days().max(1);
+    let hovered: Vec<HoverPoint> = days
+        .into_iter()
+        .map(|day| {
+            let on = |value: i64, colour, key: &str| {
+                HoverRow::on(frame.y(value), colour, named(language, key, value))
+            };
+            let rows = if day <= today {
+                let sum = payments.iter().take_while(|(paid_on, _)| *paid_on <= day).map(|(_, amount)| amount).sum();
+                vec![on(sum, loan_charts::NAVY, "regular-legend-past")]
+            } else {
+                // Au centime, l'écart compris : ce qui s'affiche s'additionne.
+                let part = |whole: i64| paid + to_the_cent(whole, (day - today).num_days(), coming);
+                let (kept, cut) = (part(yearly), part(yearly - saving));
+                let mut rows = vec![on(kept, loan_charts::NAVY, "tobacco-legend-today")];
+                if saving != 0 {
+                    rows.push(on(cut, loan_charts::GOLD, "regular-legend-goal"));
+                    let (key, colour) = if saving > 0 {
+                        ("tobacco-saving", loan_charts::GREEN)
+                    } else {
+                        ("tobacco-extra-cost", loan_charts::ORANGE)
+                    };
+                    rows.push(HoverRow::said(colour, named(language, key, (kept - cut).abs())));
+                }
+                rows
+            };
+            HoverPoint { x: x(day), title: written_day(day), rows }
+        })
+        .collect();
+    out.push_str(&loan_charts::hover(&frame, &hovered));
     out.push_str("</svg>");
     out
 }
@@ -1055,6 +1108,15 @@ mod tests {
         assert!(result.headline.contains(&euros(3_666)) && result.headline.contains(&euros(43_988)));
         assert_eq!(result.tiles.len(), 4);
         assert!(result.chart.contains(loan_charts::GREEN) && result.chart.contains("avec mes choix"));
+        // L'info-bulle : hier, ce qui est payé ; dans un an, l'économie de la
+        // phrase, au centime.
+        let points = loan_charts::hovered(&result.chart);
+        assert_eq!(points[0].1, [format!("déjà payé : {}", euros(0))]);
+        let now = points.iter().find(|(title, _)| *title == written_day(today())).unwrap();
+        assert!(now.1.len() == 1 && now.1[0].starts_with("déjà payé : "));
+        let last = points.last().unwrap();
+        assert_eq!(last.1.len(), 3);
+        assert_eq!(last.1[2], format!("Économie : {}", euros(43_988)));
         // Un prix espéré plus haut n'est pas une économie.
         study.choices[2].opinion = Opinion::default();
         study.choices[0].opinion.hoped = "500".into();

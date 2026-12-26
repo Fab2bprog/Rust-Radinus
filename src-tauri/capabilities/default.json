@@ -22,6 +22,8 @@
     "balances",
     "operations",
     "statistics-*",
+    "charts-*",
+    "cube-*",
     "crossed-balance",
     "dashboard",
     "balance-curves",

@@ -3765,3 +3765,49 @@ operations-history-many = { $count ->
     [many] Вибрано { $count } операцій, це багато. Ви впевнені, що хочете змінити їхню класифікацію? Її буде збережено одразу.
    *[other] Вибрано { $count } операції, це багато. Ви впевнені, що хочете змінити їхню класифікацію? Її буде збережено одразу.
 }
+goal-hover-range = Від { $low } до { $high } залежно від місяців
+goal-hover-current = За нинішнього темпу
+charts-open = Показати графіки
+charts-share-spending = Куди йдуть гроші?
+charts-share-earning = Звідки надходять гроші?
+charts-ranking-title = Рейтинг
+charts-year-title = Хід року
+charts-show-all = Показати все
+charts-hint = Наведіть мишу на графік, щоб прочитати значення. Клацніть елемент, щоб простежити його в усьому вікні.
+charts-steps-title = { $kind ->
+    [day] День за днем
+    [week] Тиждень за тижнем
+    [year] Рік за роком
+   *[month] Місяць за місяцем
+}
+charts-steps-of = { $kind ->
+    [day] { $label }, день за днем
+    [week] { $label }, тиждень за тижнем
+    [year] { $label }, рік за роком
+   *[month] { $label }, місяць за місяцем
+}
+charts-others = Інше ({ $count })
+charts-average = Середнє: { $amount }
+charts-difference = Різниця
+charts-average-spending = { $kind ->
+    [day] Середні витрати на день
+    [week] Середні витрати на тиждень
+    [year] Середні витрати на рік
+   *[month] Середні витрати на місяць
+}
+charts-no-spending = Цього року немає витрат.
+charts-no-earning = Цього року немає доходів.
+window-charts-title = Графіки — { window-statistics-title }
+charts-unclassified = Показати або приховати ці операції на графіках
+cube-open = Показати у 3D
+cube-all = Усе
+cube-hint = Перетягуйте, щоб обертати куб, коліщатко змінює масштаб, подвійне клацання повертає початковий вигляд. Наведіть на стовпчик, щоб прочитати суму, клацніть, щоб простежити його рядок.
+cube-nothing = За цей рік немає що показати.
+window-cube-title = Вигляд у 3D — { window-statistics-title }
+charts-period-title = Хід періоду
+charts-subject = Показати за
+charts-period-no-spending = У цьому періоді немає витрат.
+charts-period-no-earning = У цьому періоді немає доходів.
+window-period-charts-title = Графіки — { menu-statistics-balance-analysis }
+cube-period-nothing = За цей період немає що показати.
+window-period-cube-title = Вигляд у 3D — { menu-statistics-balance-analysis }

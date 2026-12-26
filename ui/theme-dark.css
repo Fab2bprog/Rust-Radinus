@@ -208,3 +208,43 @@
 :root[data-theme="dark"] .loan__pdf {
   background: #2c5a7a;
 }
+
+/* « Graphiques » : les huit couleurs des éléments, refaites pour un fond
+   sombre et vérifiées comme les claires — deux voisines restent distinctes
+   pour un œil daltonien. */
+:root[data-theme="dark"] .window--charts svg [fill="#1f6fb2"] {
+  fill: #4a93d6;
+}
+:root[data-theme="dark"] .window--charts svg [fill="#ef7d3b"] {
+  fill: #e07b39;
+}
+:root[data-theme="dark"] .window--charts svg [fill="#12a88b"] {
+  fill: #1fa88c;
+}
+:root[data-theme="dark"] .window--charts svg [fill="#e5a91a"] {
+  fill: #c8921a;
+}
+:root[data-theme="dark"] .window--charts svg [fill="#dd6d9f"] {
+  fill: #d85c93;
+}
+:root[data-theme="dark"] .window--charts svg [fill="#2f8a3c"] {
+  fill: #3da447;
+}
+:root[data-theme="dark"] .window--charts svg [fill="#6f55d0"] {
+  fill: #9583e6;
+}
+:root[data-theme="dark"] .window--charts svg [fill="#dc4c4c"] {
+  fill: #e0605c;
+}
+:root[data-theme="dark"] .window--charts svg [fill="#a3aeb8"] {
+  fill: #78848f;
+}
+:root[data-theme="dark"] .window--charts svg [fill="#2e9a6a"] {
+  fill: #3fae7c;
+}
+:root[data-theme="dark"] .window--charts svg [fill="#cf4436"] {
+  fill: #e0605c;
+}
+:root[data-theme="dark"] .window--charts svg [stroke="#6b7a88"] {
+  stroke: #97a5b1;
+}

@@ -579,6 +579,7 @@ pub fn write(cushion: &Cushion, request: &Request, today: NaiveDate, language: L
             .iter()
             .map(|(month, value)| Point {
                 label: short_month(*month),
+                title: i18n::month_and_year(language, *month),
                 value: *value,
                 written: money::format(*value, language),
             })
@@ -817,6 +818,8 @@ mod tests {
         assert!(!written.targets[1].reached);
         assert!(written.projection.contains("cushion-above"));
         assert!(written.projection.contains("À sec"));
+        let points = loan_charts::hovered(&written.projection);
+        assert!(points.iter().any(|(_, rows)| rows.len() == 2 && rows[1].starts_with("À sec")), "{points:?}");
         assert_eq!(written.categories.len(), 1);
         assert!(written.categories[0].kept);
         assert!(!written.period.is_empty());

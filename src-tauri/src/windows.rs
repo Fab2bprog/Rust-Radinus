@@ -196,6 +196,66 @@ pub fn statistics_window(language: Language, axis: Axis) -> WindowSpec {
     }
 }
 
+/// « Graphiques » : la matrice d'une statistique, dessinée (Fabrice,
+/// 25/12/2026). Une fenêtre par statistique, comme elles : l'axe est dans
+/// l'étiquette **et** dans l'adresse.
+pub fn charts_window(language: Language, axis: Axis) -> WindowSpec {
+    WindowSpec {
+        label: format!("charts-{}", axis.key()),
+        url: format!("ui/windows/charts.html?axis={}", axis.key()),
+        title: i18n::about(language, "window-charts-title", axis.key()),
+        width: 1500.0,
+        height: 940.0,
+        closable: false,
+        resizable_chrome: true,
+        parent: None,
+    }
+}
+
+/// Les mêmes « Graphiques », sur une période : ceux d'« Analyse Évolution du
+/// solde » (Fabrice, 25/12/2026).
+pub fn period_charts_window(language: Language) -> WindowSpec {
+    WindowSpec {
+        label: "charts-period".to_string(),
+        url: "ui/windows/charts.html?axis=period".to_string(),
+        title: i18n::text(language, "window-period-charts-title"),
+        width: 1500.0,
+        height: 980.0,
+        closable: false,
+        resizable_chrome: true,
+        parent: None,
+    }
+}
+
+/// « Vue en 3D » : la matrice en relief, dans un cube que l'on tourne
+/// (Fabrice, 25/12/2026). Une fenêtre par statistique, comme « Graphiques ».
+pub fn cube_window(language: Language, axis: Axis) -> WindowSpec {
+    WindowSpec {
+        label: format!("cube-{}", axis.key()),
+        url: format!("ui/windows/statistics-cube.html?axis={}", axis.key()),
+        title: i18n::about(language, "window-cube-title", axis.key()),
+        width: 1400.0,
+        height: 940.0,
+        closable: false,
+        resizable_chrome: true,
+        parent: None,
+    }
+}
+
+/// La même vue, sur une période : celle d'« Analyse Évolution du solde ».
+pub fn period_cube_window(language: Language) -> WindowSpec {
+    WindowSpec {
+        label: "cube-period".to_string(),
+        url: "ui/windows/statistics-cube.html?axis=period".to_string(),
+        title: i18n::text(language, "window-period-cube-title"),
+        width: 1400.0,
+        height: 980.0,
+        closable: false,
+        resizable_chrome: true,
+        parent: None,
+    }
+}
+
 /// F39 — « Bilan croisé » : les catégories en lignes, les affectations en
 /// colonnes, sur un mois (demande de Fabrice, 25/08/2026).
 ///
@@ -1742,6 +1802,8 @@ pub mod tests {
             crossed_balance_window(Language::French),
             balance_curves_window(Language::French),
             balance_analysis_window(Language::French),
+            period_charts_window(Language::French),
+            period_cube_window(Language::French),
             loan_simulation_window(Language::French),
             appliance_cost_window(Language::French),
             tobacco_window(Language::French),
@@ -1787,6 +1849,8 @@ pub mod tests {
         ];
         for axis in radinus_core::statistics::AXES {
             specs.push(statistics_window(Language::French, axis));
+            specs.push(charts_window(Language::French, axis));
+            specs.push(cube_window(Language::French, axis));
         }
         for kind in ALL {
             specs.push(list_window(kind, Language::French));

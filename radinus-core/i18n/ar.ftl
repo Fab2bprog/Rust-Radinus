@@ -3866,3 +3866,49 @@ operations-history-many = { $count ->
     [many] لقد حددت { $count } عملية، وهذا عدد كبير. هل أنت متأكد من أنك تريد تغيير تصنيفها؟ سيُحفظ فورا.
    *[other] لقد حددت { $count } عملية، وهذا عدد كبير. هل أنت متأكد من أنك تريد تغيير تصنيفها؟ سيُحفظ فورا.
 }
+goal-hover-range = بين { $low } و{ $high } حسب الأشهر
+goal-hover-current = بوتيرتك الحالية
+charts-open = عرض الرسوم البيانية
+charts-share-spending = أين يذهب المال؟
+charts-share-earning = من أين يأتي المال؟
+charts-ranking-title = الترتيب
+charts-year-title = مسار السنة
+charts-show-all = عرض الكل
+charts-hint = مرر الفأرة فوق رسم لقراءة قيمه. انقر على عنصر لمتابعته في كل النافذة.
+charts-steps-title = { $kind ->
+    [day] يوما بيوم
+    [week] أسبوعا بأسبوع
+    [year] سنة بسنة
+   *[month] شهرا بشهر
+}
+charts-steps-of = { $kind ->
+    [day] { $label }, يوما بيوم
+    [week] { $label }, أسبوعا بأسبوع
+    [year] { $label }, سنة بسنة
+   *[month] { $label }، شهرا بشهر
+}
+charts-others = أخرى ({ $count })
+charts-average = المتوسط: { $amount }
+charts-difference = الفرق
+charts-average-spending = { $kind ->
+    [day] متوسط النفقات اليومية
+    [week] متوسط النفقات الأسبوعية
+    [year] متوسط النفقات السنوية
+   *[month] متوسط النفقات الشهرية
+}
+charts-no-spending = لا توجد نفقات في هذه السنة.
+charts-no-earning = لا توجد إيرادات في هذه السنة.
+window-charts-title = رسوم بيانية — { window-statistics-title }
+charts-unclassified = إظهار هذه العمليات أو إخفاؤها في الرسوم البيانية
+cube-open = عرض ثلاثي الأبعاد
+cube-all = الكل
+cube-hint = اسحب لتدوير المكعب، واستخدم العجلة للتكبير، وانقر نقرًا مزدوجًا للعودة إلى العرض الأول. مرّر الفأرة فوق عمود لقراءة مبلغه، وانقر عليه لتتبع صفه.
+cube-nothing = لا شيء لعرضه في هذه السنة.
+window-cube-title = عرض ثلاثي الأبعاد — { window-statistics-title }
+charts-period-title = مسار الفترة
+charts-subject = عرض حسب
+charts-period-no-spending = لا توجد نفقات في هذه الفترة.
+charts-period-no-earning = لا توجد إيرادات في هذه الفترة.
+window-period-charts-title = رسوم بيانية — { menu-statistics-balance-analysis }
+cube-period-nothing = لا شيء لعرضه في هذه الفترة.
+window-period-cube-title = عرض ثلاثي الأبعاد — { menu-statistics-balance-analysis }

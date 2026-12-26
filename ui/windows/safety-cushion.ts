@@ -15,6 +15,7 @@
 import "./shortcuts";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
+import { followTheCurve } from "./chart-hover";
 import { guardFields } from "./money-field";
 import { loadTexts, onLanguageChanged, t, tError } from "./texts";
 import { dressRange, fillRange, onRangeChange, rangeRequest } from "./period-range";
@@ -356,6 +357,9 @@ onRangeChange(compute);
 // « on peut écrire des lettres dans un champ numérique, c'est pas bien du
 // tout ») : un montant, sans signe, écrit proprement en sortant, et vide —
 // aucun revenu — reste vide.
+// Promener la souris sur la courbe dit la date et les montants.
+followTheCurve(element<HTMLElement>("projection"));
+
 guardFields({ backup: "money" });
 const backupField = element<HTMLInputElement>("backup");
 backupField.addEventListener("change", compute);

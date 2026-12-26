@@ -3620,3 +3620,49 @@ quick-deduced-nothing = Nulla è cambiato: queste righe hanno già ciò che dice
 operations-from-history = Dedurre la classificazione dallo storico
 operations-history-question = Classificare le operazioni scelte in base allo storico? La classificazione sarà salvata subito.
 operations-history-many = Ha scelto { $count } operazioni, sono molte. È sicuro di voler modificare la loro classificazione? Sarà salvata subito.
+goal-hover-range = Tra { $low } e { $high }, secondo i mesi
+goal-hover-current = Al suo ritmo attuale
+charts-open = Mostra i grafici
+charts-share-spending = Dove va il denaro?
+charts-share-earning = Da dove viene il denaro?
+charts-ranking-title = La classifica
+charts-year-title = Il corso dell'anno
+charts-show-all = Mostra tutto
+charts-hint = Passi il mouse su un grafico per leggerne i valori. Faccia clic su un elemento per seguirlo in tutta la finestra.
+charts-steps-title = { $kind ->
+    [day] Giorno per giorno
+    [week] Settimana per settimana
+    [year] Anno per anno
+   *[month] Mese per mese
+}
+charts-steps-of = { $kind ->
+    [day] { $label }, giorno per giorno
+    [week] { $label }, settimana per settimana
+    [year] { $label }, anno per anno
+   *[month] { $label }, mese per mese
+}
+charts-others = Altri ({ $count })
+charts-average = Media: { $amount }
+charts-difference = Differenza
+charts-average-spending = { $kind ->
+    [day] Spesa media al giorno
+    [week] Spesa media alla settimana
+    [year] Spesa media all'anno
+   *[month] Spesa media al mese
+}
+charts-no-spending = Nessuna spesa in quest'anno.
+charts-no-earning = Nessuna entrata in quest'anno.
+window-charts-title = Grafici — { window-statistics-title }
+charts-unclassified = Mostra o nascondi queste operazioni nei grafici
+cube-open = Mostra in 3D
+cube-all = Tutto
+cube-hint = Trascinare per ruotare il cubo, rotellina per lo zoom, doppio clic per tornare alla vista iniziale. Passare su una barra per leggerne l'importo, fare clic per seguirne la riga.
+cube-nothing = Niente da mostrare per quest'anno.
+window-cube-title = Vista 3D — { window-statistics-title }
+charts-period-title = Il corso del periodo
+charts-subject = Vedere per
+charts-period-no-spending = Nessuna spesa in questo periodo.
+charts-period-no-earning = Nessuna entrata in questo periodo.
+window-period-charts-title = Grafici — { menu-statistics-balance-analysis }
+cube-period-nothing = Niente da mostrare per questo periodo.
+window-period-cube-title = Vista 3D — { menu-statistics-balance-analysis }

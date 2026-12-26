@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/ui/windows/window.css" />
+    <title>Graphiques</title>
+    <script type="module" src="/ui/windows/charts.ts" defer></script>
+  </head>
+
+  <body>
+    <!-- « Graphiques » (Fabrice, 25/12/2026) — la matrice d'une statistique,
+         dessinée. Une seule page pour les sept : l'axe est dans l'adresse.
+
+         En haut, quatre chiffres. Dessous, quatre graphiques : l'anneau et le
+         classement du côté choisi — dépenses ou gains —, les douze mois
+         empilés, et le fil de l'année avec son cumul. Cliquer sur un élément
+         le met en valeur partout ; cliquer encore le relâche. -->
+    <div class="window window--loan window--charts">
+      <main class="window__content loan charts">
+        <!-- Pour « Analyse Évolution du solde » seulement : le sujet, et les
+             deux dates de la zone. -->
+        <div class="charts__period" id="period" hidden>
+          <label class="charts__subject">
+            <span id="subject-label"></span>
+            <select class="form__field" id="subject"></select>
+          </label>
+          <strong class="charts__dates" id="dates"></strong>
+        </div>
+
+        <header class="charts__head">
+          <div class="charts__tiles" id="tiles"></div>
+          <div class="charts__tools">
+            <div class="charts__sides" role="group">
+              <button type="button" class="charts__side" id="side-spending" aria-pressed="true"></button>
+              <button type="button" class="charts__side" id="side-earning" aria-pressed="false"></button>
+            </div>
+            <button type="button" class="charts__chip" id="focus" hidden>
+              <span id="focus-name"></span>
+              <span class="charts__chip-cross" aria-hidden="true">×</span>
+            </button>
+          </div>
+        </header>
+
+        <p class="charts__empty" id="empty" hidden></p>
+
+        <div class="charts__grid" id="grid">
+          <article class="loan__card charts__card" id="share-card">
+            <h2 class="loan__card-title" id="share-title"></h2>
+            <button type="button" class="charts__without" id="unclassified" aria-pressed="false" hidden>
+              <span class="charts__without-switch" aria-hidden="true"></span>
+              <span id="unclassified-name"></span>
+            </button>
+            <div class="charts__drawing" id="share"></div>
+          </article>
+          <article class="loan__card charts__card" id="ranking-card">
+            <h2 class="loan__card-title" id="ranking-title"></h2>
+            <div class="charts__drawing charts__drawing--scroll" id="ranking"></div>
+          </article>
+          <article class="loan__card charts__card" id="months-card">
+            <h2 class="loan__card-title" id="months-title"></h2>
+            <div class="charts__drawing" id="months"></div>
+          </article>
+          <article class="loan__card charts__card" id="year-card">
+            <h2 class="loan__card-title" id="year-title"></h2>
+            <div class="charts__drawing" id="year-chart"></div>
+          </article>
+        </div>
+      </main>
+
+      <aside class="panel panel--statistics">
+        <span class="panel__year panel__year--still" id="year"></span>
+        <button class="panel__button" id="next-year" type="button">
+          <img src="/ui/assets/icons/Temps_Plus.png" alt="" />
+        </button>
+        <button class="panel__button" id="previous-year" type="button">
+          <img src="/ui/assets/icons/Temps_Moins.png" alt="" />
+        </button>
+        <span class="panel__spacer"></span>
+        <button class="panel__button" id="close" type="button">
+          <img src="/ui/assets/icons/zone_exit.png" alt="" />
+        </button>
+      </aside>
+
+      <footer class="info-bar info-bar--split" id="info-bar">
+        <span id="info-message"></span>
+        <span id="accounts-line"></span>
+      </footer>
+    </div>
+  </body>
+</html>

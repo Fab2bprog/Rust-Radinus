@@ -3620,3 +3620,49 @@ operations-history-many = { $count ->
     [one] Þú hefur valið { $count } færslu, sem er mikið. Viltu örugglega breyta flokkun þeirra? Hún verður vistuð strax.
    *[other] Þú hefur valið { $count } færslur, sem er mikið. Viltu örugglega breyta flokkun þeirra? Hún verður vistuð strax.
 }
+goal-hover-range = Milli { $low } og { $high }, eftir mánuðum
+goal-hover-current = Á núverandi hraða
+charts-open = Sýna línurit
+charts-share-spending = Hvert fara peningarnir?
+charts-share-earning = Hvaðan koma peningarnir?
+charts-ranking-title = Röðunin
+charts-year-title = Gangur ársins
+charts-show-all = Sýna allt
+charts-hint = Færðu músina yfir línurit til að lesa gildin. Smelltu á atriði til að fylgja því um allan gluggann.
+charts-steps-title = { $kind ->
+    [day] Dag fyrir dag
+    [week] Viku fyrir viku
+    [year] Ár fyrir ár
+   *[month] Mánuð fyrir mánuð
+}
+charts-steps-of = { $kind ->
+    [day] { $label }, dag fyrir dag
+    [week] { $label }, viku fyrir viku
+    [year] { $label }, ár fyrir ár
+   *[month] { $label }, mánuð fyrir mánuð
+}
+charts-others = Annað ({ $count })
+charts-average = Meðaltal: { $amount }
+charts-difference = Mismunur
+charts-average-spending = { $kind ->
+    [day] Meðalútgjöld á dag
+    [week] Meðalútgjöld á viku
+    [year] Meðalútgjöld á ári
+   *[month] Meðalútgjöld á mánuði
+}
+charts-no-spending = Engin útgjöld á þessu ári.
+charts-no-earning = Engar tekjur á þessu ári.
+window-charts-title = Línurit — { window-statistics-title }
+charts-unclassified = Sýna eða fela þessar færslur í línuritunum
+cube-open = Sýna í þrívídd
+cube-all = Allt
+cube-hint = Dragðu til að snúa teningnum, notaðu hjólið til að stækka og tvísmelltu til að fara aftur í upphafssýn. Bentu á súlu til að lesa upphæðina, smelltu til að fylgja röð hennar.
+cube-nothing = Ekkert að sýna fyrir þetta ár.
+window-cube-title = Þrívíddarsýn — { window-statistics-title }
+charts-period-title = Gangur tímabilsins
+charts-subject = Skoða eftir
+charts-period-no-spending = Engin útgjöld á þessu tímabili.
+charts-period-no-earning = Engar tekjur á þessu tímabili.
+window-period-charts-title = Línurit — { menu-statistics-balance-analysis }
+cube-period-nothing = Ekkert að sýna fyrir þetta tímabil.
+window-period-cube-title = Þrívíddarsýn — { menu-statistics-balance-analysis }

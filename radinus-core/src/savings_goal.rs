@@ -41,7 +41,7 @@
 use crate::domain::NaiveDate;
 use crate::i18n::{self, Language};
 use crate::loan::{first_of, last_of, pair_transfers, quantile, Line, RunningLoan, TRANSFER_DAYS};
-use crate::loan_charts::{self, axes, bounds_of, svg_open, text, ticks, Frame};
+use crate::loan_charts::{self, axes, bounds_of, named, svg_open, text, ticks, Frame, HoverPoint, HoverRow};
 use crate::money;
 use rusqlite::{Connection, Result};
 use std::collections::HashSet;
@@ -692,6 +692,11 @@ pub(crate) fn short_month(day: NaiveDate) -> String {
     format!("{:02}/{:02}", day.month(), day.year() % 100)
 }
 
+/// L'en-tête de l'info-bulle : « février 2027 », ou « Aujourd'hui ».
+pub(crate) fn hover_month(language: Language, month: NaiveDate, today: bool) -> String {
+    if today { i18n::text(language, "goal-chart-today") } else { i18n::month_and_year(language, month) }
+}
+
 /// **La courbe : hier en trait plein, demain en pointillés.** Le solde réel
 /// des douze derniers mois, puis la projection probable, la fourchette en
 /// bande claire, la ligne de l'objectif, et un trait au mois visé.
@@ -825,6 +830,44 @@ fn chart(
             out.push_str(&text(x(rank), height - 12.0, 12.0, loan_charts::MUTED, anchor, "normal", &short_month(*month)));
         }
     }
+    let hovered: Vec<HoverPoint> = months
+        .iter()
+        .enumerate()
+        .map(|(rank, month)| {
+            let on = |value: i64, colour, key: &str| {
+                HoverRow::on(frame.y(value), colour, named(language, key, value))
+            };
+            let mut rows = Vec::new();
+            if rank <= today_rank {
+                rows.push(on(past[rank], loan_charts::NAVY, "goal-column-balance"));
+            } else {
+                let next = rank - today_rank - 1;
+                rows.push(on(probable[next], loan_charts::NAVY, "goal-tile-projected"));
+                if let Some((prudent, favorable)) = &band {
+                    let write = |value: i64| money::format(value, language);
+                    let (least, most) = (prudent[next].min(favorable[next]), prudent[next].max(favorable[next]));
+                    // Des mois tous pareils ne font pas de fourchette.
+                    if least < most {
+                        let ends = [("low", &*write(least)), ("high", &*write(most))];
+                        let words = i18n::message_of(language, "goal-hover-range", &ends, &[]);
+                        rows.push(HoverRow::said(loan_charts::SKY, words));
+                    }
+                }
+                if let Some(values) = current {
+                    rows.push(on(values[next], loan_charts::MUTED, "goal-hover-current"));
+                }
+            }
+            if let Some(value) = target {
+                let amount = money::format(value, language);
+                rows.push(HoverRow::said(
+                    loan_charts::GOLD,
+                    i18n::message_of(language, "goal-chart-target", &[("amount", &amount)], &[]),
+                ));
+            }
+            HoverPoint { x: x(rank), title: hover_month(language, *month, rank == today_rank), rows }
+        })
+        .collect();
+    out.push_str(&loan_charts::hover(&frame, &hovered));
     out.push_str("</svg>");
     out
 }
@@ -1013,6 +1056,11 @@ mod tests {
         assert_eq!(written.tone, "bad");
         assert!(written.headline.contains("zéro"), "{}", written.headline);
         assert!(written.chart.starts_with("<svg"));
+        let points = loan_charts::hovered(&written.chart);
+        assert_eq!((points[12].0.as_str(), points[12].1[0].starts_with("Solde réel : ")), ("Aujourd'hui", true));
+        assert!(points[13].1[0].starts_with("Solde projeté : "));
+        // Tous les mois se ressemblent : pas de fourchette, l'objectif seul.
+        assert_eq!(points[13].1.len(), 2);
     }
 
     #[test]
@@ -1030,6 +1078,11 @@ mod tests {
             let written = write(&flows, &asked, &found, today(), Language::French);
             assert!(!written.headline.is_empty() && !written.headline.contains('{'), "{}", written.headline);
             assert!(written.tiles.len() >= 4);
+            let next = loan_charts::hovered(&written.chart)[13].1.clone();
+            assert!(next.iter().all(|row| !row.contains('{')), "{next:?}");
+            if matches!(question, Question::Effort { .. }) {
+                assert!(next[1].starts_with("À votre rythme actuel : "), "{next:?}");
+            }
             assert!(written.notes.iter().any(|note| note.contains("2,00")));
             assert!(!written.period.is_empty());
         }

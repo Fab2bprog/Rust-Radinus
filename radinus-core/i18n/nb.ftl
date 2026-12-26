@@ -3613,3 +3613,49 @@ quick-deduced-nothing = Ingenting ble endret: disse radene har allerede det hist
 operations-from-history = Utled klassifiseringen fra historikken
 operations-history-question = Klassifisere de valgte transaksjonene etter historikken? Klassifiseringen lagres med en gang.
 operations-history-many = Du har valgt { $count } transaksjoner, det er mange. Er du sikker på at du vil endre klassifiseringen? Den lagres med en gang.
+goal-hover-range = Mellom { $low } og { $high }, avhengig av månedene
+goal-hover-current = I nåværende tempo
+charts-open = Vis diagrammene
+charts-share-spending = Hvor blir pengene av?
+charts-share-earning = Hvor kommer pengene fra?
+charts-ranking-title = Rangeringen
+charts-year-title = Årets gang
+charts-show-all = Vis alt
+charts-hint = Før musen over et diagram for å lese verdiene. Klikk på et element for å følge det i hele vinduet.
+charts-steps-title = { $kind ->
+    [day] Dag for dag
+    [week] Uke for uke
+    [year] År for år
+   *[month] Måned for måned
+}
+charts-steps-of = { $kind ->
+    [day] { $label }, dag for dag
+    [week] { $label }, uke for uke
+    [year] { $label }, år for år
+   *[month] { $label }, måned for måned
+}
+charts-others = Andre ({ $count })
+charts-average = Gjennomsnitt: { $amount }
+charts-difference = Differanse
+charts-average-spending = { $kind ->
+    [day] Gjennomsnittlig forbruk per dag
+    [week] Gjennomsnittlig forbruk per uke
+    [year] Gjennomsnittlig forbruk per år
+   *[month] Gjennomsnittlig forbruk per måned
+}
+charts-no-spending = Ingen utgifter dette året.
+charts-no-earning = Ingen inntekter dette året.
+window-charts-title = Diagrammer — { window-statistics-title }
+charts-unclassified = Vis eller skjul disse transaksjonene i diagrammene
+cube-open = Vis i 3D
+cube-all = Alt
+cube-hint = Dra for å snu kuben, bruk hjulet for å zoome, dobbeltklikk for å gå tilbake til startvisningen. Pek på en søyle for å lese beløpet, klikk for å følge raden.
+cube-nothing = Ingenting å vise for dette året.
+window-cube-title = 3D-visning — { window-statistics-title }
+charts-period-title = Periodens gang
+charts-subject = Vis etter
+charts-period-no-spending = Ingen utgifter i denne perioden.
+charts-period-no-earning = Ingen inntekter i denne perioden.
+window-period-charts-title = Diagrammer — { menu-statistics-balance-analysis }
+cube-period-nothing = Ingenting å vise for denne perioden.
+window-period-cube-title = 3D-visning — { menu-statistics-balance-analysis }

@@ -750,11 +750,47 @@ function showSummary(): void {
   }
 }
 
+// --- Les graphiques (Fabrice, 25/12/2026) ----------------------------------
+//
+// Le camembert des statistiques : la courbe dit quand le solde a bougé, ces
+// dessins disent à cause de quoi. Sur la zone tracée ; sans zone, sur toute la
+// période regardée.
+
+function charted(): { accountIds: number[]; from: string; to: string } {
+  return {
+    accountIds,
+    from: zone === null ? period.from : isoOfDay(zone.from),
+    to: zone === null ? period.to : isoOfDay(zone.to),
+  };
+}
+
+const charts = element<HTMLButtonElement>("charts");
+charts.addEventListener("click", () => {
+  invoke("open_period_charts", charted()).catch((error) => say(tError("ui-open-failed", error), true));
+});
+
+/// Et les mêmes montants en relief.
+const cube = element<HTMLButtonElement>("cube");
+cube.addEventListener("click", () => {
+  invoke("open_period_cube", charted()).catch((error) => say(tError("ui-open-failed", error), true));
+});
+
+/// Ils suivent la zone, s'ils sont à l'écran.
+function chartsFollow(): void {
+  charts.disabled = accountIds.length === 0;
+  cube.disabled = charts.disabled;
+  void invoke("follow_period_charts", charted()).catch(() => undefined);
+}
+
+/// Et leurs deux horloges tournent celles d'ici.
+void listen<number>("analysis-shift", (event) => void shift(event.payload, null));
+
 /// **Lit la zone et remplit le résumé et le tableau** — ou les vide, s'il n'y
 /// en a pas.
 async function showZone(): Promise<void> {
   asked += 1;
   const mine = asked;
+  chartsFollow();
   if (zone === null || accountIds.length === 0) {
     figures = null;
     showSummary();
@@ -1190,6 +1226,8 @@ async function dress(alsoTheNumbers = true): Promise<void> {
   element<HTMLElement>("year").title = t("statistics-year-choose");
   element<HTMLElement>("next-year").title = t("statistics-year-next");
   element<HTMLElement>("previous-year").title = t("statistics-year-previous");
+  element<HTMLElement>("charts").title = t("charts-open");
+  element<HTMLElement>("cube").title = t("cube-open");
   buildMenu();
   if (alsoTheNumbers) {
     await reload();

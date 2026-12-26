@@ -2776,6 +2776,26 @@ body.splitting {
   line-height: 1.45;
 }
 
+/* L'info-bulle d'une courbe dessinée par le noyau (`chart-hover.ts`) : posée
+   sur la fenêtre, pas dans la carte, qui la couperait. */
+.chart__bubble--curve {
+  position: fixed;
+}
+
+.chart__bubble-title {
+  font-weight: 700;
+}
+
+/* Les bulles du dessin lui-même se taisent : une seule parle à la fois. */
+.chart--hover svg * {
+  pointer-events: none;
+}
+
+.chart__dot {
+  stroke: var(--radinus-bg-ffffff);
+  stroke-width: 1.5;
+}
+
 .chart__bubble[hidden] {
   display: none;
 }
@@ -6143,4 +6163,400 @@ input[type="text"].form__field--locked {
   justify-content: flex-end;
   gap: 8px;
   padding: 0 10px 10px;
+}
+
+/* ------------------------------------------------------------------ */
+/* « Graphiques » : la matrice d'une statistique, dessinée             */
+/* (Fabrice, 25/12/2026). Les cartes et les encres sont celles des     */
+/* fenêtres-outils ; les couleurs des éléments viennent du noyau.      */
+/* ------------------------------------------------------------------ */
+
+.charts {
+  gap: 14px;
+  padding: 16px 18px;
+  overflow: auto;
+}
+
+/* Le sujet et les dates, quand les graphiques sont ceux d'une période. */
+.charts__period {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.charts__period[hidden] {
+  display: none;
+}
+
+.charts__subject {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--loan-muted);
+}
+
+.charts__subject .form__field {
+  width: 230px;
+}
+
+.charts__dates {
+  font-size: 17px;
+  color: var(--loan-navy);
+}
+
+.charts__head {
+  flex: none;
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.charts__tiles {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(150px, 1fr));
+  gap: 14px;
+}
+
+.charts__tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 12px 16px 12px 20px;
+  background: var(--loan-paper);
+  border: 1px solid var(--loan-line);
+  border-radius: 10px;
+  box-shadow: 0 1px 2px var(--radinus-shadow-rgba-29-43-52-05);
+  overflow: hidden;
+}
+
+.charts__tile::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--loan-navy);
+}
+
+.charts__tile[data-tone="spending"]::before {
+  background: var(--loan-red);
+}
+
+.charts__tile[data-tone="earning"]::before {
+  background: var(--loan-green);
+}
+
+.charts__tile-value {
+  font-size: 23px;
+  letter-spacing: -0.01em;
+  color: var(--loan-ink);
+}
+
+.charts__tools {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+  min-width: 210px;
+}
+
+/* Dépenses ou gains : un seul des deux. */
+.charts__sides {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--loan-line);
+}
+
+.charts__side {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 7px 18px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--loan-muted);
+  cursor: pointer;
+}
+
+.charts__side[aria-pressed="true"] {
+  background: var(--loan-paper);
+  color: var(--loan-navy);
+  box-shadow: 0 1px 3px var(--radinus-shadow-rgba-0-0-0-18);
+}
+
+/* L'élément suivi, et de quoi le relâcher. */
+.charts__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 240px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 8px 4px 12px;
+  border: 1px solid var(--loan-navy);
+  border-radius: 999px;
+  background: var(--loan-paper);
+  color: var(--loan-navy);
+  cursor: pointer;
+}
+
+.charts__chip[hidden] {
+  display: none;
+}
+
+.charts__chip #focus-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.charts__chip-cross {
+  font-size: 17px;
+  line-height: 1;
+}
+
+/* « Sans projet » : dedans ou dehors, en face du titre de l'anneau. */
+.charts__without {
+  position: absolute;
+  top: 11px;
+  inset-inline-end: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 55%;
+  padding: 4px 6px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  color: var(--loan-muted);
+  cursor: pointer;
+}
+
+.charts__without[hidden] {
+  display: none;
+}
+
+.charts__without-switch {
+  flex: none;
+  width: 28px;
+  height: 16px;
+  border-radius: 8px;
+  background: var(--loan-muted);
+  opacity: 0.55;
+}
+
+.charts__without-switch::after {
+  content: "";
+  display: block;
+  width: 12px;
+  height: 12px;
+  margin: 2px;
+  border-radius: 50%;
+  background: var(--loan-paper);
+}
+
+.charts__without[aria-pressed="true"] {
+  color: var(--loan-navy);
+}
+
+.charts__without[aria-pressed="true"] .charts__without-switch {
+  background: var(--loan-navy);
+  opacity: 1;
+}
+
+.charts__without[aria-pressed="true"] .charts__without-switch::after {
+  margin-inline-start: 14px;
+}
+
+.charts__without:focus-visible,
+.charts__side:focus-visible,
+.charts__chip:focus-visible {
+  outline: 2px solid var(--loan-gold);
+  outline-offset: 2px;
+}
+
+.charts__empty {
+  flex: none;
+  margin: 0;
+  padding: 18px;
+  text-align: center;
+  font-size: 15px;
+  color: var(--loan-muted);
+  background: var(--loan-paper);
+  border: 1px dashed var(--loan-line);
+  border-radius: 10px;
+}
+
+.charts__empty[hidden],
+.charts__card[hidden] {
+  display: none;
+}
+
+.charts__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+/* Une fenêtre étroite les pose l'un sous l'autre. */
+@media (max-width: 1080px) {
+  .charts__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .charts__tiles {
+    grid-template-columns: repeat(2, minmax(150px, 1fr));
+  }
+}
+
+.charts__card {
+  position: relative;
+  padding: 14px 18px 12px;
+}
+
+.charts__card .loan__card-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.charts__drawing {
+  margin-top: 6px;
+}
+
+.charts__drawing svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* « Vue en 3D » : le cube prend toute la place. */
+.cube {
+  --cube-line: rgba(107, 122, 136, 0.26);
+  --cube-wall: rgba(36, 80, 110, 0.035);
+  --cube-floor: rgba(125, 170, 205, 0.2);
+  gap: 12px;
+  padding: 14px 18px 16px;
+  overflow: hidden;
+}
+
+.cube__head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 40px;
+}
+
+.cube__spacer {
+  flex: 1;
+}
+
+.cube__chip {
+  max-width: 460px;
+}
+
+.cube__without {
+  position: static;
+}
+
+.cube__stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.cube__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+
+.cube__canvas:focus-visible:not(.cube__canvas--mouse) {
+  box-shadow: inset 0 0 0 2px var(--loan-gold);
+}
+
+.cube__canvas--on {
+  cursor: pointer;
+}
+
+.cube__canvas--held {
+  cursor: grabbing;
+}
+
+.cube__empty {
+  position: absolute;
+  inset: 40% 20% auto;
+}
+
+/* Le classement a la hauteur de l'anneau d'à côté, et défile au-delà. Tant
+   qu'il reste des lignes dessous, le bas s'estompe : un Mac cache ses
+   ascenseurs, et rien d'autre ne dirait qu'il y a une suite. */
+.charts__drawing--scroll {
+  aspect-ratio: 620 / 300;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.charts__drawing--more {
+  -webkit-mask-image: linear-gradient(to bottom, #000000 calc(100% - 46px), transparent);
+  mask-image: linear-gradient(to bottom, #000000 calc(100% - 46px), transparent);
+}
+
+.charts__mark {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.15s;
+}
+
+.charts__mark:hover {
+  opacity: 1;
+}
+
+.charts__mark:hover .charts__hit,
+.charts__mark:focus-visible .charts__hit {
+  fill: var(--loan-soft);
+}
+
+.charts__mark:focus-visible path {
+  stroke: var(--loan-gold);
+  stroke-width: 2;
+}
+
+/* Les morceaux d'une colonne se cliquent, bien que le reste du dessin laisse
+   passer la souris. */
+.chart--hover svg [data-focus],
+.chart--hover svg [data-focus] * {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.chart__band {
+  fill: var(--radinus-ink-6b7a88);
+  opacity: 0.12;
+}
+
+/* Le millésime des graphiques se lit, et ne se clique pas : c'est le tableau
+   qui le demande. */
+.panel__year--still,
+.panel__year--still:hover {
+  text-decoration: none;
+  cursor: default;
 }

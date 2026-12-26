@@ -33,6 +33,8 @@ export default defineConfig(async () => ({
         "operation-form": "ui/windows/operation-form.html",
         "sub-operation-form": "ui/windows/sub-operation-form.html",
         statistics: "ui/windows/statistics.html",
+        charts: "ui/windows/charts.html",
+        "statistics-cube": "ui/windows/statistics-cube.html",
         "crossed-balance": "ui/windows/crossed-balance.html",
         dashboard: "ui/windows/dashboard.html",
         "balance-curves": "ui/windows/balance-curves.html",

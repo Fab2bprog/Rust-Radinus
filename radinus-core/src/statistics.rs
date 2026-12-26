@@ -162,7 +162,7 @@ pub struct Matrix {
 
 /// La ligne des opérations que l'utilisateur n'a pas classées. Son libellé est
 /// donné par l'appelant, qui seul connaît la langue.
-const UNCLASSIFIED: i64 = 0;
+pub(crate) const UNCLASSIFIED: i64 = 0;
 
 /// **Sur quoi la matrice est bâtie.** C'est la seule chose qui change d'une
 /// statistique à l'autre.

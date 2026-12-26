@@ -3700,3 +3700,49 @@ operations-history-many = { $count ->
     [few] Ați ales { $count } operațiuni, sunt multe. Sigur doriți să le modificați clasificarea? Va fi salvată imediat.
    *[other] Ați ales { $count } de operațiuni, sunt multe. Sigur doriți să le modificați clasificarea? Va fi salvată imediat.
 }
+goal-hover-range = Între { $low } și { $high }, în funcție de luni
+goal-hover-current = În ritmul actual
+charts-open = Afișează graficele
+charts-share-spending = Unde se duc banii?
+charts-share-earning = De unde vin banii?
+charts-ranking-title = Clasamentul
+charts-year-title = Firul anului
+charts-show-all = Afișează tot
+charts-hint = Treceți cu mouse-ul peste un grafic pentru a-i citi valorile. Faceți clic pe un element pentru a-l urmări în toată fereastra.
+charts-steps-title = { $kind ->
+    [day] Zi de zi
+    [week] Săptămână de săptămână
+    [year] An de an
+   *[month] Lună de lună
+}
+charts-steps-of = { $kind ->
+    [day] { $label }, zi de zi
+    [week] { $label }, săptămână de săptămână
+    [year] { $label }, an de an
+   *[month] { $label }, lună de lună
+}
+charts-others = Altele ({ $count })
+charts-average = Medie: { $amount }
+charts-difference = Diferență
+charts-average-spending = { $kind ->
+    [day] Cheltuieli medii pe zi
+    [week] Cheltuieli medii pe săptămână
+    [year] Cheltuieli medii pe an
+   *[month] Cheltuieli medii pe lună
+}
+charts-no-spending = Nicio cheltuială în acest an.
+charts-no-earning = Niciun venit în acest an.
+window-charts-title = Grafice — { window-statistics-title }
+charts-unclassified = Afișează sau ascunde aceste operațiuni în grafice
+cube-open = Afișează în 3D
+cube-all = Tot
+cube-hint = Trageți pentru a roti cubul, folosiți rotița pentru zoom, faceți dublu clic pentru a reveni la vederea inițială. Treceți peste o bară pentru a-i citi suma, faceți clic pentru a-i urmări rândul.
+cube-nothing = Nimic de afișat pentru acest an.
+window-cube-title = Vedere 3D — { window-statistics-title }
+charts-period-title = Firul perioadei
+charts-subject = Vedere după
+charts-period-no-spending = Nicio cheltuială în această perioadă.
+charts-period-no-earning = Niciun venit în această perioadă.
+window-period-charts-title = Grafice — { menu-statistics-balance-analysis }
+cube-period-nothing = Nimic de afișat pentru această perioadă.
+window-period-cube-title = Vedere 3D — { menu-statistics-balance-analysis }

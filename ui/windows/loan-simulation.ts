@@ -21,6 +21,7 @@
 import "./shortcuts";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
+import { followTheCurve } from "./chart-hover";
 import { Table } from "./table";
 import { guardFields } from "./money-field";
 import { loadTexts, onLanguageChanged, t, tError } from "./texts";
@@ -731,6 +732,10 @@ async function dress(alsoTheNumbers = true): Promise<void> {
 // filtre des fiches, sans signe. Les montants restent tels que tapés — le
 // noyau les réécrit lui-même après chaque calcul ; le taux a trois décimales
 // (3,125 %), la durée et les hausses de revenus sont des nombres entiers.
+// Promener la souris sur la courbe dit la date et les montants.
+followTheCurve(element<HTMLElement>("capital-chart"));
+followTheCurve(element<HTMLElement>("projection-chart"));
+
 guardFields({
   amount: "money-as-typed",
   payment: "money-as-typed",

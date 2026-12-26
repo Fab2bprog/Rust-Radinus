@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/ui/windows/window.css" />
+    <title>Vue en 3D</title>
+    <script type="module" src="/ui/windows/statistics-cube.ts" defer></script>
+  </head>
+
+  <body>
+    <!-- « Vue en 3D » (Fabrice, 25/12/2026) — la matrice d'une statistique, en
+         relief dans un cube transparent que l'on tourne à la souris. Une seule
+         page pour les sept : l'axe est dans l'adresse. -->
+    <div class="window window--loan window--charts">
+      <main class="window__content loan cube">
+        <!-- Pour « Analyse Évolution du solde » seulement : le sujet, et les
+             deux dates de la zone. -->
+        <div class="charts__period" id="period" hidden>
+          <label class="charts__subject">
+            <span id="subject-label"></span>
+            <select class="form__field" id="subject"></select>
+          </label>
+          <strong class="charts__dates" id="dates"></strong>
+        </div>
+
+        <header class="cube__head">
+          <div class="charts__sides" role="group">
+            <button type="button" class="charts__side" id="shown-all" aria-pressed="true"></button>
+            <button type="button" class="charts__side" id="shown-spending" aria-pressed="false"></button>
+            <button type="button" class="charts__side" id="shown-earning" aria-pressed="false"></button>
+          </div>
+          <button type="button" class="charts__chip cube__chip" id="focus" hidden>
+            <span id="focus-name"></span>
+            <span class="charts__chip-cross" aria-hidden="true">×</span>
+          </button>
+          <span class="cube__spacer"></span>
+          <button type="button" class="charts__without cube__without" id="unclassified" aria-pressed="false" hidden>
+            <span class="charts__without-switch" aria-hidden="true"></span>
+            <span id="unclassified-name"></span>
+          </button>
+        </header>
+        <div class="loan__card cube__stage">
+          <canvas class="cube__canvas" id="cube" tabindex="0"></canvas>
+          <p class="charts__empty cube__empty" id="empty" hidden></p>
+          <!-- Les thèmes teintent les dessins SVG ; le cube y lit ses couleurs. -->
+          <svg id="palette" width="0" height="0" aria-hidden="true"></svg>
+        </div>
+      </main>
+
+      <aside class="panel panel--statistics">
+        <span class="panel__year panel__year--still" id="year"></span>
+        <button class="panel__button" id="next-year" type="button">
+          <img src="/ui/assets/icons/Temps_Plus.png" alt="" />
+        </button>
+        <button class="panel__button" id="previous-year" type="button">
+          <img src="/ui/assets/icons/Temps_Moins.png" alt="" />
+        </button>
+        <span class="panel__spacer"></span>
+        <button class="panel__button" id="close" type="button">
+          <img src="/ui/assets/icons/zone_exit.png" alt="" />
+        </button>
+      </aside>
+
+      <footer class="info-bar info-bar--split" id="info-bar">
+        <span id="info-message"></span>
+        <span id="accounts-line"></span>
+      </footer>
+    </div>
+  </body>
+</html>

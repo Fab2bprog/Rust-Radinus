@@ -11,6 +11,41 @@ Two version numbers live in this project and they do not move together:
   the line Radinus 1.x walked from 0 to 9 and is at 11 today. A database is
   migrated forward when it is opened, never backward.
 
+## [3.6.0] — 25/12/2026
+
+### Added
+
+- **« Graphiques » in the seven statistics** (Fabrice, 25/12/2026,
+  P-87): a pie button under the two clocks opens the year as drawings — where
+  the money goes, the ranking of every item, the twelve months stacked,
+  and the course of the year with its running total. The same figures as the
+  table, which the window follows. Moving the mouse reads the values; clicking
+  an item follows it everywhere, with its months and its average. Spending or
+  earnings, one at a time. By project, a switch brings « Sans projet » in.
+- **« Graphiques » in « Analyse Évolution du solde »** (Fabrice, 25/12/2026,
+  P-89): the same pie button opens the same drawings on the zone traced on the
+  curve, or on the whole period when there is none. A list chooses the subject,
+  categories to begin with. The columns are days, weeks, months or years,
+  according to the length of the period. The difference shown is the variation
+  of the zone, to the cent. The cube button opens the same period in 3D.
+- **A 3D view of the seven statistics** (Fabrice, 25/12/2026, P-88): a
+  cube button under the pie opens the table in relief, in a glass cube — the
+  months on one side, the rows on the other, earnings rising and
+  spending sinking. Dragging turns it, the wheel zooms, a double click brings
+  the first view back. A bar tells its month, its name and its amount;
+  clicking it follows its row. By project, a switch brings « Sans projet » in.
+- **Moving the mouse over the curve of a tool** shows the date and the amount
+  of each curve on that day, with the saving, the goal or the range when there
+  is one (Fabrice, 25/12/2026): « Tabac et vapotage », « Mes dépenses
+  régulières », « Et si je réduisais… ? », « Objectif Épargne », « Mon matelas
+  de sécurité » and the credit simulation.
+
+### Changed
+
+- **The Linux package is filed under Office / Finance** in the applications
+  menu, instead of « Other » (Fabrice, 25/12/2026). It also carries a clear
+  description, the address of the web site and a 512-pixel icon.
+
 ## [3.5.1] — 25/12/2026
 
 ### Fixed
@@ -19,12 +54,6 @@ Two version numbers live in this project and they do not move together:
   Fabrice, 25/12/2026). Every window was concerned: hidden while in full
   screen, it left its own empty desktop on display. Radinus now leaves full
   screen first, waits for the animation to end, then hides the window.
-
-### Changed
-
-- **The Linux package is filed under Office / Finance** in the applications
-  menu, instead of « Other » (Fabrice, 25/12/2026). It also carries a clear
-  description, the address of the web site and a 512-pixel icon.
 
 ## [3.5.0] — 23/12/2026
 

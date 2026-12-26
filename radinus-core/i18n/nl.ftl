@@ -3632,3 +3632,49 @@ quick-deduced-nothing = Er is niets gewijzigd: deze rijen hebben al wat de gesch
 operations-from-history = Indeling afleiden uit de geschiedenis
 operations-history-question = De gekozen boekingen indelen volgens de geschiedenis? De indeling wordt meteen opgeslagen.
 operations-history-many = U hebt { $count } boekingen gekozen, dat is veel. Weet u zeker dat u hun indeling wilt wijzigen? Die wordt meteen opgeslagen.
+goal-hover-range = Tussen { $low } en { $high }, afhankelijk van de maanden
+goal-hover-current = In uw huidige tempo
+charts-open = Grafieken tonen
+charts-share-spending = Waar gaat het geld heen?
+charts-share-earning = Waar komt het geld vandaan?
+charts-ranking-title = De rangschikking
+charts-year-title = Het verloop van het jaar
+charts-show-all = Alles tonen
+charts-hint = Beweeg de muis over een grafiek om de waarden te lezen. Klik op een element om het in het hele venster te volgen.
+charts-steps-title = { $kind ->
+    [day] Dag voor dag
+    [week] Week voor week
+    [year] Jaar voor jaar
+   *[month] Maand voor maand
+}
+charts-steps-of = { $kind ->
+    [day] { $label }, dag voor dag
+    [week] { $label }, week voor week
+    [year] { $label }, jaar voor jaar
+   *[month] { $label }, maand voor maand
+}
+charts-others = Overige ({ $count })
+charts-average = Gemiddelde: { $amount }
+charts-difference = Verschil
+charts-average-spending = { $kind ->
+    [day] Gemiddelde uitgaven per dag
+    [week] Gemiddelde uitgaven per week
+    [year] Gemiddelde uitgaven per jaar
+   *[month] Gemiddelde uitgaven per maand
+}
+charts-no-spending = Geen uitgaven in dit jaar.
+charts-no-earning = Geen inkomsten in dit jaar.
+window-charts-title = Grafieken — { window-statistics-title }
+charts-unclassified = Deze boekingen in de grafieken tonen of verbergen
+cube-open = In 3D tonen
+cube-all = Alles
+cube-hint = Sleep om de kubus te draaien, gebruik het wiel om te zoomen, dubbelklik om naar de beginweergave terug te keren. Wijs een balk aan om het bedrag te lezen, klik erop om de rij te volgen.
+cube-nothing = Niets te tonen voor dit jaar.
+window-cube-title = 3D-weergave — { window-statistics-title }
+charts-period-title = Het verloop van de periode
+charts-subject = Bekijken per
+charts-period-no-spending = Geen uitgaven in deze periode.
+charts-period-no-earning = Geen inkomsten in deze periode.
+window-period-charts-title = Grafieken — { menu-statistics-balance-analysis }
+cube-period-nothing = Niets te tonen voor deze periode.
+window-period-cube-title = 3D-weergave — { menu-statistics-balance-analysis }

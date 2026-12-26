@@ -3443,3 +3443,49 @@ quick-deduced-nothing = Nothing changed: those rows already carry what the histo
 operations-from-history = Deduce classification from history
 operations-history-question = Classify the selected operations from history? The classification will be saved immediately.
 operations-history-many = You have selected { $count } operations, which is a lot. Are you sure you want to change their classification? It will be saved immediately.
+goal-hover-range = Between { $low } and { $high }, depending on the months
+goal-hover-current = At your current pace
+charts-open = Show the charts
+charts-share-spending = Where does the money go?
+charts-share-earning = Where does the money come from?
+charts-ranking-title = The ranking
+charts-year-title = The course of the year
+charts-show-all = Show everything
+charts-hint = Move the mouse over a chart to read its values. Click an item to follow it throughout the window.
+charts-steps-title = { $kind ->
+    [day] Day by day
+    [week] Week by week
+    [year] Year by year
+   *[month] Month by month
+}
+charts-steps-of = { $kind ->
+    [day] { $label }, day by day
+    [week] { $label }, week by week
+    [year] { $label }, year by year
+   *[month] { $label }, month by month
+}
+charts-others = Others ({ $count })
+charts-average = Average: { $amount }
+charts-difference = Difference
+charts-average-spending = { $kind ->
+    [day] Average spending per day
+    [week] Average spending per week
+    [year] Average spending per year
+   *[month] Average spending per month
+}
+charts-no-spending = No spending in this year.
+charts-no-earning = No income in this year.
+window-charts-title = Charts — { window-statistics-title }
+charts-unclassified = Show or hide these transactions in the charts
+cube-open = View in 3D
+cube-all = All
+cube-hint = Drag to turn the cube, scroll to zoom, double-click to return to the first view. Point at a bar to read its amount, click it to follow its row.
+cube-nothing = Nothing to show for this year.
+window-cube-title = 3D view — { window-statistics-title }
+charts-period-title = The course of the period
+charts-subject = View by
+charts-period-no-spending = No spending in this period.
+charts-period-no-earning = No income in this period.
+window-period-charts-title = Charts — { menu-statistics-balance-analysis }
+cube-period-nothing = Nothing to show for this period.
+window-period-cube-title = 3D view — { menu-statistics-balance-analysis }

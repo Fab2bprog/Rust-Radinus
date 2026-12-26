@@ -10,6 +10,7 @@ import "./shortcuts";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { save } from "@tauri-apps/plugin-dialog";
+import { followTheCurve } from "./chart-hover";
 import { askThreeWays, askYesNo } from "./dialog";
 import { asMoneyField } from "./money-field";
 import { loadTexts, onLanguageChanged, t, tError } from "./texts";
@@ -640,6 +641,8 @@ element<HTMLButtonElement>("restore-all").addEventListener("click", () => {
   }
   compute();
 });
+// Promener la souris sur la courbe dit la date et les montants.
+followTheCurve(element<HTMLElement>("chart"));
 element<HTMLButtonElement>("show-study").addEventListener("click", () => pick(null));
 element<HTMLButtonElement>("open").addEventListener("click", () => void openStudy());
 element<HTMLButtonElement>("save").addEventListener("click", () => void saveStudy());

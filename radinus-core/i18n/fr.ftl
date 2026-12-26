@@ -3636,3 +3636,49 @@ quick-deduced-nothing = Rien n'a changé : ces lignes portent déjà ce que dit 
 operations-from-history = Déduire le classement de l'historique
 operations-history-question = Classer les opérations choisies d'après l'historique ? Le classement sera enregistré tout de suite.
 operations-history-many = Vous avez choisi { $count } opérations, c'est beaucoup. Êtes-vous certain de vouloir modifier leur classement ? Il sera enregistré tout de suite.
+goal-hover-range = Entre { $low } et { $high }, selon les mois
+goal-hover-current = À votre rythme actuel
+charts-open = Voir les graphiques
+charts-share-spending = Où part l'argent ?
+charts-share-earning = D'où vient l'argent ?
+charts-ranking-title = Le classement
+charts-year-title = Le fil de l'année
+charts-show-all = Tout afficher
+charts-hint = Promenez la souris sur un graphique pour lire ses valeurs. Cliquez sur un élément pour le suivre dans toute la fenêtre.
+charts-steps-title = { $kind ->
+    [day] Jour par jour
+    [week] Semaine par semaine
+    [year] Année par année
+   *[month] Mois par mois
+}
+charts-steps-of = { $kind ->
+    [day] { $label }, jour par jour
+    [week] { $label }, semaine par semaine
+    [year] { $label }, année par année
+   *[month] { $label }, mois par mois
+}
+charts-others = Autres ({ $count })
+charts-average = Moyenne : { $amount }
+charts-difference = Différence
+charts-average-spending = { $kind ->
+    [day] Dépense moyenne par jour
+    [week] Dépense moyenne par semaine
+    [year] Dépense moyenne par année
+   *[month] Dépense moyenne par mois
+}
+charts-no-spending = Aucune dépense sur cette année.
+charts-no-earning = Aucun gain sur cette année.
+window-charts-title = Graphiques — { window-statistics-title }
+charts-unclassified = Afficher ou masquer ces opérations dans les graphiques
+cube-open = Voir en 3D
+cube-all = Tout
+cube-hint = Glissez pour tourner le cube, molette pour zoomer, double-clic pour revenir au départ. Survolez une barre pour lire son montant, cliquez pour suivre sa ligne.
+cube-nothing = Rien à montrer sur cette année.
+window-cube-title = Vue en 3D — { window-statistics-title }
+charts-period-title = Le fil de la période
+charts-subject = Voir par
+charts-period-no-spending = Aucune dépense sur cette période.
+charts-period-no-earning = Aucun gain sur cette période.
+window-period-charts-title = Graphiques — { menu-statistics-balance-analysis }
+cube-period-nothing = Rien à montrer sur cette période.
+window-period-cube-title = Vue en 3D — { menu-statistics-balance-analysis }

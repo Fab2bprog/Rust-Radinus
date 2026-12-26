@@ -300,11 +300,13 @@ pub fn write(simulation: &Simulation, language: Language) -> Written {
     // échéance.
     let mut points = vec![Point {
         label: long_month(simulation.today),
+        title: long_month(simulation.today),
         value: summary.principal,
         written: written(summary.principal),
     }];
     points.extend(simulation.dues.iter().map(|due| Point {
         label: long_month(due.date),
+        title: long_month(due.date),
         value: due.remaining,
         written: written(due.remaining),
     }));
@@ -646,11 +648,13 @@ fn write_analysis(simulation: &Simulation, analysis: &Analysis, language: Langua
     // réserve de sécurité tracée en pointillés quand elle en a une.
     let mut points = vec![Point {
         label: long_month(simulation.today),
+        title: long_month(simulation.today),
         value: analysis.start_balance,
         written: written(analysis.start_balance),
     }];
     points.extend(judgement.projection.iter().map(|(day, value)| Point {
         label: long_month(*day),
+        title: long_month(*day),
         value: *value,
         written: written(*value),
     }));

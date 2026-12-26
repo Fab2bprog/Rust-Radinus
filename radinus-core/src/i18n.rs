@@ -674,6 +674,12 @@ const MONTHS: [&str; 12] = [
     "month-december",
 ];
 
+/// Les deux-points d'une ligne « nom : montant », avec l'espace que le
+/// français met devant et que les autres langues n'y mettent pas.
+pub fn colon(language: Language) -> &'static str {
+    if language == Language::French { " : " } else { ": " }
+}
+
 /// « août 2026 » — le mois d'une date, écrit dans la langue du logiciel.
 ///
 /// **L'année part en texte et non en nombre.** Fluent met des séparateurs de

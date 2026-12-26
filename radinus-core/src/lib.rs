@@ -76,6 +76,11 @@ pub mod duplicates;
 /// Dossier reference: 02_BASE_DE_DONNEES.md §9.
 pub mod sheets;
 pub mod statistics;
+/// « Graphiques » : la matrice d'une statistique, dessinée — un seul code pour
+/// les sept (Fabrice, 25/12/2026).
+pub mod statistics_charts;
+pub mod statistics_cube;
+pub mod statistics_period;
 
 /// **Le bilan croisé** (F39, demandé par Fabrice le 25/08/2026) : les
 /// catégories en lignes, les affectations en colonnes, sur un mois. Les six

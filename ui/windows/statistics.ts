@@ -969,6 +969,36 @@ async function showDetail(): Promise<void> {
   }
 }
 
+/// **Les graphiques**, dans les sept statistiques (Fabrice, 25/12/2026 : essayés
+/// sur les catégories, puis « tu peux appliquer aux autres statistiques »).
+const charts = element<HTMLButtonElement>("charts");
+charts.addEventListener("click", () => {
+  invoke("open_statistics_charts", { axis: AXIS, accountIds, year, switches }).catch((error) =>
+    say(tError("ui-open-failed", error), true),
+  );
+});
+
+/// **La vue en 3D**, dans les sept statistiques (Fabrice, 25/12/2026 : essayée
+/// sur les catégories, puis « tu peux appliquer aux autres statistiques »).
+const cube = element<HTMLButtonElement>("cube");
+cube.addEventListener("click", () => {
+  invoke("open_statistics_cube", { axis: AXIS, accountIds, year, switches }).catch((error) =>
+    say(tError("ui-open-failed", error), true),
+  );
+});
+
+/// Les graphiques et le cube suivent le tableau, s'ils sont à l'écran.
+function chartsFollow(): void {
+  charts.disabled = matrix === null || !matrix.has_data;
+  cube.disabled = charts.disabled;
+  void invoke("follow_statistics_charts", { axis: AXIS, accountIds, year, switches }).catch(
+    () => undefined,
+  );
+}
+
+/// Et leurs deux horloges tournent celles du tableau.
+void listen<number>(`statistics-year:${AXIS}`, (event) => void goToYear(event.payload));
+
 async function reload(): Promise<void> {
   element<HTMLElement>("year").textContent = String(year);
   if (accountIds.length === 0) {
@@ -983,6 +1013,7 @@ async function reload(): Promise<void> {
     accountsLine.textContent = matrix.accounts;
     say(matrix.has_data ? "" : t("statistics-no-data"));
     draw();
+    chartsFollow();
     await showDetail();
   } catch (error) {
     say(tError("ui-read-failed", error), true);
@@ -1196,6 +1227,8 @@ async function dress(alsoTheNumbers = true): Promise<void> {
     ["year", "statistics-year-choose"],
     ["next-year", "statistics-year-next"],
     ["previous-year", "statistics-year-previous"],
+    ["charts", "charts-open"],
+    ["cube", "cube-open"],
     ["close", "ui-title-close"],
   ] as const) {
     element<HTMLElement>(id).title = t(key);

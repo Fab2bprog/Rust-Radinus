@@ -16,6 +16,7 @@
 import "./shortcuts";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
+import { followTheCurve } from "./chart-hover";
 import { save } from "@tauri-apps/plugin-dialog";
 import { askThreeWays, askYesNo } from "./dialog";
 import { asNumberField, guardFields } from "./money-field";
@@ -447,6 +448,9 @@ field("years").addEventListener("input", compute);
 // écrire des lettres dans un champ numérique, c'est pas bien du tout ») : le
 // taux a trois décimales ; le montant visé est un montant, écrit proprement en
 // sortant.
+// Promener la souris sur la courbe dit la date et les montants.
+followTheCurve(element<HTMLElement>("chart"));
+
 guardFields({ rate: 3, target: "money" });
 
 for (const id of ["rate", "target"]) {

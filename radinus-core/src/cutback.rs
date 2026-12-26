@@ -26,7 +26,7 @@
 use crate::domain::NaiveDate;
 use crate::i18n::{self, Language};
 use crate::loan::{first_of, last_of, Period};
-use crate::loan_charts::{self, axes, bounds_of, svg_open, text, ticks, Frame, Part};
+use crate::loan_charts::{self, axes, bounds_of, named, svg_open, text, ticks, Frame, HoverPoint, HoverRow, Part};
 use crate::money;
 use crate::printing::{self, Failure};
 use crate::sheets::{Sheet, SheetCell};
@@ -644,6 +644,35 @@ fn chart(
             out.push_str(&text(x(rank), height - 12.0, 12.0, loan_charts::MUTED, anchor, "normal", &short_month(*month)));
         }
     }
+    let hovered: Vec<HoverPoint> = months
+        .iter()
+        .enumerate()
+        .map(|(rank, month)| {
+            let on = |value: i64, colour, key: &str| {
+                HoverRow::on(frame.y(value), colour, named(language, key, value))
+            };
+            let mut rows = if rank <= today_rank {
+                vec![on(past[rank], loan_charts::NAVY, "goal-column-balance")]
+            } else {
+                let (kept, cut) = (plain[rank - today_rank], better[rank - today_rank]);
+                vec![
+                    on(cut, loan_charts::NAVY, "cut-legend-with"),
+                    on(kept, loan_charts::MUTED, "cut-legend-without"),
+                    HoverRow::said(loan_charts::GREEN, named(language, "tobacco-saving", cut - kept)),
+                ]
+            };
+            if let Some(value) = target {
+                let amount = money::format(value, language);
+                rows.push(HoverRow::said(
+                    loan_charts::GOLD,
+                    i18n::message_of(language, "goal-chart-target", &[("amount", &amount)], &[]),
+                ));
+            }
+            let title = crate::savings_goal::hover_month(language, *month, rank == today_rank);
+            HoverPoint { x: x(rank), title, rows }
+        })
+        .collect();
+    out.push_str(&loan_charts::hover(&frame, &hovered));
     out.push_str("</svg>");
     out
 }
@@ -1230,6 +1259,11 @@ mod tests {
         assert!(written.rows.iter().any(|row| row.reduced && row.cut.contains('€')));
         assert!(written.donut.contains("<svg"));
         assert!(written.chart.contains("<svg"));
+        let points = loan_charts::hovered(&written.chart);
+        assert_eq!(points[12].0, "Aujourd'hui");
+        assert!(points[12].1[0].starts_with("Solde réel : "));
+        assert!(points[13].1[2].starts_with("Économie : "), "{:?}", points[13]);
+        assert_eq!(points[13].1.len(), 4);
         assert!(!written.headline.contains('{'));
     }
 

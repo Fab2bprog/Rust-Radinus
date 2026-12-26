@@ -3619,3 +3619,49 @@ quick-deduced-nothing = Mikään ei muuttunut: näillä riveillä on jo historia
 operations-from-history = Päättele luokittelu historiasta
 operations-history-question = Luokitellaanko valitut tapahtumat historian mukaan? Luokittelu tallennetaan heti.
 operations-history-many = Olet valinnut { $count } tapahtumaa, se on paljon. Haluatko varmasti muuttaa niiden luokittelua? Se tallennetaan heti.
+goal-hover-range = { $low } – { $high } kuukausista riippuen
+goal-hover-current = Nykyisellä tahdilla
+charts-open = Näytä kaaviot
+charts-share-spending = Mihin raha menee?
+charts-share-earning = Mistä raha tulee?
+charts-ranking-title = Järjestys
+charts-year-title = Vuoden kulku
+charts-show-all = Näytä kaikki
+charts-hint = Vie hiiri kaavion päälle, niin näet arvot. Napsauta kohdetta, niin voit seurata sitä koko ikkunassa.
+charts-steps-title = { $kind ->
+    [day] Päivä päivältä
+    [week] Viikko viikolta
+    [year] Vuosi vuodelta
+   *[month] Kuukausi kuukaudelta
+}
+charts-steps-of = { $kind ->
+    [day] { $label }, päivä päivältä
+    [week] { $label }, viikko viikolta
+    [year] { $label }, vuosi vuodelta
+   *[month] { $label }, kuukausi kuukaudelta
+}
+charts-others = Muut ({ $count })
+charts-average = Keskiarvo: { $amount }
+charts-difference = Erotus
+charts-average-spending = { $kind ->
+    [day] Menot keskimäärin päivässä
+    [week] Menot keskimäärin viikossa
+    [year] Menot keskimäärin vuodessa
+   *[month] Menot keskimäärin kuukaudessa
+}
+charts-no-spending = Ei menoja tänä vuonna.
+charts-no-earning = Ei tuloja tänä vuonna.
+window-charts-title = Kaaviot — { window-statistics-title }
+charts-unclassified = Näytä tai piilota nämä tapahtumat kaavioissa
+cube-open = Näytä 3D:nä
+cube-all = Kaikki
+cube-hint = Käännä kuutiota vetämällä, zoomaa rullalla ja palaa alkunäkymään kaksoisnapsauttamalla. Vie osoitin palkin päälle nähdäksesi summan ja napsauta seurataksesi sen riviä.
+cube-nothing = Ei mitään näytettävää tältä vuodelta.
+window-cube-title = 3D-näkymä — { window-statistics-title }
+charts-period-title = Jakson kulku
+charts-subject = Näytä
+charts-period-no-spending = Ei menoja tällä jaksolla.
+charts-period-no-earning = Ei tuloja tällä jaksolla.
+window-period-charts-title = Kaaviot — { menu-statistics-balance-analysis }
+cube-period-nothing = Ei mitään näytettävää tältä jaksolta.
+window-period-cube-title = 3D-näkymä — { menu-statistics-balance-analysis }

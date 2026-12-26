@@ -3678,3 +3678,49 @@ quick-deduced-nothing = דבר לא השתנה: שורות אלה כבר נוש�
 operations-from-history = הסקת הסיווג מן ההיסטוריה
 operations-history-question = לסווג את התנועות שנבחרו לפי ההיסטוריה? הסיווג יישמר מיד.
 operations-history-many = בחרת { $count } תנועות, וזה הרבה. האם ברצונך באמת לשנות את הסיווג שלהן? הוא יישמר מיד.
+goal-hover-range = בין { $low } ל־{ $high }, לפי החודשים
+goal-hover-current = בקצב הנוכחי שלך
+charts-open = הצגת התרשימים
+charts-share-spending = לאן הולך הכסף?
+charts-share-earning = מהיכן מגיע הכסף?
+charts-ranking-title = הדירוג
+charts-year-title = מהלך השנה
+charts-show-all = הצגת הכול
+charts-hint = העבירו את העכבר מעל תרשים כדי לקרוא את הערכים. לחצו על פריט כדי לעקוב אחריו בכל החלון.
+charts-steps-title = { $kind ->
+    [day] יום אחר יום
+    [week] שבוע אחר שבוע
+    [year] שנה אחר שנה
+   *[month] חודש אחר חודש
+}
+charts-steps-of = { $kind ->
+    [day] { $label }, יום אחר יום
+    [week] { $label }, שבוע אחר שבוע
+    [year] { $label }, שנה אחר שנה
+   *[month] { $label }, חודש אחר חודש
+}
+charts-others = אחרים ({ $count })
+charts-average = ממוצע: { $amount }
+charts-difference = הפרש
+charts-average-spending = { $kind ->
+    [day] הוצאה יומית ממוצעת
+    [week] הוצאה שבועית ממוצעת
+    [year] הוצאה שנתית ממוצעת
+   *[month] הוצאה חודשית ממוצעת
+}
+charts-no-spending = אין הוצאות בשנה זו.
+charts-no-earning = אין הכנסות בשנה זו.
+window-charts-title = תרשימים — { window-statistics-title }
+charts-unclassified = הצגה או הסתרה של תנועות אלה בתרשימים
+cube-open = הצגה בתלת־ממד
+cube-all = הכול
+cube-hint = גררו כדי לסובב את הקובייה, גללו כדי להגדיל, לחצו פעמיים כדי לחזור לתצוגה הראשונה. הצביעו על עמודה כדי לקרוא את הסכום שלה ולחצו עליה כדי לעקוב אחר השורה שלה.
+cube-nothing = אין מה להציג בשנה זו.
+window-cube-title = תצוגת תלת־ממד — { window-statistics-title }
+charts-period-title = מהלך התקופה
+charts-subject = הצגה לפי
+charts-period-no-spending = אין הוצאות בתקופה זו.
+charts-period-no-earning = אין הכנסות בתקופה זו.
+window-period-charts-title = תרשימים — { menu-statistics-balance-analysis }
+cube-period-nothing = אין מה להציג בתקופה זו.
+window-period-cube-title = תצוגת תלת־ממד — { menu-statistics-balance-analysis }

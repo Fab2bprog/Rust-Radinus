@@ -130,6 +130,9 @@ tests in the same file: a rule and its proof travel together.
 | `budget.rs` | The budget: entering it, and checking whether it was kept — two doors, two questions. |
 | `transfers.rs` | Moving an amount between two accounts: one gesture, two operations. |
 | `statistics.rs` | The cross-tabulated matrix, on seven axes — six nomenclatures and the verification. |
+| `statistics_charts.rs` | That matrix drawn: ring, ranking, months, year (P-87). One drawer for the seven axes. |
+| `statistics_period.rs` | The same drawings between two dates, for « Analyse Évolution du solde » (P-89). |
+| `statistics_cube.rs` | That matrix in relief, for the 3D view (P-88): rows, heights, phrases. |
 | `dashboard.rs` | The dashboard. |
 | `balance_curve.rs` | The balance, day by day. |
 | `quick_classification.rs` | Classifying many operations at once, over a draft held in memory until it is saved. |

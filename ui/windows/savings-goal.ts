@@ -13,6 +13,7 @@
 import "./shortcuts";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
+import { followTheCurve } from "./chart-hover";
 import { guardFields } from "./money-field";
 import { loadTexts, onLanguageChanged, t, tError } from "./texts";
 
@@ -328,6 +329,9 @@ for (const id of ["range-from", "range-to", "month"]) {
 // écrire des lettres dans un champ numérique, c'est pas bien du tout ») : le
 // montant visé et l'épargne en plus sont des montants, écrits proprement en
 // sortant ; l'année est un nombre entier ; le taux a trois décimales.
+// Promener la souris sur la courbe dit la date et les montants.
+followTheCurve(element<HTMLElement>("chart"));
+
 guardFields({ target: "money", year: 0, rate: 3, extra: "money" });
 
 for (const id of FIELDS) {

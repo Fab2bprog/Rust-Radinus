@@ -1171,6 +1171,19 @@ const UI_TEXTS = {
   "preferences-history-years-5": "5 ans",
   "operations-from-history": "Déduire le classement de l'historique",
   "operations-history-question": "Classer les opérations choisies d'après l'historique ? Le classement sera enregistré tout de suite.",
+  "charts-open": "Voir les graphiques",
+  "charts-share-spending": "Où part l'argent ?",
+  "charts-share-earning": "D'où vient l'argent ?",
+  "charts-ranking-title": "Le classement",
+  "charts-year-title": "Le fil de l'année",
+  "charts-show-all": "Tout afficher",
+  "charts-hint": "Promenez la souris sur un graphique pour lire ses valeurs. Cliquez sur un élément pour le suivre dans toute la fenêtre.",
+  "charts-unclassified": "Afficher ou masquer ces opérations dans les graphiques",
+  "cube-open": "Voir en 3D",
+  "cube-all": "Tout",
+  "cube-hint": "Glissez pour tourner le cube, molette pour zoomer, double-clic pour revenir au départ. Survolez une barre pour lire son montant, cliquez pour suivre sa ligne.",
+  "charts-period-title": "Le fil de la période",
+  "charts-subject": "Voir par",
   "window-appliance-title": "Consommation d'un appareil électrique",
   "appliance-device-title": "L'appareil",
   "appliance-on-title": "Allumé",
@@ -3318,6 +3331,86 @@ function bridge({ startupError = null, needsConfirmation = true, plainQuestion =
           case "open_statistics":
             window.__openedStats = args;
             return Promise.resolve();
+          // « Graphiques » (25/12/2026) : le noyau rend tout écrit et dessiné.
+          case "period_charts":
+          case "statistics_charts": {
+            args = { ...args, ...args.look };
+            window.__chartsAsked = [...(window.__chartsAsked ?? []), args];
+            const tip = (label, text) => JSON.stringify([label, [["#1f6fb2", text], ["", "60,0 %"]]]).replaceAll('"', "&quot;");
+            const mark = (id, label, text, y) =>
+              '<g class="charts__mark" data-focus="' + id + '" data-tip="' + tip(label, text) + '" tabindex="0" role="button"><rect class="charts__hit" x="0" y="' + y + '" width="600" height="30" fill="transparent"/><path d="M190 ' + (y + 7) + ' H400 V' + (y + 23) + ' H190 Z" fill="#1f6fb2"/></g>';
+            const svg = (inside) => "<svg xmlns='http://www.w3.org/2000/svg' class='loan-chart charts__svg' viewBox='0 0 620 300'>" + inside + "</svg>";
+            const marks = svg(mark(1, "Alimentation", "600,00 €", 0) + mark(5, "Loisirs", "400,00 €", 30));
+            const columns = svg('<g data-focus="5"><path d="M100 60 H128 V280 H100 Z" fill="#ef7d3b"/></g><metadata data-hover="">{&quot;top&quot;:16,&quot;bottom&quot;:280,&quot;band&quot;:50,&quot;points&quot;:[[114,&quot;janvier 2026&quot;,[[null,&quot;&quot;,&quot;Dépenses : 1 000,00 €&quot;]]],[164,&quot;février 2026&quot;,[[null,&quot;#ef7d3b&quot;,&quot;Loisirs : 400,00 €&quot;]]]]}</metadata>');
+            const nothing = args.side === "earning";
+            const focus = nothing || (args.focus ?? null) === null ? null : [args.focus, args.focus === 5 ? "Loisirs" : "Alimentation"];
+            return Promise.resolve({
+              tiles: [
+                { label: "Dépenses", value: "1 000,00 €", tone: "spending" },
+                { label: "Gains", value: "0,00 €", tone: "earning" },
+                { label: "Différence", value: "-1 000,00 €", tone: "spending" },
+                { label: "Dépense moyenne par mois", value: "83,33 €", tone: "" },
+              ],
+              empty: nothing ? "Aucun gain sur cette année." : null,
+              share: nothing ? "" : marks,
+              ranking: nothing ? "" : marks,
+              months_title: focus ? focus[1] + ", mois par mois" : "Mois par mois",
+              months: nothing ? "" : columns,
+              year: columns,
+              focus,
+              unclassified: args.axis === "project" ? ["Sans projet", args.unclassified] : null,
+              dates: args.from + " – " + args.to,
+              shown_year: Number(String(args.from).slice(0, 4)),
+              subjects: [["category", "Catégories"], ["payee", "Tiers et marchands"], ["payment-mode", "Modes opération"], ["project", "Projets"]],
+              accounts: "2 comptes",
+            });
+          }
+          case "period_cube":
+          case "statistics_cube": {
+            window.__cubeAsked = [...(window.__cubeAsked ?? []), args];
+            const { shown, unclassified } = args.look;
+            const row = (id, name, colour, amount) => ({
+              id, name, colour, total: name + " : " + amount * 12 + ",00 €",
+              bars: Array.from({ length: 12 }, () => ({ level: 0.5 + amount / 4000, text: name + " : " + amount + ",00 €", filled: true })),
+            });
+            const rows = shown === "earning" ? [] : shown === "spending" ? [row(1, "Loyer", "#1f6fb2", 800), row(5, "Loisirs", "#ef7d3b", 400)]
+              : [row(9, "Salaire", "#2e9a6a", 1900), row(1, "Loyer", "#1f6fb2", -800), row(5, "Loisirs", "#ef7d3b", -400)];
+            return Promise.resolve({
+              months: ["jan", "fév", "mars", "avr", "mai", "juin", "juil", "août", "sep", "oct", "nov", "déc"],
+              titles: Array.from({ length: 12 }, (_, m) => "mois " + (m + 1) + " " + args.year),
+              rows, ground: 0.5, ticks: [[0, "-2 000 €"], [0.5, "0 €"], [1, "2 000 €"]],
+              empty: rows.length === 0 ? "Aucun gain sur cette année." : null,
+              unclassified: args.axis === "project" ? ["Sans projet", unclassified] : null,
+              accounts: "2 comptes",
+              dates: args.from + " – " + args.to,
+              shown_year: Number(String(args.from).slice(0, 4)),
+              subjects: [["category", "Catégories"], ["payee", "Tiers et marchands"]],
+            });
+          }
+          case "open_period_cube":
+            window.__openedPeriodCube = args;
+            return Promise.resolve();
+          case "open_statistics_cube":
+            window.__openedCube = args;
+            return Promise.resolve();
+          case "open_period_charts":
+            window.__openedPeriod = args;
+            return Promise.resolve();
+          case "follow_period_charts":
+            window.__periodFollowed = [...(window.__periodFollowed ?? []), args];
+            return Promise.resolve();
+          case "shift_balance_analysis":
+            window.__analysisShifted = args.by;
+            return Promise.resolve();
+          case "open_statistics_charts":
+            window.__openedCharts = args;
+            return Promise.resolve();
+          case "follow_statistics_charts":
+            window.__chartsFollowed = [...(window.__chartsFollowed ?? []), args];
+            return Promise.resolve();
+          case "statistics_charts_year":
+            window.__chartsYear = args;
+            return Promise.resolve();
           case "close_statistics":
             window.__closed = true;
             return Promise.resolve();
@@ -4623,7 +4716,7 @@ function bridge({ startupError = null, needsConfirmation = true, plainQuestion =
             const periods = lines.some(Boolean)
               ? [["Par jour", "6,00 €"], ["Par mois", "182,50 €"], ["Par an", "2 190,00 €"]].map(([label, today]) => ({ label, today, goal: aimed ? "0,00 €" : null, gap: aimed ? today : null }))
               : [];
-            return Promise.resolve({ place: null, field: null, message: null, written: { lines, periods, gap_label: "Économie", people, rises: [], since: null, headline: "Au bout de 1 an, avec votre objectif : 2 190,00 € économisés.", chart: periods.length ? "<svg xmlns='http://www.w3.org/2000/svg' class='loan-chart loan-chart--line' viewBox='0 0 760 290'></svg>" : "", years: args.study.years + " ans", start: args.study.start || "2026-12-22", payback: args.study.people[0].device ? "Achat de départ de 50,00 € : remboursé par les économies le 02/01/2027." : null }, names, sign: "€" });
+            return Promise.resolve({ place: null, field: null, message: null, written: { lines, periods, gap_label: "Économie", people, rises: [], since: null, headline: "Au bout de 1 an, avec votre objectif : 2 190,00 € économisés.", chart: periods.length ? (window.__tobaccoChart ?? "<svg xmlns='http://www.w3.org/2000/svg' class='loan-chart loan-chart--line' viewBox='0 0 760 290'><metadata data-hover=''>{&quot;top&quot;:40,&quot;bottom&quot;:256,&quot;points&quot;:[[96,&quot;22/12/2026&quot;,[[256,&quot;#24506e&quot;,&quot;si je continue : 0,00 €&quot;]]],[400,&quot;01/06/2027&quot;,[[150,&quot;#24506e&quot;,&quot;si je continue : 900,00 €&quot;],[256,&quot;#c39a3c&quot;,&quot;avec mon objectif : 0,00 €&quot;],[null,&quot;#2e9a6a&quot;,&quot;Économie : 900,00 €&quot;]]],[736,&quot;22/12/2027&quot;,[[60,&quot;#24506e&quot;,&quot;si je continue : 2 190,00 €&quot;]]]]}</metadata></svg>") : "", years: args.study.years + " ans", start: args.study.start || "2026-12-22", payback: args.study.people[0].device ? "Achat de départ de 50,00 € : remboursé par les économies le 02/01/2027." : null }, names, sign: "€" });
           }
           case "tobacco_spread_rise":
             window.__tobaccoSpread = args;
@@ -5091,6 +5184,7 @@ async function openWindow(page, url, options) {
         "operation-form.html": "?mode=M&id=1&account=1",
         "sub-operation-form.html": "?mode=M&id=2",
         "statistics.html": "?axis=category&accounts=1,2&year=2026",
+        "charts.html": "?axis=category&accounts=1,2&year=2026&switches=11111",
         "crossed-balance.html": "?accounts=1,2&year=2026&month=9",
         "dashboard.html": "?accounts=1,2",
         "balance-curves.html": "?accounts=1,2",
@@ -17566,6 +17660,425 @@ async function openWindow(page, url, options) {
   await page.close();
 }
 
+// --- « Graphiques » : la matrice dessinée (Fabrice, 25/12/2026) -----------
+{
+  // Le camembert, dans les sept statistiques.
+  const table = await browser.newPage({ viewport: { width: 1500, height: 900 } });
+  await openWindow(table, "http://localhost:4173/ui/windows/statistics.html?axis=category&accounts=1,2&year=2026");
+  await table.waitForTimeout(200);
+  const button = table.locator("#charts");
+  const [clock, pie] = await Promise.all([table.locator("#previous-year").boundingBox(), button.boundingBox()]);
+  check(
+    "graphiques : le camembert est sous les deux horloges, à leur taille, avec sa bulle",
+    (await button.isEnabled()) &&
+      pie.y >= clock.y + clock.height &&
+      pie.width === clock.width &&
+      pie.height === clock.height &&
+      (await button.getAttribute("title")) === "Voir les graphiques",
+  );
+  if (process.env.SHOT) await table.screenshot({ path: `${process.env.SHOT}/charts-button.png` });
+  await button.click();
+  const opened = await table.evaluate(() => window.__openedCharts);
+  check(
+    "graphiques : il ouvre ceux de ce tableau, avec ses comptes, son année et ses interrupteurs",
+    opened.axis === "category" && opened.accountIds.join() === "1,2" && opened.year === 2026 && opened.switches.planned === true,
+    JSON.stringify(opened),
+  );
+  await table.click("#next-year");
+  await table.waitForTimeout(150);
+  check(
+    "graphiques : le tableau change d'année, et le leur dit",
+    await table.evaluate(() => window.__chartsFollowed.at(-1).year === 2027),
+  );
+  await table.close();
+  for (const axis of ["assignment", "budget-line", "payment-mode", "payee", "project", "verification"]) {
+    const other = await browser.newPage();
+    await openWindow(other, `http://localhost:4173/ui/windows/statistics.html?axis=${axis}&accounts=1,2&year=2026`);
+    await other.waitForTimeout(150);
+    await other.click("#charts");
+    check(
+      `graphiques : le camembert ouvre aussi ceux de « ${axis} »`,
+      await other.evaluate((name) => window.__openedCharts?.axis === name, axis),
+    );
+    await other.goto(`http://localhost:4173/ui/windows/charts.html?axis=${axis}&accounts=1,2&year=2026&switches=11111`);
+    await other.waitForTimeout(150);
+    const plain = axis === "payment-mode" || axis === "verification";
+    check(
+      `graphiques : « ${axis} » demande le sien, sous un titre qui lui va`,
+      (await other.evaluate(() => window.__chartsAsked.at(-1).axis)) === axis &&
+        (await other.textContent("#share-title")) === (plain ? "Dépenses" : "Où part l'argent ?") &&
+        (await other.locator("#unclassified").isVisible()) === (axis === "project"),
+    );
+    if (axis === "project") {
+      const before = await other.evaluate(() => window.__chartsAsked.at(-1).unclassified);
+      await other.click("#unclassified");
+      await other.waitForTimeout(80);
+      check(
+        "graphiques : « Sans projet » est caché d'abord, et se montre d'un clic",
+        before === false &&
+          (await other.evaluate(() => window.__chartsAsked.at(-1).unclassified)) === true &&
+          (await other.getAttribute("#unclassified", "aria-pressed")) === "true",
+      );
+    }
+    await other.close();
+  }
+
+  const page = await browser.newPage({ viewport: { width: 1500, height: 940 } });
+  const errors = await openWindow(
+    page,
+    "http://localhost:4173/ui/windows/charts.html?axis=category&accounts=1,2&year=2026&switches=11011",
+  );
+  await page.waitForTimeout(200);
+  check("graphiques : la fenêtre s'ouvre sans une plainte", errors.length === 0, errors.join(" / "));
+  const last = () => page.evaluate(() => window.__chartsAsked.at(-1));
+  const first = await last();
+  check(
+    "graphiques : elle demande ce que l'adresse dit, dépenses d'abord",
+    first.axis === "category" && first.year === 2026 && first.switches.planned === false &&
+      first.switches.credits === true && first.side === "spending" && first.focus === null,
+    JSON.stringify(first),
+  );
+  check(
+    "graphiques : quatre chiffres, quatre dessins",
+    (await page.locator(".charts__tile").count()) === 4 &&
+      (await page.locator(".charts__card:visible svg").count()) === 4 &&
+      (await page.textContent("#share-title")) === "Où part l'argent ?",
+  );
+  const bubble = page.locator(".chart__bubble--curve:not([hidden])");
+  await page.hover("#ranking [data-focus='5']");
+  check(
+    "graphiques : la souris sur une barre dit son nom, son montant et sa part",
+    (await bubble.locator("div").allTextContents()).join("|") === "Loisirs|400,00 €|60,0 %",
+    (await bubble.allTextContents()).join("|"),
+  );
+  await page.click("#ranking [data-focus='5']");
+  await page.waitForTimeout(120);
+  check(
+    "graphiques : cliquer met en valeur, partout",
+    (await last()).focus === 5 &&
+      (await page.textContent("#months-title")) === "Loisirs, mois par mois" &&
+      (await page.textContent("#focus-name")) === "Loisirs" &&
+      (await page.locator("#focus").isVisible()),
+  );
+  const at = await page.locator("#year-chart svg").evaluate((svg) => {
+    const point = new DOMPoint(180, 100).matrixTransform(svg.getScreenCTM());
+    return { x: point.x, y: point.y };
+  });
+  await page.mouse.move(at.x, at.y);
+  await page.waitForTimeout(60);
+  check(
+    "graphiques : la souris sur une colonne l'éclaire et dit le mois",
+    (await bubble.locator("div").allTextContents()).join("|") === "février 2026|Loisirs : 400,00 €" &&
+      (await page.locator("#year-chart .chart__band").count()) === 1,
+  );
+  await page.click("#focus");
+  await page.waitForTimeout(80);
+  check("graphiques : la croix relâche", (await last()).focus === null && !(await page.locator("#focus").isVisible()));
+  await page.click("#months [data-focus='5'] path");
+  await page.waitForTimeout(80);
+  check("graphiques : un morceau de colonne se clique aussi", (await last()).focus === 5);
+  await page.click("#side-earning");
+  await page.waitForTimeout(80);
+  check(
+    "graphiques : rien de ce côté, elle le dit, et garde le fil de l'année",
+    (await last()).side === "earning" && (await last()).focus === null &&
+      (await page.textContent("#empty")) === "Aucun gain sur cette année." &&
+      (await page.locator(".charts__card:visible").count()) === 1 &&
+      (await page.textContent("#share-title")) === "D'où vient l'argent ?",
+  );
+  await page.click("#next-year");
+  check(
+    "graphiques : l'horloge demande l'année au tableau",
+    await page.evaluate(() => window.__chartsYear.axis === "category" && window.__chartsYear.year === 2027),
+  );
+  await page.close();
+}
+
+// --- Les « Graphiques » d'« Analyse Évolution du solde » (25/12/2026) ------
+{
+  const analysis = await browser.newPage({ viewport: { width: 1500, height: 950 } });
+  await openWindow(analysis, "http://localhost:4173/ui/windows/balance-analysis.html?accounts=1,2");
+  await analysis.waitForTimeout(200);
+  const thisYear = new Date().getFullYear();
+  const [clock, pie] = await Promise.all(["#previous-year", "#charts"].map((id) => analysis.locator(id).boundingBox()));
+  check(
+    "graphiques d'une période : le camembert est sous les horloges de l'analyse, à leur taille",
+    pie.y >= clock.y + clock.height && pie.width === clock.width && (await analysis.getAttribute("#charts", "title")) === "Voir les graphiques",
+  );
+  if (process.env.SHOT) await analysis.screenshot({ path: `${process.env.SHOT}/period-button.png` });
+  await analysis.click("#charts");
+  const whole = await analysis.evaluate(() => window.__openedPeriod);
+  check(
+    "graphiques d'une période : sans zone, toute la période regardée",
+    whole.accountIds.join() === "1,2" && whole.from === `${thisYear}-01-01` && whole.to === `${thisYear}-12-31`,
+    JSON.stringify(whole),
+  );
+  const chart = await analysis.locator("svg.chart").boundingBox();
+  await analysis.mouse.move(chart.x + chart.width * 0.3, chart.y + chart.height / 2);
+  await analysis.mouse.down();
+  await analysis.mouse.move(chart.x + chart.width * 0.5, chart.y + chart.height / 2, { steps: 4 });
+  await analysis.mouse.up();
+  await analysis.waitForTimeout(150);
+  const traced = await analysis.evaluate(() => [window.__zoneAsked, window.__periodFollowed.at(-1)]);
+  await analysis.click("#charts");
+  const opened = await analysis.evaluate(() => window.__openedPeriod);
+  check(
+    "graphiques d'une période : une zone tracée, et c'est elle qu'ils montrent",
+    traced[0].from === traced[1].from && traced[0].to === traced[1].to && opened.from === traced[0].from &&
+      opened.from > whole.from && opened.to < whole.to,
+    JSON.stringify([traced, opened]),
+  );
+  const box = await analysis.locator("#cube").boundingBox();
+  await analysis.click("#cube");
+  const relief = await analysis.evaluate(() => window.__openedPeriodCube);
+  check(
+    "cube d'une période : son bouton est sous le camembert, et prend la même zone",
+    box.y >= pie.y + pie.height && box.width === pie.width && relief.from === opened.from && relief.to === opened.to &&
+      relief.accountIds.join() === "1,2",
+  );
+  await analysis.close();
+
+  const solid = await browser.newPage({ viewport: { width: 1400, height: 980 } });
+  const plaints = await openWindow(
+    solid,
+    "http://localhost:4173/ui/windows/statistics-cube.html?axis=period&accounts=1,2&from=2026-03-10&to=2026-03-25",
+  );
+  await solid.waitForTimeout(900);
+  const wanted = () => solid.evaluate(() => window.__cubeAsked.at(-1));
+  const start = await wanted();
+  check(
+    "cube d'une période : deux dates, la petite liste, le millésime",
+    plaints.length === 0 && start.axis === "category" && start.from === "2026-03-10" && start.to === "2026-03-25" &&
+      (await solid.locator("#subject option").count()) === 2 && (await solid.textContent("#year")) === "2026" &&
+      (await solid.textContent("#dates")) === "2026-03-10 – 2026-03-25",
+    plaints.join(" / "),
+  );
+  await solid.selectOption("#subject", "payee");
+  await solid.waitForTimeout(80);
+  check("cube d'une période : changer de sujet relit", (await wanted()).axis === "payee" && (await solid.inputValue("#subject")) === "payee");
+  await solid.click("#next-year");
+  check("cube d'une période : l'horloge décale l'analyse", await solid.evaluate(() => window.__analysisShifted === 1));
+  await solid.close();
+
+  const page = await browser.newPage({ viewport: { width: 1500, height: 980 } });
+  const errors = await openWindow(
+    page,
+    "http://localhost:4173/ui/windows/charts.html?axis=period&accounts=1,2&from=2026-03-10&to=2026-03-25",
+  );
+  await page.waitForTimeout(200);
+  const last = () => page.evaluate(() => window.__chartsAsked.at(-1));
+  const first = await last();
+  check(
+    "graphiques d'une période : la fenêtre demande ses deux dates, par catégorie d'abord",
+    errors.length === 0 && first.axis === "category" && first.from === "2026-03-10" && first.to === "2026-03-25" && first.look.side === "spending",
+    errors.join(" / ") + JSON.stringify(first),
+  );
+  check(
+    "graphiques d'une période : la petite liste, les dates, le millésime",
+    (await page.locator("#period").isVisible()) && (await page.locator("#subject option").count()) === 4 &&
+      (await page.textContent("#dates")) === "2026-03-10 – 2026-03-25" && (await page.textContent("#year")) === "2026" &&
+      (await page.textContent("#year-title")) === "Le fil de la période",
+  );
+  await page.click("#share [data-focus='5'] path");
+  await page.waitForTimeout(80);
+  const followed = (await last()).look.focus;
+  await page.selectOption("#subject", "payment-mode");
+  await page.waitForTimeout(80);
+  const changed = await last();
+  check(
+    "graphiques d'une période : changer de sujet relit, et relâche l'élément suivi",
+    followed === 5 && changed.axis === "payment-mode" && changed.look.focus === null &&
+      (await page.inputValue("#subject")) === "payment-mode" && (await page.textContent("#share-title")) === "Dépenses",
+  );
+  await page.click("#previous-year");
+  check("graphiques d'une période : l'horloge décale l'analyse", await page.evaluate(() => window.__analysisShifted === -1));
+  await page.goto("http://localhost:4173/ui/windows/charts.html?axis=category&accounts=1,2&year=2026&switches=11111");
+  await page.waitForTimeout(150);
+  check("graphiques d'une période : ceux des statistiques n'ont pas la liste", !(await page.locator("#period").isVisible()));
+  await page.close();
+}
+
+// --- « Vue en 3D » : le cube (Fabrice, 25/12/2026) -------------------------
+{
+  const table = await browser.newPage({ viewport: { width: 1500, height: 900 } });
+  await openWindow(table, "http://localhost:4173/ui/windows/statistics.html?axis=category&accounts=1,2&year=2026");
+  await table.waitForTimeout(200);
+  const [pie, box] = await Promise.all(["#charts", "#cube"].map((id) => table.locator(id).boundingBox()));
+  check(
+    "cube : son bouton est sous le camembert, à sa taille, avec sa bulle",
+    box.y >= pie.y + pie.height && box.width === pie.width && box.height === pie.height &&
+      (await table.getAttribute("#cube", "title")) === "Voir en 3D",
+  );
+  if (process.env.SHOT) await table.screenshot({ path: `${process.env.SHOT}/cube-button.png` });
+  await table.click("#cube");
+  const opened = await table.evaluate(() => window.__openedCube);
+  check(
+    "cube : il s'ouvre avec les comptes, l'année et les interrupteurs du tableau",
+    opened.axis === "category" && opened.accountIds.join() === "1,2" && opened.year === 2026 && opened.switches.planned === true,
+  );
+  await table.close();
+  for (const axis of ["assignment", "budget-line", "payment-mode", "payee", "project", "verification"]) {
+    const other = await browser.newPage({ viewport: { width: 1400, height: 940 } });
+    await openWindow(other, `http://localhost:4173/ui/windows/statistics.html?axis=${axis}&accounts=1,2&year=2026`);
+    await other.waitForTimeout(150);
+    await other.click("#cube");
+    const itsOwn = await other.evaluate((name) => window.__openedCube?.axis === name, axis);
+    await other.goto(`http://localhost:4173/ui/windows/statistics-cube.html?axis=${axis}&accounts=1,2&year=2026&switches=11111`);
+    await other.waitForTimeout(150);
+    check(
+      `cube : « ${axis} » ouvre le sien, et demande ses montants`,
+      itsOwn && (await other.evaluate(() => window.__cubeAsked.at(-1).axis)) === axis &&
+        (await other.locator("#unclassified").isVisible()) === (axis === "project"),
+    );
+    if (axis === "project") {
+      const before = await other.evaluate(() => window.__cubeAsked.at(-1).look.unclassified);
+      await other.click("#unclassified");
+      await other.waitForTimeout(80);
+      check(
+        "cube : « Sans projet » est caché d'abord, et se montre d'un clic",
+        before === false && (await other.evaluate(() => window.__cubeAsked.at(-1).look.unclassified)) === true,
+      );
+    }
+    if (process.env.SHOT) {
+      await other.waitForTimeout(900);
+      await other.screenshot({ path: `${process.env.SHOT}/cube-${axis}.png` });
+    }
+    await other.close();
+  }
+
+  const page = await browser.newPage({ viewport: { width: 1400, height: 940 } });
+  const errors = await openWindow(
+    page,
+    "http://localhost:4173/ui/windows/statistics-cube.html?axis=category&accounts=1,2&year=2026&switches=11011",
+  );
+  await page.waitForTimeout(900);
+  const last = () => page.evaluate(() => window.__cubeAsked.at(-1));
+  const view = async () => (await page.getAttribute("#cube", "data-view")).split(" ").map(Number);
+  check("cube : la fenêtre s'ouvre sans une plainte", errors.length === 0, errors.join(" / "));
+  const first = await last();
+  check(
+    "cube : elle demande tout, d'abord",
+    first.look.shown === "all" && first.look.unclassified === false && first.switches.planned === false && first.year === 2026,
+  );
+  // Une barre : on la cherche du bout de la souris.
+  const bubble = page.locator(".chart__bubble:not([hidden])");
+  const findBar = async () => {
+    for (let y = 200; y < 800; y += 40) {
+      for (let x = 200; x < 1100; x += 40) {
+        await page.mouse.move(x, y);
+        if ((await bubble.count()) === 1) return { x, y };
+      }
+    }
+    return null;
+  };
+  const bar = await findBar();
+  const said = bar === null ? [] : await bubble.locator("div").allTextContents();
+  check(
+    "cube : la barre sous la souris dit son mois, son nom et son montant",
+    /^mois \d+ 2026$/.test(said[0] ?? "") && /^(Salaire|Loyer|Loisirs) : -?\d+,00 €$/.test(said[1] ?? ""),
+    said.join("|"),
+  );
+  await page.mouse.click(bar.x, bar.y);
+  const name = said[1].split(" : ")[0];
+  check(
+    "cube : cliquer la suit, avec son total de l'année",
+    (await page.textContent("#focus-name")).startsWith(`${name} : `) && (await page.locator("#focus").isVisible()),
+  );
+  await page.click("#focus");
+  check("cube : la croix relâche", !(await page.locator("#focus").isVisible()));
+
+  const start = await view();
+  await page.mouse.move(600, 400);
+  await page.mouse.down();
+  await page.mouse.move(700, 450, { steps: 4 });
+  const bubbles = await bubble.count();
+  await page.mouse.up();
+  await page.waitForTimeout(60);
+  const turned = await view();
+  check(
+    "cube : glisser le tourne, sans bulle ni clic",
+    turned[0] < start[0] - 0.5 && turned[1] > start[1] + 0.2 && bubbles === 0 && !(await page.locator("#focus").isVisible()),
+    `${start} → ${turned}`,
+  );
+  await page.mouse.move(600, 400);
+  await page.mouse.down();
+  await page.mouse.move(600, -3000);
+  await page.mouse.up();
+  await page.waitForTimeout(60);
+  check("cube : on ne le retourne pas", (await view())[1] === -0.36);
+  await page.mouse.move(600, 400);
+  await page.mouse.wheel(0, -400);
+  await page.waitForTimeout(60);
+  check("cube : la molette grossit", (await view())[2] > 1.5);
+  await page.mouse.dblclick(60, 850);
+  await page.waitForTimeout(600);
+  check("cube : le double-clic ramène au départ", (await view()).join() === start.join(), (await view()).join());
+  await page.focus("#cube");
+  await page.keyboard.press("ArrowLeft");
+  await page.waitForTimeout(60);
+  check("cube : les flèches le tournent aussi", (await view())[0] > start[0]);
+
+  await page.click("#shown-spending");
+  await page.waitForTimeout(100);
+  check(
+    "cube : les dépenses seules",
+    (await last()).look.shown === "spending" && (await page.getAttribute("#shown-spending", "aria-pressed")) === "true",
+  );
+  await page.click("#shown-earning");
+  await page.waitForTimeout(100);
+  check("cube : rien de ce côté, elle le dit", (await page.textContent("#empty")) === "Aucun gain sur cette année.");
+  await page.click("#next-year");
+  check(
+    "cube : l'horloge demande l'année au tableau",
+    await page.evaluate(() => window.__chartsYear.axis === "category" && window.__chartsYear.year === 2027),
+  );
+  await page.close();
+}
+
+// --- L'info-bulle des courbes, dans tous les outils (Fabrice, 25/12/2026) --
+{
+  const drawing =
+    "<svg xmlns='http://www.w3.org/2000/svg' class='loan-chart loan-chart--line' viewBox='0 0 760 290'>" +
+    "<metadata data-hover=''>{&quot;top&quot;:40,&quot;bottom&quot;:256,&quot;points&quot;:[" +
+    "[96,&quot;janvier 2027&quot;,[[200,&quot;#24506e&quot;,&quot;100,00 €&quot;]]]," +
+    "[736,&quot;février 2027&quot;,[[60,&quot;#24506e&quot;,&quot;200,00 €&quot;]]]]}</metadata></svg>";
+  for (const [name, holders] of [
+    ["savings-goal", ["chart"]],
+    ["spending-cut", ["chart"]],
+    ["regular", ["chart"]],
+    ["safety-cushion", ["projection"]],
+    ["loan-simulation", ["capital-chart", "projection-chart"]],
+  ]) {
+    const page = await browser.newPage({ viewport: { width: 1300, height: 900 } });
+    await openWindow(page, `http://localhost:4173/ui/windows/${name}.html`);
+    await page.waitForTimeout(200);
+    for (const id of holders) {
+      const at = await page.evaluate(
+        ([where, inside]) => {
+          const holder = document.getElementById(where);
+          for (let one = holder; one !== null; one = one.parentElement) one.hidden = false;
+          holder.innerHTML = inside;
+          holder.scrollIntoView({ block: "center" });
+          const point = new DOMPoint(560, 120).matrixTransform(holder.firstElementChild.getScreenCTM());
+          return { x: point.x, y: point.y };
+        },
+        [id, drawing],
+      );
+      await page.waitForTimeout(150);
+      await page.mouse.move(at.x, at.y);
+      await page.waitForTimeout(80);
+      const bubble = page.locator(".chart__bubble--curve:not([hidden])");
+      check(
+        `courbe : ${name}, ${id} — la souris dit la date et le montant`,
+        (await bubble.count()) === 1 &&
+          (await bubble.locator("div").allTextContents()).join("|") === "février 2027|200,00 €",
+        (await bubble.allTextContents()).join("|"),
+      );
+    }
+    await page.close();
+  }
+}
+
 // --- F49 : tabac et vapotage, les deux onglets (22/12/2026) --------------
 {
   const page = await browser.newPage({ viewport: { width: 1180, height: 820 } });
@@ -17604,6 +18117,38 @@ async function openWindow(page, url, options) {
       asked.unit === "cigarettes-day" && asked.packaging === "pack" && asked.goal === "same",
     JSON.stringify(asked),
   );
+  // L'info-bulle de la courbe (Fabrice, 25/12/2026).
+  const chart = page.locator("#chart svg");
+  await chart.scrollIntoViewIfNeeded();
+  // Le défilement cache la bulle : on attend qu'il soit passé.
+  await page.waitForTimeout(200);
+  const over = async (x, y) => {
+    const box = await chart.evaluate((svg, at) => {
+      const point = new DOMPoint(at[0], at[1]).matrixTransform(svg.getScreenCTM());
+      return { x: point.x, y: point.y };
+    }, [x, y]);
+    await page.mouse.move(box.x, box.y);
+    await page.waitForTimeout(40);
+  };
+  const bubble = page.locator(".chart__bubble--curve");
+  await over(420, 120);
+  check(
+    "tabac : la souris sur la courbe dit la date et les montants du point le plus proche",
+    (await bubble.locator("div").allTextContents()).join("|") ===
+      "01/06/2027|si je continue : 900,00 €|avec mon objectif : 0,00 €|Économie : 900,00 €" &&
+      (await bubble.isVisible()) &&
+      (await chart.locator(".chart__dot").count()) === 2 &&
+      (await chart.locator(".chart__crosshair").getAttribute("x1")) === "400",
+    (await bubble.locator("div").allTextContents()).join("|"),
+  );
+  await over(730, 120);
+  check(
+    "tabac : au bord, la bulle reste dans la fenêtre",
+    (await bubble.textContent()).includes("22/12/2027") &&
+      (await bubble.evaluate((one) => one.getBoundingClientRect().right <= window.innerWidth)),
+  );
+  await over(20, 120);
+  check("tabac : hors de la courbe, plus de bulle", !(await bubble.isVisible()));
   check(
     "tabac : trois tuiles, sans objectif tant qu'il n'y en a pas",
     (await page.locator("#tiles .loan__tile-value").allTextContents()).join("|") === "6,00 €|182,50 €|2 190,00 €" &&

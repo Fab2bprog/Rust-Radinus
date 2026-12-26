@@ -3625,3 +3625,49 @@ quick-deduced-nothing = Nichts hat sich geändert: Diese Zeilen tragen bereits, 
 operations-from-history = Einordnung aus dem Verlauf ableiten
 operations-history-question = Die ausgewählten Buchungen nach dem Verlauf einordnen? Die Einordnung wird sofort gespeichert.
 operations-history-many = Sie haben { $count } Buchungen ausgewählt, das sind viele. Möchten Sie ihre Einordnung wirklich ändern? Sie wird sofort gespeichert.
+goal-hover-range = Zwischen { $low } und { $high }, je nach Monat
+goal-hover-current = Bei Ihrem jetzigen Tempo
+charts-open = Diagramme anzeigen
+charts-share-spending = Wohin geht das Geld?
+charts-share-earning = Woher kommt das Geld?
+charts-ranking-title = Die Rangliste
+charts-year-title = Der Verlauf des Jahres
+charts-show-all = Alles anzeigen
+charts-hint = Fahren Sie mit der Maus über ein Diagramm, um die Werte zu lesen. Klicken Sie auf ein Element, um es im ganzen Fenster zu verfolgen.
+charts-steps-title = { $kind ->
+    [day] Tag für Tag
+    [week] Woche für Woche
+    [year] Jahr für Jahr
+   *[month] Monat für Monat
+}
+charts-steps-of = { $kind ->
+    [day] { $label }, Tag für Tag
+    [week] { $label }, Woche für Woche
+    [year] { $label }, Jahr für Jahr
+   *[month] { $label }, Monat für Monat
+}
+charts-others = Übrige ({ $count })
+charts-average = Durchschnitt: { $amount }
+charts-difference = Differenz
+charts-average-spending = { $kind ->
+    [day] Ausgaben im Tagesdurchschnitt
+    [week] Ausgaben im Wochendurchschnitt
+    [year] Ausgaben im Jahresdurchschnitt
+   *[month] Ausgaben im Monatsdurchschnitt
+}
+charts-no-spending = Keine Ausgaben in diesem Jahr.
+charts-no-earning = Keine Einnahmen in diesem Jahr.
+window-charts-title = Diagramme — { window-statistics-title }
+charts-unclassified = Diese Buchungen in den Diagrammen ein- oder ausblenden
+cube-open = 3D-Ansicht öffnen
+cube-all = Alles
+cube-hint = Ziehen dreht den Würfel, das Mausrad zoomt, ein Doppelklick stellt die Anfangsansicht wieder her. Zeigen Sie auf einen Balken, um seinen Betrag zu lesen, klicken Sie darauf, um seiner Reihe zu folgen.
+cube-nothing = In diesem Jahr gibt es nichts anzuzeigen.
+window-cube-title = 3D-Ansicht — { window-statistics-title }
+charts-period-title = Der Verlauf des Zeitraums
+charts-subject = Ansicht nach
+charts-period-no-spending = Keine Ausgaben in diesem Zeitraum.
+charts-period-no-earning = Keine Einnahmen in diesem Zeitraum.
+window-period-charts-title = Diagramme — { menu-statistics-balance-analysis }
+cube-period-nothing = In diesem Zeitraum gibt es nichts anzuzeigen.
+window-period-cube-title = 3D-Ansicht — { menu-statistics-balance-analysis }

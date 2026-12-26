@@ -2756,6 +2756,40 @@ pub fn statistics_switch_labels(
     .collect())
 }
 
+/// La matrice d'un axe, ses lignes nommées pour l'écran : ce que le tableau
+/// écrit et ce que la fenêtre « Graphiques » dessine, la même.
+fn matrix_of(
+    conn: &radinus_core::database::Connection,
+    axis: radinus_core::statistics::Axis,
+    account_ids: &[i64],
+    year: i32,
+    switches: SwitchesInput,
+    language: Language,
+) -> Result<radinus_core::statistics::Matrix, String> {
+    let unclassified = radinus_core::i18n::about(language, "statistics-unclassified", axis.key());
+    let mut matrix = radinus_core::statistics::by_axis(
+        conn,
+        account_ids,
+        year,
+        switches.into(),
+        axis,
+        &unclassified,
+    )
+    .map_err(to_ipc_error)?;
+    // **Une vérification se nomme dans la langue en cours**, par sa clef —
+    // comme dans la liste des opérations et dans la fiche. Le libellé de la
+    // base n'est qu'un secours. Les six nomenclatures, elles, portent le nom
+    // que l'utilisateur leur a donné.
+    if !axis.has_unclassified_row() {
+        for row in &mut matrix.rows {
+            if let Some(label) = radinus_core::i18n::verification_label(language, row.id) {
+                row.label = label;
+            }
+        }
+    }
+    Ok(matrix)
+}
+
 /// La matrice d'une statistique, pour un axe, une année et des comptes.
 ///
 /// **Un seul chemin pour les six** (Fabrice, 26/07/2026) : l'axe est un
@@ -2773,17 +2807,7 @@ pub fn axis_statistics(
     let axis = statistics_axis(&axis)?;
     let conn = state.database()?;
     let language = ui_language();
-    let unclassified =
-        radinus_core::i18n::about(language, "statistics-unclassified", axis.key());
-    let matrix = radinus_core::statistics::by_axis(
-        &conn,
-        &account_ids,
-        year,
-        switches.into(),
-        axis,
-        &unclassified,
-    )
-    .map_err(to_ipc_error)?;
+    let matrix = matrix_of(&conn, axis, &account_ids, year, switches, language)?;
 
     Ok(MatrixDto {
         rows: matrix
@@ -2791,17 +2815,7 @@ pub fn axis_statistics(
             .iter()
             .map(|row| MatrixRowDto {
                 id: row.id,
-                // **Une vérification se nomme dans la langue en cours**, par
-                // sa clef — comme dans la liste des opérations et dans la
-                // fiche. Le libellé de la base n'est qu'un secours. Les six
-                // nomenclatures, elles, portent le nom que l'utilisateur leur
-                // a donné.
-                label: if axis.has_unclassified_row() {
-                    row.label.clone()
-                } else {
-                    radinus_core::i18n::verification_label(language, row.id)
-                        .unwrap_or_else(|| row.label.clone())
-                },
+                label: row.label.clone(),
                 months: (0..12)
                     .map(|m| cell(row.months[m], row.filled[m], language))
                     .collect(),
@@ -3543,6 +3557,227 @@ pub fn open_statistics<R: Runtime>(
         &app,
         &crate::windows::statistics_window(language, axis),
         Some(&format!("accounts={accounts}")),
+    )
+    .map_err(to_ipc_error)
+}
+
+// --- « Graphiques » (Fabrice, 25/12/2026) ---------------------------------
+//
+// Une fenêtre par statistique, une seule page et un seul dessinateur
+// (`statistics_charts`). **Le tableau commande** : il dit à ses graphiques
+// quels comptes, quelle année, quels interrupteurs, et le redit chaque fois
+// qu'il se recalcule. Les deux horloges de la fenêtre des graphiques
+// demandent donc au tableau de changer d'année, et ne la changent pas
+// elles-mêmes : il n'y a jamais deux années à la fois.
+
+/// Ce que la fenêtre « Graphiques » reçoit : tout est écrit et dessiné.
+#[derive(Serialize)]
+pub struct ChartsDto {
+    #[serde(flatten)]
+    pub view: radinus_core::statistics_charts::View,
+    /// « 3 comptes », comme sous le tableau.
+    pub accounts: String,
+}
+
+type Matrix = radinus_core::statistics::Matrix;
+
+/// La matrice, et — pour un axe dont les lignes mêlent dépenses et gains — les
+/// débits d'un côté, les crédits de l'autre, par les interrupteurs du tableau.
+fn matrix_and_sides(
+    conn: &radinus_core::database::Connection,
+    axis: radinus_core::statistics::Axis,
+    account_ids: &[i64],
+    year: i32,
+    switches: SwitchesInput,
+    language: Language,
+) -> Result<(Matrix, Option<(Matrix, Matrix)>), String> {
+    let matrix_with = |switches| matrix_of(conn, axis, account_ids, year, switches, language);
+    let parts = if radinus_core::statistics_charts::apart(axis) {
+        Some((
+            matrix_with(SwitchesInput { credits: false, ..switches })?,
+            matrix_with(SwitchesInput { debits: false, ..switches })?,
+        ))
+    } else {
+        None
+    };
+    Ok((matrix_with(switches)?, parts))
+}
+
+/// « 3 comptes », comme sous le tableau.
+fn accounts_line(language: Language, count: usize) -> String {
+    radinus_core::i18n::message_of(language, "statistics-accounts", &[], &[("count", count as i64)])
+}
+
+/// Ce que la fenêtre a choisi de regarder.
+#[derive(serde::Deserialize)]
+pub struct ChartsLook {
+    /// `spending` ou `earning`.
+    pub side: String,
+    /// L'élément suivi.
+    pub focus: Option<i64>,
+    /// « Sans projet » dans les dessins.
+    pub unclassified: bool,
+}
+
+#[tauri::command]
+pub fn statistics_charts(
+    state: State<'_, AppState>,
+    axis: String,
+    account_ids: Vec<i64>,
+    year: i32,
+    switches: SwitchesInput,
+    look: ChartsLook,
+) -> Result<ChartsDto, String> {
+    use radinus_core::statistics_charts::{Apart, Request, Side, view};
+    let axis = statistics_axis(&axis)?;
+    let ChartsLook { side, focus, unclassified } = look;
+    let side = Side::from_key(&side).ok_or_else(|| format!("Graphiques : « {side} » ?"))?;
+    let conn = state.database()?;
+    let language = ui_language();
+    let (matrix, parts) = matrix_and_sides(&conn, axis, &account_ids, year, switches, language)?;
+    let sides = parts.as_ref().map(|(debits, credits)| Apart { debits, credits });
+    let request = Request { axis, year, side, focus, unclassified };
+    Ok(ChartsDto {
+        view: view(&matrix, sides, &request, &month_names(language), language),
+        accounts: accounts_line(language, account_ids.len()),
+    })
+}
+
+/// Ce que la fenêtre « Vue en 3D » reçoit.
+#[derive(Serialize)]
+pub struct CubeDto {
+    #[serde(flatten)]
+    pub cube: radinus_core::statistics_cube::Cube,
+    pub accounts: String,
+}
+
+/// Ce qu'elle a choisi de regarder.
+#[derive(serde::Deserialize)]
+pub struct CubeLook {
+    /// `all`, `spending` ou `earning`.
+    pub shown: String,
+    pub unclassified: bool,
+}
+
+/// La matrice en relief (`statistics_cube`).
+#[tauri::command]
+pub fn statistics_cube(
+    state: State<'_, AppState>,
+    axis: String,
+    account_ids: Vec<i64>,
+    year: i32,
+    switches: SwitchesInput,
+    look: CubeLook,
+) -> Result<CubeDto, String> {
+    use radinus_core::statistics_charts::Apart;
+    use radinus_core::statistics_cube::{Request, Shown, cube};
+    let axis = statistics_axis(&axis)?;
+    let shown = Shown::from_key(&look.shown).ok_or_else(|| format!("Vue en 3D : « {} » ?", look.shown))?;
+    let conn = state.database()?;
+    let language = ui_language();
+    let (matrix, parts) = matrix_and_sides(&conn, axis, &account_ids, year, switches, language)?;
+    let sides = parts.as_ref().map(|(debits, credits)| Apart { debits, credits });
+    let request = Request { axis, year, shown, unclassified: look.unclassified };
+    Ok(CubeDto {
+        cube: cube(&matrix, sides, &request, &month_names(language), language),
+        accounts: accounts_line(language, account_ids.len()),
+    })
+}
+
+/// Les paramètres des graphiques, tels qu'ils voyagent dans l'adresse. Les
+/// cinq interrupteurs, dans leur ordre, un chiffre chacun.
+fn charts_query(account_ids: &[i64], year: i32, switches: &SwitchesInput) -> String {
+    let accounts = account_ids.iter().map(|id| id.to_string()).collect::<Vec<_>>().join(",");
+    let lit: String =
+        [switches.pointed, switches.committed, switches.planned, switches.debits, switches.credits]
+            .iter()
+            .map(|on| if *on { '1' } else { '0' })
+            .collect();
+    format!("accounts={accounts}&year={year}&switches={lit}")
+}
+
+/// Le bouton camembert.
+#[tauri::command]
+pub fn open_statistics_charts<R: Runtime>(
+    app: AppHandle<R>,
+    state: State<'_, AppState>,
+    axis: String,
+    account_ids: Vec<i64>,
+    year: i32,
+    switches: SwitchesInput,
+) -> Result<(), String> {
+    let window = crate::windows::charts_window(window_language(&state), statistics_axis(&axis)?);
+    let query = charts_query(&account_ids, year, &switches);
+    crate::windows::open(&app, &window, Some(&query)).map_err(to_ipc_error)
+}
+
+/// Le bouton cube.
+#[tauri::command]
+pub fn open_statistics_cube<R: Runtime>(
+    app: AppHandle<R>,
+    state: State<'_, AppState>,
+    axis: String,
+    account_ids: Vec<i64>,
+    year: i32,
+    switches: SwitchesInput,
+) -> Result<(), String> {
+    let window = crate::windows::cube_window(window_language(&state), statistics_axis(&axis)?);
+    let query = charts_query(&account_ids, year, &switches);
+    crate::windows::open(&app, &window, Some(&query)).map_err(to_ipc_error)
+}
+
+/// Dit ses nouveaux paramètres à une fenêtre, si elle est à l'écran.
+fn follow<R: Runtime>(
+    app: &AppHandle<R>,
+    spec: &crate::windows::WindowSpec,
+    query: String,
+) -> Result<(), String> {
+    if let Some(window) = app.get_webview_window(&spec.label)
+        && window.is_visible().unwrap_or(false)
+    {
+        window
+            .emit_to(
+                tauri::EventTarget::webview_window(&spec.label),
+                &crate::windows::reopen_event(spec),
+                query,
+            )
+            .map_err(to_ipc_error)?;
+    }
+    Ok(())
+}
+
+/// Le tableau vient de se recalculer : si ses graphiques ou son cube sont à l'écran, ils
+/// se redessinent. **Ni ouverte ni ramenée devant** — changer un interrupteur
+/// ne doit pas faire sauter une fenêtre au visage.
+#[tauri::command]
+pub fn follow_statistics_charts<R: Runtime>(
+    app: AppHandle<R>,
+    state: State<'_, AppState>,
+    axis: String,
+    account_ids: Vec<i64>,
+    year: i32,
+    switches: SwitchesInput,
+) -> Result<(), String> {
+    let (language, axis) = (window_language(&state), statistics_axis(&axis)?);
+    for spec in [crate::windows::charts_window(language, axis), crate::windows::cube_window(language, axis)] {
+        follow(&app, &spec, charts_query(&account_ids, year, &switches))?;
+    }
+    Ok(())
+}
+
+/// Une horloge de la fenêtre des graphiques : le tableau change d'année, et
+/// les graphiques le suivent.
+#[tauri::command]
+pub fn statistics_charts_year<R: Runtime>(
+    app: AppHandle<R>,
+    axis: String,
+    year: i32,
+) -> Result<(), String> {
+    let axis = statistics_axis(&axis)?;
+    app.emit_to(
+        tauri::EventTarget::webview_window(format!("statistics-{}", axis.key())),
+        &format!("statistics-year:{}", axis.key()),
+        year,
     )
     .map_err(to_ipc_error)
 }
@@ -4328,6 +4563,128 @@ pub fn open_balance_analysis<R: Runtime>(
 #[tauri::command]
 pub fn hide_this_window<R: Runtime>(window: tauri::WebviewWindow<R>) -> Result<(), String> {
     crate::windows::hide(&window).map_err(to_ipc_error)
+}
+
+// Les « Graphiques » de F40 (Fabrice, 25/12/2026) : la fenêtre des statistiques,
+// sur la zone tracée ou, sans zone, sur la période regardée. **L'analyse
+// commande**, comme le tableau d'une statistique : elle dit ses comptes et ses
+// deux dates, et les redit quand ils changent.
+
+#[derive(Serialize)]
+pub struct PeriodDrawingDto<T: Serialize> {
+    #[serde(flatten)]
+    pub period: radinus_core::statistics_period::Drawing<T>,
+    /// « 3 comptes ».
+    pub accounts: String,
+}
+
+#[tauri::command]
+pub fn period_charts(
+    state: State<'_, AppState>,
+    axis: String,
+    account_ids: Vec<i64>,
+    from: String,
+    to: String,
+    look: ChartsLook,
+) -> Result<PeriodDrawingDto<radinus_core::statistics_charts::View>, String> {
+    use radinus_core::statistics_period::{Asked, charts};
+    let ChartsLook { side, focus, unclassified } = look;
+    let side = radinus_core::statistics_charts::Side::from_key(&side)
+        .ok_or_else(|| format!("Graphiques : « {side} » ?"))?;
+    let asked = Asked {
+        axis: statistics_axis(&axis)?,
+        from: parse_day(&from)?,
+        to: parse_day(&to)?,
+        unclassified,
+    };
+    let conn = state.database()?;
+    let language = ui_language();
+    Ok(PeriodDrawingDto {
+        period: charts(&conn, &account_ids, &asked, side, focus, language).map_err(to_ipc_error)?,
+        accounts: accounts_line(language, account_ids.len()),
+    })
+}
+
+/// La vue en 3D des mêmes deux dates.
+#[tauri::command]
+pub fn period_cube(
+    state: State<'_, AppState>,
+    axis: String,
+    account_ids: Vec<i64>,
+    from: String,
+    to: String,
+    look: CubeLook,
+) -> Result<PeriodDrawingDto<radinus_core::statistics_cube::Cube>, String> {
+    use radinus_core::statistics_period::{Asked, cube};
+    let shown = radinus_core::statistics_cube::Shown::from_key(&look.shown)
+        .ok_or_else(|| format!("Vue en 3D : « {} » ?", look.shown))?;
+    let asked = Asked {
+        axis: statistics_axis(&axis)?,
+        from: parse_day(&from)?,
+        to: parse_day(&to)?,
+        unclassified: look.unclassified,
+    };
+    let conn = state.database()?;
+    let language = ui_language();
+    Ok(PeriodDrawingDto {
+        period: cube(&conn, &account_ids, &asked, shown, language).map_err(to_ipc_error)?,
+        accounts: accounts_line(language, account_ids.len()),
+    })
+}
+
+fn period_query(account_ids: &[i64], from: &str, to: &str) -> String {
+    let accounts = account_ids.iter().map(|id| id.to_string()).collect::<Vec<_>>().join(",");
+    format!("accounts={accounts}&from={from}&to={to}")
+}
+
+/// Le camembert de F40.
+#[tauri::command]
+pub fn open_period_charts<R: Runtime>(
+    app: AppHandle<R>,
+    state: State<'_, AppState>,
+    account_ids: Vec<i64>,
+    from: String,
+    to: String,
+) -> Result<(), String> {
+    let window = crate::windows::period_charts_window(window_language(&state));
+    crate::windows::open(&app, &window, Some(&period_query(&account_ids, &from, &to))).map_err(to_ipc_error)
+}
+
+/// Le cube de F40.
+#[tauri::command]
+pub fn open_period_cube<R: Runtime>(
+    app: AppHandle<R>,
+    state: State<'_, AppState>,
+    account_ids: Vec<i64>,
+    from: String,
+    to: String,
+) -> Result<(), String> {
+    let window = crate::windows::period_cube_window(window_language(&state));
+    crate::windows::open(&app, &window, Some(&period_query(&account_ids, &from, &to))).map_err(to_ipc_error)
+}
+
+/// Une autre zone, une autre période : ses graphiques et son cube la suivent, s'ils sont à
+/// l'écran. Ni ouverts ni ramenés devant.
+#[tauri::command]
+pub fn follow_period_charts<R: Runtime>(
+    app: AppHandle<R>,
+    state: State<'_, AppState>,
+    account_ids: Vec<i64>,
+    from: String,
+    to: String,
+) -> Result<(), String> {
+    let language = window_language(&state);
+    for spec in [crate::windows::period_charts_window(language), crate::windows::period_cube_window(language)] {
+        follow(&app, &spec, period_query(&account_ids, &from, &to))?;
+    }
+    Ok(())
+}
+
+/// Une horloge de ces graphiques : l'analyse décale sa période, et ils suivent.
+#[tauri::command]
+pub fn shift_balance_analysis<R: Runtime>(app: AppHandle<R>, by: i32) -> Result<(), String> {
+    app.emit_to(tauri::EventTarget::webview_window("balance-analysis"), "analysis-shift", by)
+        .map_err(to_ipc_error)
 }
 
 /// Quitte F40. Masquée, jamais détruite, comme toutes les fenêtres.

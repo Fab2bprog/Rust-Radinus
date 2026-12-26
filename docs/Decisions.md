@@ -3656,6 +3656,102 @@ it, on the lines they chose, in the quick classification (F05).
    No tint there: it means « not saved yet ». Selected
    sub-operations are left aside.
 
+## P-87 — « Graphiques » (25/12/2026)
+
+Asked by Fabrice: *« un troisième bouton, un icône en forme de camembert
+statistique… une fenêtre qui affiche plusieurs graphiques… je veux que ça soit
+beau, et qu'on puisse lire la valeur en promenant la souris dessus »*, and
+written once for the seven statistics, because he would ask for them next.
+
+1. **One page, one drawer, seven subjects.** `statistics_charts` receives a
+   `Matrix` and does not know what its rows are; `charts.html` carries the axis
+   in its address, like the table. Tried on the categories first, then given to
+   the six others the same day (*« tu peux appliquer aux autres
+   statistiques »*).
+2. **The same figures as the table, never a second count.** By category, budget
+   line and payee, a row whose year is negative is a spending, positive an
+   earning: a refund reduces its category,
+   a transfer between two chosen accounts cancels out. The two sides added up
+   are the Total of the Somme row.
+3. **Four drawings**: the ring, the full ranking, the twelve months stacked,
+   and the year with its running total. Spending and earnings never share a
+   ring: one switch chooses.
+4. **Eight colours, never a ninth.** The rest folds into a grey « Autres »; the
+   ranking names everyone. The eight, their order and their dark doubles were
+   checked by computation, neighbours staying apart for colour-blind eyes. The
+   verification keeps its own four.
+5. **Clicking an item follows it everywhere**: the others fade, and the months
+   show it alone, with its average over the months that hold something.
+6. **The table commands.** It sends its accounts, year and switches when the
+   charts open and each time it recomputes; the clocks of the charts ask the
+   table to change year. There are never two years at once. It never opens nor
+   raises the charts by itself.
+7. **Four statistics hold both on one row**: assignment, payment mode, project
+   and verification. « Virement » carries the salary and the rent, and its
+   total says neither. There, spending is the table with the Debits switch
+   alone, earnings with the Credits switch alone, as the dashboard counts. A
+   refund, or a transfer between two chosen accounts, therefore weighs on both
+   sides, where the categories cancel it; the difference is the same in all
+   seven.
+8. **« Sans projet » is left out of the project charts at first**, and one
+   switch brings it in: it holds nearly everything, and real projects would be
+   a thread. The figures at the top and the course of the year stay whole.
+   When there is nothing else to draw, it is drawn.
+9. **Left for later**: a PDF of the charts.
+
+## P-88 — The 3D view (25/12/2026)
+
+Asked by Fabrice: *« un graphique en 3D que l'on pourrait bouger avec la
+souris, comme une sorte de cube transparent… d'un côté les mois, de l'autre les
+lignes, et pour chaque valeur des barres rectangulaires qui montent ou
+descendent »*. A button of its own, under the pie. Tried on the categories,
+then given to the six others the same day (*« cela me satisfait, tu peux
+appliquer aux autres statistiques »*).
+
+1. **The core writes, the window only turns.** `statistics_cube` chooses the
+   rows, the colours, the graduations, and gives each amount written, with a
+   height between 0 and 1. `cube.ts` does the perspective and nothing else.
+2. **No library.** Boxes on a grid sort exactly from far to near, so a plain
+   canvas is enough: no WebGL, which some Linux web views lack.
+3. **Twelve rows, then « Autres ».** Earnings stand at the back, then spending
+   from the largest: the small ones in front hide nothing.
+4. **« Tout » shows the table as it is**, earnings green and rising, spending
+   in the colours of the ring and sinking. **One side alone always rises**, as
+   in « Graphiques »: hung under the floor, bars hide one another.
+5. **It turns all the way round but never upside down**; it dips a little
+   under the floor, to see what sinks. Names stay upright and move to the edge
+   nearest the eye.
+6. **The table commands**, as for the charts (P-87), and the rules of P-87
+   hold: debits and credits apart where a row carries both — « Tout » keeps the
+   net of the table —, and « Sans projet » left out at first.
+
+## P-89 — The charts of a period (25/12/2026)
+
+Asked by Fabrice for « Analyse Évolution du solde »: *« sur la période
+sélectionnée, avoir le bouton camembert pareil que dans les autres
+statistiques… peux-tu réemployer le même code ? »* The curve says when the
+balance moved; the drawings say why.
+
+1. **Same page, same drawer.** `charts.html?axis=period`, and
+   `statistics_charts::drawn` on any number of columns. Only the counting is
+   new: `statistics_period`.
+2. **A small list of subjects** at the top (his choice, against categories
+   alone): the seven of the statistics, opening on the categories.
+3. **The zone, or else the whole period**, so the button always works. The
+   analysis commands: another zone, another period, and the charts follow. Its
+   clocks shift the analysis, which clears the zone as its own clocks do.
+4. **The same operations as the zone, to the cent.** Every status; the date and
+   the account are the mother's, since she moves the balance; the daughters
+   give the subjects. « Différence » is therefore the « Variation » of F40.
+5. **The columns follow the length**: days up to a month, weeks up to six
+   months, months up to three years, then years. A longer period first tightens
+   on what has lived — « Toutes » runs from 1950 to 2550.
+6. **The 3D view too**, asked for right after: a cube button under the pie, the
+   same zone, the same list, the same counting (`statistics_period::cube`). The
+   cube keeps its width; its columns are as many as the period needs.
+7. **The average by day or week counts the days without spending**; by month it
+   keeps the rule of P-87.
+
 ---
 
 ## How to add to this file

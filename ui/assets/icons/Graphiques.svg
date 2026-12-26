@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#b9c0c6"/>
+      <stop offset=".6" stop-color="#6d757c"/><stop offset="1" stop-color="#2d3338"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5aa9e6"/><stop offset="1" stop-color="#1c5f9c"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6fd06a"/><stop offset="1" stop-color="#2a8a34"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd35c"/><stop offset="1" stop-color="#dd9612"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff8f6b"/><stop offset="1" stop-color="#cf4436"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/><stop offset="1" stop-color="#ffffff" stop-opacity=".04"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="57" fill="url(#ring)"/>
+  <circle cx="60" cy="60" r="49.5" fill="#ffffff"/>
+  <g stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round">
+    <path d="M60 60 L60 13 A47 47 0 0 1 96.9 89.1 Z" fill="url(#blue)"/>
+    <path d="M60 60 L96.9 89.1 A47 47 0 0 1 36.5 100.7 Z" fill="url(#gold)"/>
+    <path d="M60 60 L36.5 100.7 A47 47 0 0 1 15.3 45.5 Z" fill="url(#green)"/>
+    <path d="M60 60 L15.3 45.5 A47 47 0 0 1 60 13 Z" fill="url(#red)"/>
+  </g>
+  <path d="M60 13 A47 47 0 0 1 106.6 54 C86 66 34 66 13.4 54 A47 47 0 0 1 60 13 Z" fill="url(#shine)"/>
+</svg>

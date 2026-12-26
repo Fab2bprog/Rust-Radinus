@@ -312,6 +312,98 @@ pub(crate) fn axes(out: &mut String, frame: &Frame, values: &[i64], language: La
     }
 }
 
+// --- L'info-bulle d'une courbe -----------------------------------------------
+
+/// Une ligne de l'info-bulle : la pastille de sa courbe, et sa phrase déjà
+/// écrite. `y` place un point sur la courbe ; sans lui, la ligne ne fait que
+/// parler — un écart, une hausse de prix.
+pub(crate) struct HoverRow {
+    pub(crate) y: Option<f64>,
+    pub(crate) colour: &'static str,
+    pub(crate) text: String,
+}
+
+impl HoverRow {
+    /// Un point sur une courbe, et sa phrase.
+    pub(crate) fn on(y: f64, colour: &'static str, text: String) -> HoverRow {
+        HoverRow { y: Some(y), colour, text }
+    }
+
+    /// Une phrase sans point.
+    pub(crate) fn said(colour: &'static str, text: String) -> HoverRow {
+        HoverRow { y: None, colour, text }
+    }
+}
+
+/// « Solde réel : 1 200,00 € », avec l'espace que le français met devant les
+/// deux-points et que les autres langues n'y mettent pas.
+pub(crate) fn named(language: Language, key: &str, amount: i64) -> String {
+    let colon = crate::i18n::colon(language);
+    format!("{}{colon}{}", crate::i18n::text(language, key), money::format(amount, language))
+}
+
+/// Ce que l'info-bulle dit à cet endroit de l'axe horizontal.
+pub(crate) struct HoverPoint {
+    pub(crate) x: f64,
+    /// La date, ou ce que l'axe horizontal compte.
+    pub(crate) title: String,
+    pub(crate) rows: Vec<HoverRow>,
+}
+
+/// **Ce qu'on lit en promenant la souris sur une courbe** (Fabrice,
+/// 25/12/2026 : « la courbe n'est pas simple à lire »).
+///
+/// Le noyau écrit tout et le glisse dans le dessin, dans un `<metadata>` que
+/// ni l'écran ni le PDF ne montrent ; `chart-hover.ts` n'a plus qu'à chercher
+/// le point le plus proche du curseur. Les montants restent donc calculés et
+/// écrits ici, et nulle part ailleurs.
+pub(crate) fn hover(frame: &Frame, points: &[HoverPoint]) -> String {
+    hover_columns(frame, points, 0.0)
+}
+
+/// La même, pour des colonnes : `band` est la largeur de chacune, que la
+/// fenêtre éclaire au lieu d'y tirer un trait.
+pub(crate) fn hover_columns(frame: &Frame, points: &[HoverPoint], band: f64) -> String {
+    let tenth = |value: f64| (value * 10.0).round() / 10.0;
+    let points: Vec<serde_json::Value> = points
+        .iter()
+        .map(|point| {
+            let rows: Vec<serde_json::Value> = point
+                .rows
+                .iter()
+                .map(|row| serde_json::json!([row.y.map(tenth), row.colour, row.text]))
+                .collect();
+            serde_json::json!([tenth(point.x), point.title, rows])
+        })
+        .collect();
+    let all = serde_json::json!({ "top": frame.top, "bottom": frame.bottom, "band": band, "points": points });
+    format!("<metadata data-hover=\"\">{}</metadata>", escape(&all.to_string()))
+}
+
+/// Ce que l'info-bulle dit, point par point : (titre, phrases). Pour les
+/// tests de chaque outil.
+#[cfg(test)]
+pub(crate) fn hovered(svg: &str) -> Vec<(String, Vec<String>)> {
+    let (_, rest) = svg.split_once("<metadata data-hover=\"\">").expect("une info-bulle");
+    let json = rest.split_once("</metadata>").expect("fermée").0;
+    let json = json.replace("&quot;", "\"").replace("&#39;", "'").replace("&gt;", ">").replace("&amp;", "&");
+    let all: serde_json::Value = serde_json::from_str(&json).expect("lisible");
+    let word = |value: &serde_json::Value| value.as_str().unwrap().to_string();
+    let mut last = f64::MIN;
+    all["points"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|point| {
+            // De gauche à droite : la fenêtre lit les deux bouts de la liste.
+            let x = point[0].as_f64().unwrap();
+            assert!(x >= last, "les points ne sont pas rangés");
+            last = x;
+            (word(&point[1]), point[2].as_array().unwrap().iter().map(|row| word(&row[2])).collect())
+        })
+        .collect()
+}
+
 pub(crate) fn bounds_of(values: impl Iterator<Item = i64>) -> (i64, i64) {
     let (mut low, mut high) = (0_i64, 0_i64);
     for value in values {
@@ -404,9 +496,11 @@ pub fn bars(bars: &[Bar], language: Language) -> String {
 
 // --- La courbe --------------------------------------------------------------
 
-/// Un point de courbe : son étiquette d'axe, sa valeur, et sa bulle.
+/// Un point de courbe : son étiquette d'axe, sa date en tête de l'info-bulle,
+/// sa valeur, et le montant écrit.
 pub struct Point {
     pub label: String,
+    pub title: String,
     pub value: i64,
     pub written: String,
 }
@@ -420,7 +514,7 @@ pub struct Point {
 /// la première.
 pub fn line(
     points: &[Point],
-    colour: &str,
+    colour: &'static str,
     marks: &[(usize, String)],
     language: Language,
     name: &str,
@@ -517,18 +611,24 @@ pub fn line(
             out.push_str(&text(at, height - 12.0, 12.0, MUTED, anchor, "normal", &point.label));
         }
     }
-    // Les bulles : un point invisible par mois, assez large pour être visé.
-    let reach = ((frame.right - frame.left) / span).clamp(3.0, 14.0);
-    for (rank, point) in points.iter().enumerate() {
-        out.push_str(&format!(
-            "<circle cx=\"{:.1}\" cy=\"{:.1}\" r=\"{reach:.1}\" fill=\"transparent\">\
-             <title>{} — {}</title></circle>",
-            x(rank),
-            frame.y(point.value),
-            escape(&point.label),
-            escape(&point.written)
-        ));
-    }
+    // L'info-bulle : le montant, ce que marque un trait vertical, et la
+    // réserve à ne pas franchir.
+    let hovered: Vec<HoverPoint> = points
+        .iter()
+        .enumerate()
+        .map(|(rank, point)| {
+            let shade = if point.value < 0 { RED } else { colour };
+            let mut rows = vec![HoverRow::on(frame.y(point.value), shade, point.written.clone())];
+            rows.extend(
+                marks.iter().filter(|(at, _)| *at == rank).map(|(_, word)| HoverRow::said(GOLD, word.clone())),
+            );
+            if let Some((value, word)) = floor {
+                rows.push(HoverRow::said(RED, format!("{word} — {}", money::format(value, language))));
+            }
+            HoverPoint { x: x(rank), title: point.title.clone(), rows }
+        })
+        .collect();
+    out.push_str(&hover(&frame, &hovered));
     out.push_str("</svg>");
     out
 }

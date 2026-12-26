@@ -245,6 +245,10 @@ opened.
 | F | Name | Label | Page |
 |---|---|---|---|
 | F20–F24 | Statistiques, seven axes | `statistics-<axis>` | `statistics.html?axis=…` |
+| — | Graphiques, seven axes | `charts-<axis>` | `charts.html?axis=…` |
+| — | Graphiques of F40 | `charts-period` | `charts.html?axis=period` |
+| — | Vue en 3D of F40 | `cube-period` | `statistics-cube.html?axis=period` |
+| — | Vue en 3D, seven axes | `cube-<axis>` | `statistics-cube.html?axis=…` |
 | F19 | Tableau de bord | `dashboard` | `dashboard.html` |
 | F25 | Évolution du solde | `balance-curves` | `balance-curves.html` |
 | F39 | Bilan croisé | `crossed-balance` | `crossed-balance.html` |
@@ -262,6 +266,25 @@ interface, and it has no « Sans … » row — a value outside the list is coun
 under « À vérifier ». It did not take a number of its own: like the six, it is
 `statistics.html` with another axis. The detail under the matrix carries a
 « Vérification » column in all seven.
+
+**« Graphiques » draws the matrix** (25/12/2026, P-87), opened by the pie under
+the two clocks of the seven statistics. The core writes and draws everything (`radinus_core::statistics_charts`):
+four figures, the ring, the ranking, the months, the year. The window chooses
+the side and the item to follow, and `chart-hover.ts` reads the bubbles. The
+table sends its parameters each time it recomputes
+(`follow_statistics_charts`); the clocks of the charts turn the table's
+(`statistics-year:<axis>`).
+
+**The same pages, drawings and cube, serve « Analyse Évolution du solde »** (25/12/2026, P-89), on
+the traced zone or the whole period, with a list of subjects and the two dates
+above the figures. `radinus_core::statistics_period` counts, by day, week, month
+or year; F40 sends its dates (`follow_period_charts`), and the clocks shift it
+(`analysis-shift`).
+
+**« Vue en 3D » is the matrix in relief** (25/12/2026, P-88), opened by the
+cube under the pie in the seven statistics. `radinus_core::statistics_cube` gives rows, heights and phrases; `cube.ts`
+draws them on a canvas and knows nothing of money. It follows the table the way
+the charts do.
 
 **The detail tables show the payment reference** (20/10/2026, P-75): in the
 seven statistics, F39 and F40, a « Référence paiement » column follows the
@@ -355,7 +378,11 @@ three tiles (per day, month, year), the rises added up, the payback date, one
 row per person, then the chart — both curves from the day of the study, the
 saving between them, 1 to 10 years. A line not finished yet simply waits; an
 unreadable field is marked. No price is suggested. The core reads the fields,
-computes, writes and draws (`tobacco`). The study is kept in a JSON file; PDF
+computes, writes and draws (`tobacco`). Moving the mouse over the chart shows
+the date and the amounts (25/12/2026): the core writes them in the drawing
+(`loan_charts::hover`), `chart-hover.ts` finds the nearest point — one day
+apart over a year. Every curve of the Outils menu does the same: F41, F43,
+F44, F45, F50. The study is kept in a JSON file; PDF
 and Excel cover what is being looked at, the household or one person. The door
 asks before forgetting, as in P-69.
 

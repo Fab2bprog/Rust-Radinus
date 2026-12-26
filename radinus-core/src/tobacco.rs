@@ -24,7 +24,7 @@
 
 use crate::domain::NaiveDate;
 use crate::i18n::{self, Language};
-use crate::loan_charts::{self, axes, bounds_of, svg_open, text, ticks, Frame};
+use crate::loan_charts::{self, axes, bounds_of, svg_open, text, ticks, Frame, HoverPoint, HoverRow};
 use crate::money::{self, UNIT};
 use crate::printing::{self, Failure};
 use crate::sheets::{Sheet, SheetCell};
@@ -1130,6 +1130,42 @@ fn chart(study: &Study, scope: Scope, years: u32, aimed: bool, language: Languag
         let word = crate::savings_goal::short_month(day);
         out.push_str(&text(x(day), height - 12.0, 12.0, loan_charts::MUTED, anchor, "normal", &word));
     }
+
+    // L'info-bulle : un point par jour sur un an, tous les dix jours sur dix
+    // ans — un pixel et demi à l'écran —, et toujours le jour d'une hausse.
+    let end = years_after(study.start, years);
+    let mut days: Vec<NaiveDate> = (0..=DAYS_A_YEAR as u64 + 1)
+        .filter_map(|step| study.start.checked_add_days(Days::new(step * u64::from(years))))
+        .filter(|day| *day < end)
+        .chain(raised.iter().map(|(point, _)| point.date))
+        .chain([end])
+        .collect();
+    days.sort_unstable();
+    days.dedup();
+    let named = |key: &str, amount: i64| loan_charts::named(language, key, amount);
+    let hovered: Vec<HoverPoint> = days
+        .into_iter()
+        .map(|day| {
+            let today = study.spent(scope, Side::Today, day);
+            let mut rows =
+                vec![HoverRow::on(frame.y(today), loan_charts::NAVY, named("tobacco-legend-today", today))];
+            if aimed {
+                let goal = study.spent(scope, Side::Goal, day);
+                rows.push(HoverRow::on(frame.y(goal), loan_charts::GOLD, named("tobacco-legend-goal", goal)));
+                let (key, colour) = if goal > today {
+                    ("tobacco-extra-cost", loan_charts::ORANGE)
+                } else {
+                    ("tobacco-saving", loan_charts::GREEN)
+                };
+                rows.push(HoverRow::said(colour, named(key, (today - goal).abs())));
+            }
+            for (_, prices) in raised.iter().filter(|(point, _)| point.date == day) {
+                rows.push(HoverRow::said(loan_charts::RED, prices.join(", ")));
+            }
+            HoverPoint { x: x(day), title: written_day(day), rows }
+        })
+        .collect();
+    out.push_str(&loan_charts::hover(&frame, &hovered));
     out.push_str("</svg>");
     out
 }
@@ -2259,6 +2295,42 @@ mod tests {
         let found = spread(&fields, 0, 1, Language::French);
         assert_eq!(found, [Spread { line: 1, rise: raised("2027-03-01", "115,50") }]);
         assert!(spread(&fields, 0, 7, Language::French).is_empty());
+    }
+
+    /// L'info-bulle : au dernier jour, elle dit les montants de la phrase ; le
+    /// jour d'une hausse, elle dit aussi les prix.
+    #[test]
+    fn the_hover_reads_the_curves_day_by_day() {
+        let stop = LineFields {
+            goal: "stop".into(),
+            rises: vec![raised("2027-03-01", "12,50")],
+            ..typed("12", "20")
+        };
+        let read = |years: u32| {
+            let mut fields = asked(std::slice::from_ref(&stop));
+            fields.years = years;
+            let result = compute(&fields, None, day(2026, 12, 22), Language::French).unwrap();
+            loan_charts::hovered(&result.chart)
+        };
+        let points = read(1);
+        assert_eq!((points.len(), points[0].0.as_str()), (366, "22/12/2026"));
+        assert_eq!(points[1].1[0], format!("si je continue : {}", euros(1200)));
+        let year = euros(69 * 1200 + 296 * 1250);
+        let last = points.last().unwrap();
+        assert_eq!(last.0, "22/12/2027");
+        assert_eq!(
+            last.1,
+            [
+                format!("si je continue : {year}"),
+                format!("avec mon objectif : {}", euros(0)),
+                format!("Économie : {year}")
+            ]
+        );
+        let rise = points.iter().find(|(title, _)| title == "01/03/2027").unwrap();
+        assert_eq!(rise.1[3], format!("{} → {}", euros(1200), euros(1250)));
+        // Dix ans : autant de points à peine, et le jour de la hausse y est.
+        let ten = read(10);
+        assert!(ten.len() < 380 && ten.iter().any(|(title, _)| title == "01/03/2027"));
     }
 
     #[test]
