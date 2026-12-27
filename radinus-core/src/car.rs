@@ -1334,8 +1334,8 @@ pub fn choices(book: &Logbook, language: Language) -> Choices {
 }
 
 /// Une date comme ailleurs dans Radinus.
-pub fn date_text(day: NaiveDate) -> String {
-    day.format("%d/%m/%Y").to_string()
+pub fn date_text(day: NaiveDate, language: Language) -> String {
+    i18n::date_text(language, day)
 }
 
 /// « 85 000 km ».
@@ -1507,7 +1507,7 @@ fn life_line(life: &Life, language: Language) -> LifeLine {
         name: life.name.clone(),
         changes: life.changes.to_string(),
         amount: money::format(life.amount, language),
-        last: [Some(date_text(life.last_date)), km(life.last_km)].into_iter().flatten().collect::<Vec<_>>().join(" · "),
+        last: [Some(date_text(life.last_date, language)), km(life.last_km)].into_iter().flatten().collect::<Vec<_>>().join(" · "),
         life: km(life.life).unwrap_or_else(|| NONE.to_string()),
         next: km(life.next_km).unwrap_or_else(|| NONE.to_string()),
     }
@@ -1522,7 +1522,7 @@ fn deadline_line(deadline: &Deadline, language: Language) -> DeadlineLine {
         DeadlineKind::Insurance => text("car-deadline-insurance"),
         DeadlineKind::Part(name) | DeadlineKind::Tyres(name) => name.clone(),
     };
-    let date = deadline.date.map(date_text).unwrap_or_default();
+    let date = deadline.date.map(|day| date_text(day, language)).unwrap_or_default();
     let km = deadline.km.map(|km| km_text(km, language)).unwrap_or_default();
     let when = match (&deadline.what, deadline.date, deadline.km, deadline.reached) {
         (DeadlineKind::InspectionUnknown, ..) => text("car-when-inspection-unknown"),
@@ -1675,7 +1675,7 @@ pub fn write(book: &Logbook, today: NaiveDate, language: Language) -> Written {
         .iter()
         .filter_map(|entry| {
             entry.battery.map(|value| {
-                let when = [Some(date_text(entry.date)), entry.km.map(|km| km_text(km, language))]
+                let when = [Some(date_text(entry.date, language)), entry.km.map(|km| km_text(km, language))]
                     .into_iter()
                     .flatten()
                     .collect::<Vec<_>>()
@@ -1691,7 +1691,7 @@ pub fn write(book: &Logbook, today: NaiveDate, language: Language) -> Written {
         .rev()
         .map(|entry| Row {
             id: entry.id,
-            date: date_text(entry.date),
+            date: date_text(entry.date, language),
             km: entry.km.map(|km| appliance::decimal(f64::from(km), 0, language)).unwrap_or_default(),
             rubric: text(&format!("car-rubric-{}", entry.rubric.key())),
             rubric_key: entry.rubric.key().to_string(),
@@ -1860,7 +1860,7 @@ pub fn expenses(
             continue;
         };
         let spent = -amount;
-        let text = [date_text(date), label.trim().to_string(), payee.trim().to_string(), money::format(spent, language)]
+        let text = [date_text(date, language), label.trim().to_string(), payee.trim().to_string(), money::format(spent, language)]
             .into_iter()
             .filter(|part| !part.is_empty())
             .collect::<Vec<_>>()
@@ -2103,7 +2103,7 @@ pub fn from_file(text: &str) -> Result<Logbook, FileRefusal> {
 /// La fiche en quelques couples.
 fn car_pairs(car: &Car, language: Language) -> Vec<(String, String)> {
     let text = |key: &str| i18n::text(language, key);
-    let day = |date: Option<NaiveDate>| date.map(date_text).unwrap_or_else(|| NONE.to_string());
+    let day = |date: Option<NaiveDate>| date.map(|day| date_text(day, language)).unwrap_or_else(|| NONE.to_string());
     let mut pairs = vec![
         (text("car-field-plate"), if car.plate.is_empty() { NONE.to_string() } else { car.plate.clone() }),
         (text("car-field-make"), if car.make.is_empty() { NONE.to_string() } else { car.make.clone() }),
@@ -2164,7 +2164,7 @@ pub fn book(book: &Logbook, today: NaiveDate, language: Language) -> Vec<Sheet> 
     history.rows.push(history_header(language).into_iter().map(|name| SheetCell::text(name).with_bold(true)).collect());
     for entry in &book.entries {
         history.rows.push(vec![
-            SheetCell::text(date_text(entry.date)),
+            SheetCell::text(date_text(entry.date, language)),
             entry.km.map_or_else(SheetCell::empty, |km| SheetCell::number(f64::from(km))),
             SheetCell::text(text(&format!("car-rubric-{}", entry.rubric.key()))),
             SheetCell::text(detail(entry, language)),
@@ -2357,7 +2357,7 @@ pub fn pdf(book: &Logbook, today: NaiveDate, language: Language) -> std::result:
             .iter()
             .map(|entry| {
                 vec![
-                    date_text(entry.date),
+                    date_text(entry.date, language),
                     entry.km.map(|km| appliance::decimal(f64::from(km), 0, language)).unwrap_or_default(),
                     text(&format!("car-rubric-{}", entry.rubric.key())),
                     detail(entry, language),

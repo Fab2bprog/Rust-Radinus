@@ -10,6 +10,7 @@
 // Faux dès le premier Oui. Et elle ne détruit aucune opération bancaire — elle
 // leur retire leur chèque.
 
+import { shownDate } from "./dates";
 import "./shortcuts";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
@@ -53,14 +54,6 @@ function say(message: string, alert = false): void {
 
 /// Une date ISO écrite comme la fenêtre l'écrit : 01/08/2020. Vide reste vide —
 /// un carnet sans date de réception n'affiche rien, pas « 01/01/1970 ».
-function shownDate(iso: string): string {
-  if (!iso) {
-    return "";
-  }
-  const [year, month, day] = iso.split("-");
-  return `${day}/${month}/${year}`;
-}
-
 const table = new Table<Row>({
   container: element<HTMLDivElement>("rows"),
   columns: [

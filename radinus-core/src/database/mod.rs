@@ -125,11 +125,16 @@ impl From<rusqlite::Error> for OpenError {
 /// called for a new database — see that function's doc comment for why it's
 /// never called again on ordinary opens.
 pub fn create_new_database(path: &Path) -> Result<Connection, OpenError> {
+    create_new_database_in(path, crate::i18n::Language::French)
+}
+
+/// The same, its initial lists written in `language` (Fabrice, 27/12/2026).
+pub fn create_new_database_in(path: &Path, language: crate::i18n::Language) -> Result<Connection, OpenError> {
     let conn = open_or_create(path)?;
     // Une base neuve n'est pas encore verrouillée : régler ici ne risque rien.
     tune(&conn);
     schema::migrate(&conn)?;
-    seed::seed_initial_data(&conn)?;
+    seed::seed_initial_data_in(&conn, language)?;
     Ok(conn)
 }
 

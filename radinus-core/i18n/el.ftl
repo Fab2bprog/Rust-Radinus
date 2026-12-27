@@ -347,7 +347,7 @@ attachments-folder-warning =
 
 # ---------------------------------------------------------------------
 # Τραπεζικοί λογαριασμοί — F04, F06, F07, F08.
-# Τα τυπογραφικά λάθη της έκδοσης 1.9.3 («Bank Identifer Code», «Solde
+# Τα τυπογραφικά λάθη της έκδοσης 1.9.3 («Bank Identifier Code», «Solde
 # initial prevu», «Est Cloturé», το κενό πριν από την παρένθεση του IBAN)
 # διορθώνονται: απόφαση του Fabrice της 25/07/2026.
 # ---------------------------------------------------------------------
@@ -1756,7 +1756,7 @@ rib-field-establishment = Ίδρυμα
 rib-field-branch = Κατάστημα
 rib-field-number = Αριθμός λογαριασμού
 rib-field-key = Κλειδί RIB
-rib-field-bic = BIC (Bank Identifer Code)
+rib-field-bic = BIC (Bank Identifier Code)
 rib-field-iban = IBAN (International Bank Account Number )
 rib-conditions = Σημαντικοί όροι χρήσης που πρέπει υποχρεωτικά να τηρούνται σε περίπτωση εκτύπωσης
 rib-declaration = Ο υπογεγραμμένος χρήστης του λογισμικού δηλώνω υπεύθυνα:
@@ -1951,7 +1951,7 @@ account-statistics-none = Καμία συναλλαγή
 
 # Οι δεκατέσσερις γραμμές του Info() του. Το τυπογραφικό λάθος «pengagés» του
 # πρωτοτύπου διορθώνεται, με απόφαση του Fabrice της 02/08/2026 — όπως και το
-# «Bank Identifer Code» στην ίδια αυτή καρτέλα.
+# «Bank Identifier Code» στην ίδια αυτή καρτέλα.
 account-statistics =
     Συνολικός αριθμός συναλλαγών σε αυτόν τον λογαριασμό: { $count }
     { "" }
@@ -3680,3 +3680,100 @@ charts-period-no-earning = Κανένα έσοδο αυτή την περίοδ�
 window-period-charts-title = Γραφήματα — { menu-statistics-balance-analysis }
 cube-period-nothing = Τίποτα προς εμφάνιση για αυτή την περίοδο.
 window-period-cube-title = Προβολή 3D — { menu-statistics-balance-analysis }
+
+initial-category-1 = Τρόφιμα
+initial-category-2 = Ασφάλιση
+initial-category-3 = Μαστορέματα
+initial-category-4 = Δώρα
+initial-category-5 = Κομμωτήριο
+initial-category-6 = Σύνδεση στο διαδίκτυο
+initial-category-7 = Προσωπικά έξοδα
+initial-category-8 = Διάφορα
+initial-category-9 = Δωρεές
+initial-category-10 = Είδη οικιακής χρήσης
+initial-category-11 = Νερό
+initial-category-12 = Ρεύμα ή φυσικό αέριο
+initial-category-13 = Δάνεια
+initial-category-14 = Συντήρηση οχήματος
+initial-category-15 = Αποταμίευση
+initial-category-16 = Καύσιμα
+initial-category-17 = Δικαστικά έξοδα
+initial-category-18 = Τραπεζικά έξοδα
+initial-category-19 = Ταχυδρομικά έξοδα
+initial-category-20 = Φόροι
+initial-category-21 = Πληροφορική
+initial-category-22 = Τόκοι
+initial-category-23 = Κηπουρική
+initial-category-24 = Βιβλία και εφημερίδες
+initial-category-25 = Ενοικίαση οχήματος
+initial-category-26 = Κατοικία
+initial-category-27 = Ψυχαγωγία και θεάματα
+initial-category-28 = Έπιπλα
+initial-category-29 = Ασφάλιση υγείας
+initial-category-30 = Στάθμευση
+initial-category-31 = Διόδια
+initial-category-32 = Διατροφή τέκνων
+initial-category-33 = Σύνταξη αναπηρίας
+initial-category-34 = Σύνταξη γήρατος
+initial-category-35 = Εστιατόρια
+initial-category-36 = Έσοδα από ενοίκια
+initial-category-37 = Μισθός
+initial-category-38 = Υγεία
+initial-category-39 = Αθλητισμός
+initial-category-40 = Τηλέφωνο
+initial-category-41 = Χαρτόσημο
+initial-category-42 = Μεταφορές
+initial-category-43 = Διακοπές
+initial-category-44 = Κτηνίατρος
+initial-category-45 = Ρούχα
+initial-budget-line-1 = Καθημερινή ζωή
+initial-budget-line-2 = Ασφάλειες
+initial-budget-line-3 = Διάφορα
+initial-budget-line-4 = Οχήματα
+initial-budget-line-5 = Κατοικία
+initial-budget-line-6 = Οικονομικά
+initial-budget-line-7 = Φόροι
+initial-budget-line-8 = Ψυχαγωγία
+initial-budget-line-9 = Έσοδα
+initial-budget-line-10 = Υγεία
+initial-payment-mode-1 = Τραπεζική κάρτα
+initial-payment-mode-2 = Επιταγή
+initial-payment-mode-3 = Μετρητά
+initial-payment-mode-4 = Πάγια εντολή
+initial-payment-mode-5 = Κατάθεση
+initial-payment-mode-6 = Ανάληψη μετρητών
+initial-payment-mode-7 = Ειδοποίηση πληρωμής
+initial-payment-mode-8 = Μεταφορά
+initial-assignment-1 = Κύριος
+initial-assignment-2 = Κυρία
+initial-assignment-3 = Παιδιά
+initial-assignment-4 = Οικογένεια
+initial-assignment-5 = Σπίτι
+initial-assignment-6 = Αυτοκίνητο
+initial-assignment-7 = Ζώα
+cheque-status-1 = Δεν έχει χρησιμοποιηθεί ακόμη
+cheque-status-2 = Εκδόθηκε
+cheque-status-3 = Κατατέθηκε προς είσπραξη
+cheque-status-4 = Υπό είσπραξη
+cheque-status-5 = Πληρώθηκε / Συμψηφίστηκε
+cheque-status-6 = Απορρίφθηκε / Απλήρωτη
+cheque-status-7 = Ανακλήθηκε
+cheque-status-8 = Ακυρώθηκε / Καταστράφηκε
+cheque-status-9 = Παραγράφηκε
+cheque-status-10 = Χάθηκε / Κλάπηκε
+cheque-status-11 = Υπό αμφισβήτηση
+cheque-status-12 = Εκδόθηκε αντίγραφο
+cheque-status-13 = Επιστράφηκε
+cheque-status-14 = Άγνωστο
+cheque-status-15 = Άλλο
+account-type-1 = Τρεχούμενος λογαριασμός
+account-type-6 = Λογαριασμός ταμιευτηρίου
+account-type-10 = Προθεσμιακή κατάθεση
+account-type-11 = Άλλα
+
+date-format = %d/%m/%Y
+date-format-short = %d/%m
+preferences-leaf-dates = Μορφή ημερομηνίας
+preferences-field-dates = Ημερομηνίες:
+preferences-dates-language = Ανάλογα με τη γλώσσα
+preferences-dates-hint = Ισχύει για την οθόνη, τις αναφορές και τους εξαγόμενους πίνακες. Η βάση δεδομένων, τα αντίγραφα ασφαλείας και τα τραπεζικά αρχεία σας δεν αλλάζουν. Με 12/31/2026, οι εξαγόμενοι πίνακες γράφουν 2026-12-31, ώστε να μη συγχέονται ποτέ η ημέρα και ο μήνας. Τα πεδία όπου εισάγεται ημερομηνία ακολουθούν τον υπολογιστή σας.

@@ -14,6 +14,7 @@ import "./shortcuts";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { askYesNo } from "./dialog";
+import { shownDate } from "./dates";
 import { Table } from "./table";
 import { loadTexts, onLanguageChanged, t, tError } from "./texts";
 
@@ -50,18 +51,11 @@ const table = new Table<Row>({
   rowHeight: 22,
   columns: [
     { title: () => t("recurring-calendar-column-account"), cell: (row) => row.account, width: "1fr" },
-    // **Ici la date arrive déjà en ISO** — le contrôleur l'écrit en
-    // `%Y-%m-%d` — donc le tri était juste sans clef. Elle est écrite quand
-    // même : une colonne de date qui ne dit pas sur quoi elle se range oblige
-    // le prochain lecteur à aller vérifier, et le croisement
-    // `toute_colonne_de_date_dit_sur_quoi_elle_se_trie` la réclame.
-    //
-    // ⚠ En revanche cette colonne **affiche** l'ISO, « 2026-07-15 », là où
-    // tout le reste de Radinus montre « 15/07/2026 ». Signalé à Fabrice le
-    // 04/08/2026 ; il n'a rien demandé là-dessus, donc rien n'a bougé.
+    // La date arrive en ISO : elle se trie telle quelle, et se montre comme
+    // partout ailleurs (Fabrice, 27/12/2026).
     {
       title: () => t("recurring-calendar-column-date"),
-      cell: (row) => row.date,
+      cell: (row) => shownDate(row.date),
       key: (row) => row.date,
       width: "120px",
     },

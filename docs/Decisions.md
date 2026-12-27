@@ -3752,6 +3752,60 @@ balance moved; the drawings say why.
 7. **The average by day or week counts the days without spending**; by month it
    keeps the rule of P-87.
 
+## P-90 — The initial values in the language chosen (27/12/2026)
+
+Reported by Fabrice: in a new database, categories, assignments and payment
+modes were in French whatever the language chosen.
+
+1. **Written once, at the birth of the database**, in its language: 45
+   categories, 10 budget lines, 8 payment modes, 7 assignments, from the
+   `initial-*` messages. The ids do not change, and Radinus links by id.
+2. **They then belong to the user.** Changing the language later does not touch
+   them, nor does anything touch an existing database; a restored archive brings
+   its own names.
+3. **Shops and banks are left alone**, in every language (his ruling).
+4. **The closed lists are translated on display**, by their id, like the
+   operation statuses: account types and cheque statuses. The database keeps its
+   French words. Livret A, PEL and the other French products have no
+   translation.
+
+## P-91 — Dates in the habit of the language (27/12/2026)
+
+Fabrice accepted it with a warning: *« attention, ça me fait peur »*. Hence the
+limits.
+
+1. **Shown, never read back.** `i18n::date_text` writes a date for the screen,
+   the paper and exported tables. The database, the archives, OFX, QIF and the
+   whole export keep their fixed formats, and a crossing test forbids
+   `date_text` in the modules that write them.
+2. **The pattern lives in the language file**: `date-format` and
+   `date-format-short`, read by the core and by `dates.ts` alike.
+3. **French does not change by a sign.** English keeps day before month: the
+   American order would make 03/04 ambiguous.
+4. **Sorting was already safe**: every date column sorts on an ISO key, and a
+   test demands it.
+5. **The Excel import reads 27.12.2026**, four-figure year only, so that a table
+   exported in German can be imported again and no amount passes for a date.
+6. Date fields follow the operating system, not Radinus.
+
+## P-92 — A date format of one's own (27/12/2026)
+
+Asked by Fabrice after he wondered how an English speaker reads the dates: a
+Briton reads them as he does, an American does not. Radinus has one English.
+
+1. **A software setting**, `date_format` in the configuration, sheet « Format des
+   dates » under Affichage. « Selon la langue » is the default: nobody sees a
+   change without asking for it. It is not a comfort setting, and the comfort
+   reset leaves it alone, like the language.
+2. **It goes through P-91's one door**: `i18n::date_text`, and the two
+   `date-format` texts the windows receive.
+3. **The month never comes first in a file.** 04/03/2026 for the 3rd of April
+   would be read back as the 4th of March, silently. Exported tables then write
+   2026-04-03: `dateForFile` in the windows, `i18n::in_a_file` around the
+   workbooks of the tools, and a crossing test demands the latter.
+4. **Copying to the clipboard keeps what is on the screen.**
+5. The windows follow through the language event, as they do for the currency.
+
 ---
 
 ## How to add to this file

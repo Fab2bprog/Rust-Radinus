@@ -123,6 +123,7 @@ fn bootstrap_data_location() -> Startup {
     crate::windows::set_zoom_factor(config.zoom_factor());
     // L'apparence aussi (P-80) : la première fenêtre naît dans ses couleurs.
     crate::windows::set_appearance(config.appearance());
+    radinus_core::i18n::set_date_format(config.date_format());
 
     match config.language.as_deref() {
         None => Startup::NeedsLanguage { root, beside },
@@ -542,6 +543,8 @@ pub fn run() {
             commands::save_preferences_ofx,
             commands::preferences_appearance,
             commands::save_preferences_appearance,
+            commands::preferences_date_format,
+            commands::save_preferences_date_format,
             commands::preferences_duplicates,
             commands::save_preferences_duplicates,
             commands::preferences_history,

@@ -342,7 +342,7 @@ attachments-folder-warning =
 
 # ---------------------------------------------------------------------
 # Bankareikningar — F04, F06, F07, F08.
-# Innsláttarvillurnar í útgáfu 1.9.3 („Bank Identifer Code“, „Solde
+# Innsláttarvillurnar í útgáfu 1.9.3 („Bank Identifier Code“, „Solde
 # initial prevu“, „Est Cloturé“, bilið á undan sviganum við IBAN) hafa
 # verið leiðréttar: ákvörðun Fabrice 25/07/2026.
 # ---------------------------------------------------------------------
@@ -1742,7 +1742,7 @@ rib-field-establishment = Bankastofnun
 rib-field-branch = Útibú
 rib-field-number = Reikningsnúmer
 rib-field-key = RIB-eftirlitstala
-rib-field-bic = BIC (Bank Identifer Code)
+rib-field-bic = BIC (Bank Identifier Code)
 rib-field-iban = IBAN (International Bank Account Number )
 rib-conditions = Mikilvæg notkunarskilyrði sem skylt er að virða við prentun
 rib-declaration = Ég undirritaður, notandi hugbúnaðarins, lýsi því yfir á æru og samvisku:
@@ -1937,7 +1937,7 @@ account-statistics-none = Engin færsla
 
 # Línurnar fjórtán í Info() hans. Innsláttarvillan „pengagés“ í frumgerðinni
 # er leiðrétt, samkvæmt ákvörðun Fabrice frá 02/08/2026 — eins og „Bank
-# Identifer Code“ á þessu sama spjaldi.
+# Identifier Code“ á þessu sama spjaldi.
 account-statistics =
     Heildarfjöldi færslna á þessum reikningi: { $count }
     { "" }
@@ -3666,3 +3666,100 @@ charts-period-no-earning = Engar tekjur á þessu tímabili.
 window-period-charts-title = Línurit — { menu-statistics-balance-analysis }
 cube-period-nothing = Ekkert að sýna fyrir þetta tímabil.
 window-period-cube-title = Þrívíddarsýn — { menu-statistics-balance-analysis }
+
+initial-category-1 = Matvörur
+initial-category-2 = Trygging
+initial-category-3 = Heimilisviðgerðir
+initial-category-4 = Gjafir
+initial-category-5 = Hárgreiðsla
+initial-category-6 = Nettenging
+initial-category-7 = Persónuleg útgjöld
+initial-category-8 = Ýmislegt
+initial-category-9 = Framlög
+initial-category-10 = Heimilisvörur
+initial-category-11 = Vatn
+initial-category-12 = Rafmagn eða gas
+initial-category-13 = Lán
+initial-category-14 = Viðhald ökutækis
+initial-category-15 = Sparnaður
+initial-category-16 = Eldsneyti
+initial-category-17 = Málskostnaður
+initial-category-18 = Bankagjöld
+initial-category-19 = Póstburðargjöld
+initial-category-20 = Skattar
+initial-category-21 = Tölvubúnaður
+initial-category-22 = Vextir
+initial-category-23 = Garðyrkja
+initial-category-24 = Bækur og dagblöð
+initial-category-25 = Leiga ökutækis
+initial-category-26 = Húsnæði
+initial-category-27 = Tómstundir og skemmtanir
+initial-category-28 = Húsgögn
+initial-category-29 = Sjúkratrygging
+initial-category-30 = Bílastæði
+initial-category-31 = Vegtollar
+initial-category-32 = Meðlag
+initial-category-33 = Örorkulífeyrir
+initial-category-34 = Ellilífeyrir
+initial-category-35 = Veitingastaðir
+initial-category-36 = Leigutekjur
+initial-category-37 = Laun
+initial-category-38 = Heilsa
+initial-category-39 = Íþróttir
+initial-category-40 = Sími
+initial-category-41 = Stimpilgjald
+initial-category-42 = Samgöngur
+initial-category-43 = Frí
+initial-category-44 = Dýralæknir
+initial-category-45 = Fatnaður
+initial-budget-line-1 = Daglegt líf
+initial-budget-line-2 = Tryggingar
+initial-budget-line-3 = Ýmislegt
+initial-budget-line-4 = Ökutæki
+initial-budget-line-5 = Heimili
+initial-budget-line-6 = Fjármál
+initial-budget-line-7 = Skattar
+initial-budget-line-8 = Tómstundir
+initial-budget-line-9 = Tekjur
+initial-budget-line-10 = Heilsa
+initial-payment-mode-1 = Bankakort
+initial-payment-mode-2 = Ávísun
+initial-payment-mode-3 = Reiðufé
+initial-payment-mode-4 = Beingreiðsla
+initial-payment-mode-5 = Innborgun
+initial-payment-mode-6 = Úttekt reiðufjár
+initial-payment-mode-7 = Greiðsluseðill
+initial-payment-mode-8 = Millifærsla
+initial-assignment-1 = Herra
+initial-assignment-2 = Frú
+initial-assignment-3 = Börn
+initial-assignment-4 = Fjölskylda
+initial-assignment-5 = Hús
+initial-assignment-6 = Bíll
+initial-assignment-7 = Gæludýr
+cheque-status-1 = Ekki notuð enn
+cheque-status-2 = Gefin út
+cheque-status-3 = Lögð inn til innheimtu
+cheque-status-4 = Í innheimtu
+cheque-status-5 = Greidd / Jöfnuð
+cheque-status-6 = Hafnað / Ógreidd
+cheque-status-7 = Stöðvuð
+cheque-status-8 = Ógilt / Eyðilögð
+cheque-status-9 = Fyrnd
+cheque-status-10 = Týnd / Stolin
+cheque-status-11 = Í ágreiningi
+cheque-status-12 = Samrit gefið út
+cheque-status-13 = Skilað
+cheque-status-14 = Óþekkt
+cheque-status-15 = Annað
+account-type-1 = Veltureikningur
+account-type-6 = Sparireikningur
+account-type-10 = Bundin innstæða
+account-type-11 = Annað
+
+date-format = %d.%m.%Y
+date-format-short = %d.%m.
+preferences-leaf-dates = Snið dagsetninga
+preferences-field-dates = Dagsetningar:
+preferences-dates-language = Eftir tungumálinu
+preferences-dates-hint = Gildir um skjáinn, skýrslurnar og útfluttar töflur. Gagnagrunnurinn, öryggisafritin og bankaskrárnar breytast ekki. Með 12/31/2026 sýna útfluttar töflur 2026-12-31, svo að degi og mánuði sé aldrei ruglað saman. Reitir þar sem dagsetning er slegin inn fylgja tölvunni þinni.

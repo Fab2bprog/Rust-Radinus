@@ -25,6 +25,8 @@ pub struct AccountRow {
     pub label: String,
     pub bank: String,
     pub account_type: String,
+    /// Its id: the window shows the type in its own language.
+    pub account_type_id: i64,
     pub account_number: String,
     /// Pointed — « En Banque ».
     pub balance_bank: i64,
@@ -105,7 +107,7 @@ pub fn list(conn: &Connection) -> Result<Vec<AccountRow>> {
     let mut statement = conn.prepare(
         "SELECT c.IDCompte, c.Libelle, c.COBNumCompte, c.SoldeBanque, c.SoldeReel,
                 c.SoldeFinal, c.CompteCloture,
-                COALESCE(b.NomBanque, ''), COALESCE(t.Libelle, '')
+                COALESCE(b.NomBanque, ''), COALESCE(t.Libelle, ''), c.IDTypeCompte
          FROM Compte c
          LEFT JOIN Banques b ON b.IDBanques = c.IDBanques
          LEFT JOIN TypeCompte t ON t.IDTypeCompte = c.IDTypeCompte",
@@ -122,6 +124,7 @@ pub fn list(conn: &Connection) -> Result<Vec<AccountRow>> {
                 is_closed: row.get::<_, i64>(6)? != 0,
                 bank: row.get(7)?,
                 account_type: row.get(8)?,
+                account_type_id: row.get(9)?,
             })
         })?
         .collect::<Result<_>>()?;

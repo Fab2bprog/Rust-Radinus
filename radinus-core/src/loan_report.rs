@@ -217,8 +217,8 @@ pub fn rate_field(rate: i64, language: Language) -> String {
     money::format_plain(rate, language)
 }
 
-fn day(date: NaiveDate) -> String {
-    date.format("%d/%m/%Y").to_string()
+fn day(date: NaiveDate, language: Language) -> String {
+    i18n::date_text(language, date)
 }
 
 fn short_month(date: NaiveDate) -> String {
@@ -264,7 +264,7 @@ pub fn write(simulation: &Simulation, language: Language) -> Written {
         .iter()
         .map(|due| WrittenDue {
             number: due.number,
-            date: day(due.date),
+            date: day(due.date, language),
             date_value: due.date.format("%Y-%m-%d").to_string(),
             payment: written(due.payment),
             interest: written(due.interest),
@@ -688,7 +688,7 @@ fn write_analysis(simulation: &Simulation, analysis: &Analysis, language: Langua
         .map(|running| WrittenLoan {
             label: running.label.clone(),
             monthly: written(running.monthly),
-            end: day(running.end),
+            end: day(running.end, language),
         })
         .collect();
 
@@ -806,7 +806,7 @@ pub fn pdf(
                 Kind::Consumer => "loan-kind-consumer",
                 Kind::Mortgage => "loan-kind-mortgage",
             }),
-            i18n::message_of(language, "loan-report-made-on", &[("date", &day(simulation.today))], &[]),
+            i18n::message_of(language, "loan-report-made-on", &[("date", &day(simulation.today, language))], &[]),
         ),
     );
     let_text("avertissement", &label("loan-disclaimer"));
@@ -952,7 +952,7 @@ pub fn pdf(
         out.push_str(&format!(
             "  ({}, {}, {}, {}, {}, {}, {}),\n",
             q(&due.number.to_string()),
-            q(&if yearly { due.date.year().to_string() } else { day(due.date) }),
+            q(&if yearly { due.date.year().to_string() } else { day(due.date, language) }),
             q(&money::format(due.payment, language)),
             q(&money::format(due.interest, language)),
             q(&money::format(due.capital, language)),

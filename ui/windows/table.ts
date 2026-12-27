@@ -19,6 +19,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { copyText, oneCell, pureNumber } from "./clipboard";
+import { dateForFile } from "./dates";
 import {
   contextLine,
   money as exportMoney,
@@ -1812,7 +1813,9 @@ export class Table<Row> {
         // Une colonne d'argent sort en nombre, pour être sommable ; les
         // autres sortent le texte que l'on lit.
         const amount = column.money?.(row) ?? null;
-        return amount === null ? exportText(column.cell(row)) : exportMoney(amount);
+        return amount === null
+          ? exportText(dateForFile(column.cell(row), column.key?.(row)))
+          : exportMoney(amount);
       }),
     );
     const where = this.options.exportAs?.() ?? { name: "Radinus", detail: "" };

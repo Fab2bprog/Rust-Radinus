@@ -343,7 +343,7 @@ attachments-folder-warning =
 
 # ---------------------------------------------------------------------
 # Conti bancari — F04, F06, F07, F08.
-# I refusi della versione 1.9.3 («Bank Identifer Code», «Solde
+# I refusi della versione 1.9.3 («Bank Identifier Code», «Solde
 # initial prevu», «Est Cloturé», lo spazio prima della parentesi dell'IBAN)
 # sono corretti: decisione di Fabrice del 25/07/2026.
 # ---------------------------------------------------------------------
@@ -1747,7 +1747,7 @@ rib-field-establishment = Istituto
 rib-field-branch = Sportello
 rib-field-number = Numero conto
 rib-field-key = Chiave RIB
-rib-field-bic = BIC (Bank Identifer Code)
+rib-field-bic = BIC (Bank Identifier Code)
 rib-field-iban = IBAN (International Bank Account Number )
 rib-conditions = Importanti condizioni d'uso da rispettare obbligatoriamente in caso di stampa
 rib-declaration = Io sottoscritto, utente del software, dichiaro sul mio onore:
@@ -1941,7 +1941,7 @@ account-initial-balance-question =
 account-statistics-none = Nessuna transazione
 
 # Le quattordici righe del suo Info(). Il refuso «pengagés» dell'originale è
-# corretto, per decisione di Fabrice del 02/08/2026 — come «Bank Identifer
+# corretto, per decisione di Fabrice del 02/08/2026 — come «Bank Identifier
 # Code» su questa stessa scheda.
 account-statistics =
     Numero totale di transazioni in questo conto: { $count }
@@ -3666,3 +3666,100 @@ charts-period-no-earning = Nessuna entrata in questo periodo.
 window-period-charts-title = Grafici — { menu-statistics-balance-analysis }
 cube-period-nothing = Niente da mostrare per questo periodo.
 window-period-cube-title = Vista 3D — { menu-statistics-balance-analysis }
+
+initial-category-1 = Alimentari
+initial-category-2 = Assicurazione
+initial-category-3 = Fai da te
+initial-category-4 = Regali
+initial-category-5 = Parrucchiere
+initial-category-6 = Connessione internet
+initial-category-7 = Spese personali
+initial-category-8 = Varie
+initial-category-9 = Donazioni
+initial-category-10 = Prodotti per la casa
+initial-category-11 = Acqua
+initial-category-12 = Elettricità o gas
+initial-category-13 = Prestiti
+initial-category-14 = Manutenzione veicolo
+initial-category-15 = Risparmio
+initial-category-16 = Carburante
+initial-category-17 = Spese legali
+initial-category-18 = Spese bancarie
+initial-category-19 = Spese postali
+initial-category-20 = Imposte
+initial-category-21 = Informatica
+initial-category-22 = Interessi
+initial-category-23 = Giardinaggio
+initial-category-24 = Libri e giornali
+initial-category-25 = Noleggio veicolo
+initial-category-26 = Abitazione
+initial-category-27 = Tempo libero e spettacoli
+initial-category-28 = Mobili
+initial-category-29 = Assicurazione sanitaria
+initial-category-30 = Parcheggio
+initial-category-31 = Pedaggi
+initial-category-32 = Assegno di mantenimento
+initial-category-33 = Pensione di invalidità
+initial-category-34 = Pensione di vecchiaia
+initial-category-35 = Ristoranti
+initial-category-36 = Redditi da affitti
+initial-category-37 = Stipendio
+initial-category-38 = Salute
+initial-category-39 = Sport
+initial-category-40 = Telefono
+initial-category-41 = Marca da bollo
+initial-category-42 = Trasporti
+initial-category-43 = Vacanze
+initial-category-44 = Veterinario
+initial-category-45 = Abbigliamento
+initial-budget-line-1 = Vita quotidiana
+initial-budget-line-2 = Assicurazioni
+initial-budget-line-3 = Varie
+initial-budget-line-4 = Veicoli
+initial-budget-line-5 = Casa
+initial-budget-line-6 = Finanze
+initial-budget-line-7 = Tasse
+initial-budget-line-8 = Tempo libero
+initial-budget-line-9 = Entrate
+initial-budget-line-10 = Salute
+initial-payment-mode-1 = Carta bancaria
+initial-payment-mode-2 = Assegno
+initial-payment-mode-3 = Contanti
+initial-payment-mode-4 = Addebito diretto
+initial-payment-mode-5 = Versamento
+initial-payment-mode-6 = Prelievo di contanti
+initial-payment-mode-7 = Bollettino di pagamento
+initial-payment-mode-8 = Bonifico
+initial-assignment-1 = Signore
+initial-assignment-2 = Signora
+initial-assignment-3 = Figli
+initial-assignment-4 = Famiglia
+initial-assignment-5 = Casa
+initial-assignment-6 = Auto
+initial-assignment-7 = Animali
+cheque-status-1 = Non ancora utilizzato
+cheque-status-2 = Emesso
+cheque-status-3 = Presentato all'incasso
+cheque-status-4 = In corso d'incasso
+cheque-status-5 = Pagato / Compensato
+cheque-status-6 = Respinto / Insoluto
+cheque-status-7 = Bloccato
+cheque-status-8 = Annullato / Distrutto
+cheque-status-9 = Prescritto
+cheque-status-10 = Smarrito / Rubato
+cheque-status-11 = In contestazione
+cheque-status-12 = Duplicato emesso
+cheque-status-13 = Restituito
+cheque-status-14 = Sconosciuto
+cheque-status-15 = Altro
+account-type-1 = Conto corrente
+account-type-6 = Conto di risparmio
+account-type-10 = Conto deposito vincolato
+account-type-11 = Altro
+
+date-format = %d/%m/%Y
+date-format-short = %d/%m
+preferences-leaf-dates = Formato delle date
+preferences-field-dates = Date:
+preferences-dates-language = Secondo la lingua
+preferences-dates-hint = Si applica allo schermo, ai rapporti e alle tabelle esportate. Il database, i backup e i file bancari non cambiano. Con 12/31/2026, le tabelle esportate riportano 2026-12-31, per non confondere mai il giorno e il mese. I campi in cui si inserisce una data seguono il computer.

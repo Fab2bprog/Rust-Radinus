@@ -255,7 +255,7 @@ const UI_TEXTS = {
   "welcome-open-account": "Info : cliquez sur un compte pour ouvrir ses opérations.",
   "welcome-no-account": "Aucun compte bancaire pour l'instant.",
   // Phase 16 — les opérations périodiques.
-  "recurring-column-label": "LIBELLE",
+  "recurring-column-label": "LIBELLÉ",
   "recurring-none": "Aucune règle périodique enregistrée.",
   "recurring-help": "Choisissez une règle, puis le calendrier.",
   "recurring-title-calendar": "Proposer le calendrier des échéances",
@@ -264,24 +264,24 @@ const UI_TEXTS = {
   "recurring-group-identity": "Identification et compte bancaire concerné",
   "recurring-group-nomenclature": "Nomenclature",
   "recurring-group-amount": "Définition du montant de l'opération",
-  "recurring-group-period": "Définition de la periode",
+  "recurring-group-period": "Définition de la période",
   "recurring-group-ending": "Conditions de fin de la période",
   "recurring-group-produced": "Informations sur opérations déjà insérés ( pour consultation seulement )",
-  "recurring-field-id": "Identifiant de Operation",
+  "recurring-field-id": "Identifiant de l'opération",
   "recurring-field-account": "Compte cible",
-  "recurring-field-label": "Libelle",
-  "recurring-field-category": "Categorie",
-  "recurring-field-mode": "Mode de reglement",
+  "recurring-field-label": "Libellé",
+  "recurring-field-category": "Catégorie",
+  "recurring-field-mode": "Mode de règlement",
   "recurring-field-assignment": "Affectation",
   "recurring-field-payee": "Tiers / marchands",
   "recurring-field-project": "Projet",
   "recurring-field-direction": "Type Opération",
   "recurring-field-amount": "Montant",
   "recurring-field-next": "Date prochaine opération",
-  "recurring-field-every": "Puis tout les",
+  "recurring-field-every": "Puis tous les",
   "recurring-field-end-date": "Date fin",
   "recurring-field-repeat": "Nombre répétition",
-  "recurring-field-guid": "GUID Operation",
+  "recurring-field-guid": "GUID Opération",
   "recurring-field-produced-count": "Nombre d'opérations insérées",
   "recurring-field-produced-last": "Date dernière opération insérée",
   "recurring-field-produced-total": "Total montants générés",
@@ -301,9 +301,9 @@ const UI_TEXTS = {
   "recurring-calendar-column-date": "Date",
   "recurring-calendar-column-label": "Description",
   "recurring-calendar-column-amount": "Montant",
-  "recurring-calendar-column-category": "Categorie",
+  "recurring-calendar-column-category": "Catégorie",
   "recurring-calendar-column-assignment": "Affectation",
-  "recurring-calendar-column-mode": "Mode Reglement",
+  "recurring-calendar-column-mode": "Mode Règlement",
   "recurring-calendar-column-payee": "Tiers",
   "recurring-calendar-column-project": "Projets",
   "recurring-title-insert": "Insérer les échéances retenues dans les comptes",
@@ -345,11 +345,11 @@ const UI_TEXTS = {
   "structured-no-file": "Désignez d'abord le fichier JSON ou XML à importer.",
   "structured-no-list": "Ce fichier ne contient aucune liste d'éléments à importer.",
   "structured-empty": "La liste choisie ne contient aucune ligne.",
-  "excel-pick": "Designer le fichier Excel",
+  "excel-pick": "Désigner le fichier Excel",
   "excel-sheet": "Feuille du classeur :",
-  "excel-group-header": "2 - Définir : Coordonnées cellules pour ligne d'entête",
+  "excel-group-header": "2 - Définir : Coordonnées cellules pour ligne d'en-tête",
   "excel-header-row": "Numéro 1ere ligne ou est situé le nom des colonnes",
-  "excel-first-column": "Colonne début entête ( colonne la plus à gauche ) :",
+  "excel-first-column": "Colonne début en-tête ( colonne la plus à gauche ) :",
   "excel-column-count": "Nombres de colonnes du tableau",
   "excel-group-rows": "3 - Définir : Numéro lignes de début et fin",
   "excel-first-data-row": "Première ligne contenant des données",
@@ -372,9 +372,9 @@ const UI_TEXTS = {
   "excel-empty-capture": "La zone que vous avez déclarée n'attrape aucune ligne.",
   "excel-title-next": "Passer à l'étape suivante",
   "excel-tab-links": "Liens entre champs",
-  "excel-tab-settings": "Parametres d'importation",
-  "excel-column-excel": "Entete_Excel",
-  "structured-column-file": "Entete_Fichier",
+  "excel-tab-settings": "Paramètres d'importation",
+  "excel-column-excel": "En-tête_Excel",
+  "structured-column-file": "En-tête_Fichier",
   "structured-column-item": "Élément",
   "structured-nothing-refused": "Tous les éléments de votre fichier sont entrés : aucun refus.",
   "structured-links-help": "En face de chaque colonne de votre fichier, dites quelle rubrique elle alimente.",
@@ -401,13 +401,13 @@ const UI_TEXTS = {
   "transfer-group-amount": "Montant de la somme à transférer",
   "transfer-field-source": "Compte source",
   "transfer-field-target": "Compte destination",
-  "transfer-field-label": "Libelle",
+  "transfer-field-label": "Libellé",
   "transfer-field-reference": "Référence paiement",
   "transfer-field-date": "Date",
-  "transfer-field-status": "Statut Operation",
+  "transfer-field-status": "Statut Opération",
   "transfer-field-clearing": "Date pointage",
-  "transfer-field-category": "Categorie",
-  "transfer-field-mode": "Mode de reglement",
+  "transfer-field-category": "Catégorie",
+  "transfer-field-mode": "Mode de règlement",
   "transfer-field-assignment": "Affectation",
   "transfer-field-payee": "Tiers / marchands",
   "transfer-field-project": "Projet",
@@ -415,7 +415,7 @@ const UI_TEXTS = {
   "transfer-help": "Choisissez les deux comptes : leurs soldes s'affichent ici.",
   "transfer-title-validate": "Effectuer le virement",
   "window-transfer-title": "Transférer un montant entre deux comptes",
-  "budget-column-line": "Poste budgetaire",
+  "budget-column-line": "Poste budgétaire",
   "budget-planned": "Prévu",
   "budget-actual": "Réalisé",
   "budget-sum": "Somme",
@@ -459,9 +459,9 @@ const UI_TEXTS = {
   "operation-template-field-direction": "Type Opération",
   "operation-template-field-amount": "Montant",
   "operation-template-group-status": "Statut de l'opération par défaut dans ce modèle",
-  "operation-template-field-status": "Statut Operation",
+  "operation-template-field-status": "Statut Opération",
   "operation-template-group-classification": "Informations du modèle pour classement calcul des statistiques",
-  "operation-template-field-category": "Categorie",
+  "operation-template-field-category": "Catégorie",
   "operation-template-field-assignment": "Affectation",
   "operation-template-field-mode": "Mode",
   "operation-template-field-payee": "Tiers",
@@ -472,11 +472,11 @@ const UI_TEXTS = {
   "operation-template-applied": "Modèle appliqué. Validez la fiche pour l'enregistrer.",
   "operation-template-saved-as": "Opération enregistrée comme modèle.",
   "operation-template-needs-label": "Donnez un nom à l'opération avant d'en faire un modèle.",
-  "window-operation-templates-title": "Liste des modeles d'operations",
-  "window-operation-template-title": "Fiche Modele Operation",
-  "chequebooks-column-reference": "LIBELLE",
+  "window-operation-templates-title": "Liste des modèles d'opérations",
+  "window-operation-template-title": "Fiche Modèle Opération",
+  "chequebooks-column-reference": "LIBELLÉ",
   "chequebooks-column-date": "Date",
-  "chequebooks-column-account": "NomCompte",
+  "chequebooks-column-account": "Nom compte",
   "chequebooks-column-account-number": "Num Compte",
   "chequebooks-column-comments": "Commentaires",
   "chequebooks-none": "Aucun chéquier n'est enregistré.",
@@ -549,17 +549,17 @@ const UI_TEXTS = {
   "cheques-select-question": "Choisissez le chèque à associer à l'opération",
   "operation-check-save-first": "Enregistrez d'abord l'opération : un chèque s'associe à une opération qui existe.",
   "operation-check-none": "Cette opération ne porte aucun chèque.",
-  "window-chequebooks-title": "Liste des chequiers",
-  "window-chequebook-title": "Parametres chequier",
+  "window-chequebooks-title": "Liste des chéquiers",
+  "window-chequebook-title": "Paramètres chéquier",
   "window-cheques-title": "Composition du chéquier : liste des chèques.",
   "window-cheque-title": "Fiche chèques",
   "window-cheque-operations-title": "Liste des opérations.",
   "ui-multiselect-help": "Info : Utilisez Clic Souris + touche [CTRL] sur le tableau",
   "ui-no-match": "Aucun libellé ne correspond au filtre.",
   "ui-filter-placeholder": "Filtrer les libellés…",
-  "ui-column-label": "LIBELLE",
+  "ui-column-label": "LIBELLÉ",
   "ui-identifier": "Identifiant",
-  "ui-field-label": "Libelle",
+  "ui-field-label": "Libellé",
   "ui-field-budget-line": "Poste budgétaire",
   "ui-deletion-abandoned": "Suppression abandonnée : rien n'a été modifié.",
   "ui-title-filter": "Filtrer",
@@ -674,7 +674,7 @@ const UI_TEXTS = {
   "ui-unknown-nomenclature": "Nomenclature inconnue :",
   "ui-thousands-separator": "\u202f",
   "ui-decimal-separator": ",",
-  "nomenclature-identifier": "Identifiant de Categorie",
+  "nomenclature-identifier": "Identifiant de Catégorie",
   "nomenclature-none": "Aucune catégorie.",
   "nomenclature-nothing-to-show": "Aucune catégorie à afficher.",
   "nomenclature-gone": "Cette catégorie n'existe plus.",
@@ -689,7 +689,7 @@ const UI_TEXTS = {
   "accounts-updated": "Compte modifié.",
   "accounts-multiselect-help": "Info : Utilisez Clic Souris + touche [CTRL] sur le tableau pour sélectionner plusieurs comptes",
   "accounts-select-question": "Sur quels comptes bancaires doit-on baser les statistiques ?",
-  "accounts-column-label": "LIBELLE",
+  "accounts-column-label": "LIBELLÉ",
   "accounts-column-bank": "Banque",
   "accounts-column-type": "Type compte",
   "accounts-column-number": "Num Compte",
@@ -724,7 +724,7 @@ const UI_TEXTS = {
   "accounts-choose-question": "Sur quel compte voulez-vous travailler ?",
   "ui-title-select": "Choisir la sélection",
   "operations-none": "Aucune opération sur cette période.",
-  "operations-from": "Date debut",
+  "operations-from": "Date début",
   "operations-to": "Date fin",
   "operations-column-date": "Date",
   "operations-column-clearing-date": "Date Pointage",
@@ -736,15 +736,15 @@ const UI_TEXTS = {
   "preferences-leaf-verification": "Vérification",
   "preferences-field-verification": "Opérations importées :",
   "preferences-saved": "Préférences enregistrées.",
-  "operations-column-label": "Libelle",
-  "operations-column-category": "Categorie",
+  "operations-column-label": "Libellé",
+  "operations-column-category": "Catégorie",
   "operations-column-assignment": "Affectation",
-  "operations-column-payment-mode": "ModeOp",
+  "operations-column-payment-mode": "Mode opération",
   "operations-column-payee": "Tiers",
   "operations-column-project": "Projets",
   "operations-column-month": "Mois",
-  "operations-column-debit": "Debit",
-  "operations-column-credit": "Credit",
+  "operations-column-debit": "Débit",
+  "operations-column-credit": "Crédit",
   "operations-column-balance": "Solde",
   "operations-column-comments": "Commentaires",
   "operations-column-attachments": "Pièces Jointes",
@@ -763,18 +763,18 @@ const UI_TEXTS = {
   "rib-group-bank": "Banque",
   "rib-group-holder": "Titulaire du compte",
   "rib-group-details": "Coordonnées bancaires",
-  "rib-conditions": "Important conditions d'utilisations a respecter obligatoirement en cas d'impression",
+  "rib-conditions": "Important conditions d'utilisation à respecter obligatoirement en cas d'impression",
   "rib-field-bank": "Nom banque",
   "rib-field-domiciliation": "Domiciliation",
   "rib-field-holder": "Nom du titulaire",
   "rib-field-address": "Adresse",
-  "rib-field-establishment": "Etablissement",
+  "rib-field-establishment": "Établissement",
   "rib-field-branch": "Guichet",
   "rib-field-number": "Numéro compte",
   "rib-field-key": "Clé RIB",
-  "rib-field-bic": "BIC (Bank Identifer Code)",
-  "rib-field-iban": "IBAN (International Bank Account Number )",
-  "rib-declaration": "Je soussigné l'utilisateur du logiciel declare sur l'honneur :",
+  "rib-field-bic": "BIC (Bank Identifier Code)",
+  "rib-field-iban": "IBAN (International Bank Account Number)",
+  "rib-declaration": "Je soussigné l'utilisateur du logiciel déclare sur l'honneur :",
   "rib-declaration-first": "- Confirme avoir vérifié auprès de ma banque\u2026",
   "rib-declaration-second": "- Être le titulaire du compte\u2026",
   "rib-declaration-required": "Cochez la déclaration sur l'honneur pour pouvoir imprimer.",
@@ -911,10 +911,10 @@ const UI_TEXTS = {
   "operations-group-total": "Total",
   "operations-recurring-from":
     "Créer une opération périodique à partir de cette opération",
-  "statistics-axis-column": "NomCategorie",
+  "statistics-axis-column": "Nom catégorie",
   "statistics-unclassified": "Sans catégorie",
   "statistics-total": "Total",
-  "crossed-balance-column": "Categorie",
+  "crossed-balance-column": "Catégorie",
   "crossed-balance-window-name": "Bilan croisé",
   "crossed-balance-no-data": "Aucune opération sur ce mois pour les comptes choisis.",
   "crossed-balance-month-choose": "Choisir le mois",
@@ -933,8 +933,8 @@ const UI_TEXTS = {
   "statistics-year-choose": "Choisir l'année",
   "statistics-year-previous": "Année précédente",
   "statistics-column-date": "Date",
-  "statistics-column-clearing-date": "DatePointage",
-  "statistics-column-label": "Libelle",
+  "statistics-column-clearing-date": "Date pointage",
+  "statistics-column-label": "Libellé",
   "statistics-column-amount": "Montant",
   "statistics-column-comments": "Commentaires",
   "ui-legend-budget-lines": "Postes budgétaires",
@@ -951,11 +951,11 @@ const UI_TEXTS = {
   "dashboard-debits": "Somme opérations débités",
   "dashboard-credits": "Somme opérations crédités",
   "dashboard-balance": "Balance",
-  "dashboard-unclassified": "Sans poste budgetaire",
+  "dashboard-unclassified": "Sans poste budgétaire",
   "dashboard-nothing": "Aucune opération sur cette période.",
   "dashboard-no-account": "Aucun compte n'a été choisi : le tableau de bord ne porte sur rien.",
   "dashboard-enlarge": "Ouvrir en grand",
-  "curve-heading": "Evolution du solde par jour",
+  "curve-heading": "Évolution du solde par jour",
   "analysis-heading": "Analyse de l'évolution du solde",
   "analysis-hint": "Tracez une zone sur le graphique, bouton de la souris enfoncé, pour voir les opérations de cette période.",
   "analysis-zone": "Zone :",
@@ -1184,6 +1184,12 @@ const UI_TEXTS = {
   "cube-hint": "Glissez pour tourner le cube, molette pour zoomer, double-clic pour revenir au départ. Survolez une barre pour lire son montant, cliquez pour suivre sa ligne.",
   "charts-period-title": "Le fil de la période",
   "charts-subject": "Voir par",
+  "date-format": "%d/%m/%Y",
+  "date-format-short": "%d/%m",
+  "preferences-leaf-dates": "Format des dates",
+  "preferences-field-dates": "Dates :",
+  "preferences-dates-language": "Selon la langue",
+  "preferences-dates-hint": "S'applique à l'écran, aux rapports et aux tableaux exportés. Votre base, vos sauvegardes et vos fichiers bancaires ne changent pas. Avec 12/31/2026, les tableaux exportés écrivent 2026-12-31, pour ne jamais confondre le jour et le mois. Les champs où l'on saisit une date suivent votre ordinateur.",
   "window-appliance-title": "Consommation d'un appareil électrique",
   "appliance-device-title": "L'appareil",
   "appliance-on-title": "Allumé",
@@ -1822,26 +1828,26 @@ const UI_TEXTS = {
   "export-all-years-ods": "Exporter toutes les années vers LibreOffice Calc",
   "export-no-year": "Aucune année ne porte d'opération : il n'y a rien à exporter.",
   "export-nothing": "Il n'y a rien à exporter.",
-  "statistics-window-name": "Statistiques par categorie",
-  "statistics-detail-name": "Detail des statistiques",
+  "statistics-window-name": "Statistiques par catégorie",
+  "statistics-detail-name": "Détail des statistiques",
   // F17/F18 — l'importation d'un relevé bancaire, déclinée comme le vrai
   // dictionnaire la décline.
   "statement-menu-filter": "Filtre",
   "statement-filter-all": "Toutes les lignes",
-  "statement-filter-pending": "A intégrer",
+  "statement-filter-pending": "À intégrer",
   "statement-filter-known": "Déjà intégrées",
   "statement-column-id": "ID",
   "statement-column-reconciled": "Rapproché",
   "statement-column-fitid": "FITID",
   "statement-column-date": "Date",
-  "statement-column-label": "Libelle",
+  "statement-column-label": "Libellé",
   "statement-column-reference": "Référence paiement",
   "operations-column-reference": "Référence paiement",
-  "statement-column-debit": "Debit",
-  "statement-column-credit": "Credit",
+  "statement-column-debit": "Débit",
+  "statement-column-credit": "Crédit",
   "statement-account": "Compte",
   "statement-file": "Fichier",
-  "statement-difference": "Ecart",
+  "statement-difference": "Écart",
   "statement-none": "Aucun relevé n'est ouvert : cliquez sur le dossier jaune pour choisir un fichier (OFX, CSV, QIF).",
   "statement-empty": "Ce relevé ne contient aucune opération.",
   "statement-no-match": "Aucune ligne ne correspond au filtre.",
@@ -1852,42 +1858,42 @@ const UI_TEXTS = {
   "statement-title-info": "Informations sur le fichier ouvert",
   "statement-title-integrate": "Intégrer la sélection dans le compte",
   "statement-title-validate": "Intégrer cette opération dans le compte",
-  "statement-duplicate": "Attention doublon : cette transaction semble deja avoir été intégrée à la base (Financial Institution Transaction ID existe)",
+  "statement-duplicate": "Attention doublon : cette transaction semble déjà avoir été intégrée à la base (Financial Institution Transaction ID existe)",
   "statement-no-fitid": "Attention : ce fichier ne donne aucun identifiant (FITID) pour cette ligne. Un doublon ne pourra pas être détecté.",
   "statement-group-identification": "Identification de l'opération",
   "statement-group-amount": "Montant de l'opération",
   "statement-group-classification": "Classement de l'opération pour calcul des statistiques",
   "statement-group-status": "Statut de l'opération",
   "statement-field-date": "Date",
-  "statement-field-label": "Libelle",
+  "statement-field-label": "Libellé",
   "statement-field-reference": "Référence paiement",
   "statement-field-type": "Type Opération",
   "statement-field-amount": "Montant",
-  "statement-field-mode": "Mode Operation",
-  "statement-field-category": "Categorie",
+  "statement-field-mode": "Mode Opération",
+  "statement-field-category": "Catégorie",
   "statement-field-assignment": "Affectation",
   "statement-field-payee": "Tiers",
   "statement-field-project": "Projet",
   "statement-field-status": "Statut",
   "statement-field-clearing": "Date pointage",
-  "statement-already-reconciled": "Vous avez deja rapproché cette transaction : elle est deja intégré dans l'historique des transactions de votre compte",
+  "statement-already-reconciled": "Vous avez déjà rapproché cette transaction : elle est déjà intégrée dans l'historique des transactions de votre compte",
   "statement-mass-question": "Êtes vous certain de vouloir intégrer dans votre compte simultanément plusieurs opérations ?",
   "statement-yes": "Oui",
   "statement-no": "Non",
   "statement-cancel": "Annuler",
   // La fenêtre de découpage d'un relevé CSV.
-  "csv-preview-title": "Apercu du fichier :",
-  "csv-settings-title": "Parametres de découpage du fichier en vue de l'extraction des données :",
-  "csv-extraction-title": "Visualisation de l'extraction des données selon les parametres de découpage  ( verifier la coherence des données ) :",
+  "csv-preview-title": "Aperçu du fichier :",
+  "csv-settings-title": "Paramètres de découpage du fichier en vue de l'extraction des données :",
+  "csv-extraction-title": "Visualisation de l'extraction des données selon les paramètres de découpage  ( vérifier la cohérence des données ) :",
   "csv-column-line": "N° ligne",
   "csv-column-content": "Contenu",
-  "csv-header-lines": "Nombre de lignes de l'entete du fichier à ignorer",
-  "csv-separator": "Les données (colonnes) sont séparées par le caractere :",
+  "csv-header-lines": "Nombre de lignes de l'en-tête du fichier à ignorer",
+  "csv-separator": "Les données (colonnes) sont séparées par le caractère :",
   "csv-date-at": "Position champ date",
   "csv-label-at": "Position champ libellé",
-  "csv-debit-at": "Position champ montant debit",
-  "csv-credit-at": "Position champ montant credit",
-  "csv-test": "Tester les parametres",
+  "csv-debit-at": "Position champ montant débit",
+  "csv-credit-at": "Position champ montant crédit",
+  "csv-test": "Tester les paramètres",
   "csv-separator-semicolon": "Point-virgule   ;",
   "csv-separator-comma": "Virgule   ,",
   "csv-separator-tab": "Tabulation",
@@ -1895,7 +1901,7 @@ const UI_TEXTS = {
   "csv-separator-space": "Espace",
   "csv-help": "Réglez, testez, regardez : seules les lignes portant une date et un montant lisibles seront importées.",
   "csv-none": "Le fichier est vide.",
-  "csv-not-tested": "Cliquez sur « Tester les parametres » pour voir ce que le découpage donne.",
+  "csv-not-tested": "Cliquez sur « Tester les paramètres » pour voir ce que le découpage donne.",
   "csv-title-validate": "Basculer les lignes valides vers l'importation",
 
   // F05 — la classification rapide. **Déclinée ici exactement comme le vrai
@@ -1906,11 +1912,11 @@ const UI_TEXTS = {
   // vraie fenêtre échoue — c'est ce qui nous a coûté les cinq interrupteurs
   // sans nom le 26/07/2026.
   "quick-dates-title": "Dates de début et fin de liste.",
-  "quick-from": "Date debut",
+  "quick-from": "Date début",
   "quick-to": "Date fin",
   "quick-menu-period": "Période",
   "quick-change-title": "Changer caractéristiques sélection en :",
-  "quick-check-category": "Categorie",
+  "quick-check-category": "Catégorie",
   "quick-check-assignment": "Affectation",
   "quick-check-payment-mode": "Mode",
   "quick-check-payee": "Tiers",
@@ -1918,9 +1924,9 @@ const UI_TEXTS = {
   "quick-check-status": "Status",
   "quick-check-verification": "Vérification",
   "quick-column-date": "Date",
-  "quick-column-label": "Libelle",
+  "quick-column-label": "Libellé",
   "quick-column-amount": "Montant",
-  "quick-column-category": "Categorie",
+  "quick-column-category": "Catégorie",
   "quick-column-assignment": "Affectation",
   "quick-column-payment-mode": "Mode Paiement",
   "quick-column-payee": "Tiers",
@@ -2145,12 +2151,12 @@ const UI_TEXTS_BY_KIND = {
     "statistics-window-name": "Statistiques par affectation",
   },
   "budget-line": {
-    "statistics-axis-column": "PosteBudget",
-    "statistics-unclassified": "Sans poste budgetaire",
-    "statistics-window-name": "Statistiques par poste budgetaire",
+    "statistics-axis-column": "Poste budgétaire",
+    "statistics-unclassified": "Sans poste budgétaire",
+    "statistics-window-name": "Statistiques par poste budgétaire",
   },
   "payment-mode": {
-    "statistics-axis-column": "ModeOperation",
+    "statistics-axis-column": "Mode opération",
     "statistics-unclassified": "Sans moyen de paiement",
     "statistics-window-name": "Statistiques par moyen de paiement",
   },
@@ -2694,6 +2700,7 @@ function bridge({ startupError = null, needsConfirmation = true, plainQuestion =
             return Promise.resolve({
               ...JSON.parse(TEXTS_JSON),
               ...(JSON.parse(TEXTS_BY_KIND)[args.kind] ?? {}),
+              ...(window.__otherTexts ?? {}),
             });
           case "ui_deleted_text": {
             const said = JSON.parse(DELETED_TEXTS)[args.kind];
@@ -2804,7 +2811,7 @@ function bridge({ startupError = null, needsConfirmation = true, plainQuestion =
                 outcome: "duplicate",
                 question:
                   "La transaction : " + row.date + " " + row.label +
-                  " semble deja avoir été intégré à l'historique des transactions de votre compte banquaire.",
+                  " semble déjà avoir été intégrée à l'historique des transactions de votre compte bancaire.",
               });
             }
             row.reconciled = true;
@@ -2836,7 +2843,7 @@ function bridge({ startupError = null, needsConfirmation = true, plainQuestion =
               amount: "50,00",
               clearing_date: "2026-07-23",
               warning: row && row.fitid_known
-                ? "Attention doublon : cette transaction semble deja avoir été intégrée à la base (Financial Institution Transaction ID existe)"
+                ? "Attention doublon : cette transaction semble déjà avoir été intégrée à la base (Financial Institution Transaction ID existe)"
                 : row && row.looks_like_duplicate
                   ? "Attention : ce fichier ne donne aucun identifiant (FITID) pour cette ligne. Un doublon ne pourra pas être détecté."
                   : "",
@@ -2851,7 +2858,7 @@ function bridge({ startupError = null, needsConfirmation = true, plainQuestion =
                 outcome: "duplicate",
                 question:
                   "La transaction : " + row.date + " " + row.label +
-                  " semble deja avoir été intégré à l'historique des transactions de votre compte banquaire.",
+                  " semble déjà avoir été intégrée à l'historique des transactions de votre compte bancaire.",
               });
             }
             if (row) row.reconciled = true;
@@ -3056,6 +3063,17 @@ function bridge({ startupError = null, needsConfirmation = true, plainQuestion =
           // Le thème (30/10/2026) : la configuration du logiciel, tenue par
           // la page ; l'enregistrer prévient la page, comme le contrôleur
           // prévient toutes les fenêtres.
+          case "preferences_date_format":
+            return Promise.resolve(window.__dateFormat ?? "language");
+          case "save_preferences_date_format": {
+            window.__dateFormat = args.choice;
+            if (args.choice === "month-slash") {
+              window.__otherTexts = { "date-format": "%m/%d/%Y", "date-format-short": "%m/%d" };
+            }
+            const told = window.__listeners && window.__listeners["language-changed"];
+            if (told) told({ event: "language-changed", id: 1, payload: "fr" });
+            return Promise.resolve();
+          }
           case "preferences_appearance":
             return Promise.resolve(window.__appearance ?? "system");
           case "save_preferences_appearance": {
@@ -3565,7 +3583,7 @@ function bridge({ startupError = null, needsConfirmation = true, plainQuestion =
             // exactement la somme de leurs secteurs, comme le noyau le garantit.
             const spending = args.switches.planned
               ? [part(1, "Vie courante", 836000000), part(2, "Habitat", 200000000),
-                 part(0, "Sans poste budgetaire", 50000000)]
+                 part(0, "Sans poste budgétaire", 50000000)]
               : [part(1, "Vie courante", 836000000)];
             const earning = [part(3, "Revenus", 2216000000)];
             const debits = -spending.reduce((sum, one) => sum + one.amount, 0);
@@ -4215,7 +4233,7 @@ function bridge({ startupError = null, needsConfirmation = true, plainQuestion =
                       step: "Réparation table BDD",
                       file: "",
                       table: "Operation",
-                      status: "SUCCES",
+                      status: "SUCCÈS",
                       error: "",
                       comments: "",
                     },
@@ -4223,7 +4241,7 @@ function bridge({ startupError = null, needsConfirmation = true, plainQuestion =
                       step: "Suppression d'une sous-opération orpheline",
                       file: "",
                       table: "Operation",
-                      status: "REPARE",
+                      status: "RÉPARÉ",
                       error: "",
                       comments: "OP2 — -50,00 €",
                     },
@@ -4328,7 +4346,7 @@ function bridge({ startupError = null, needsConfirmation = true, plainQuestion =
           case "excel_association":
             return Promise.resolve({
               kind: args.kind,
-              column_title: "Categorie_Radinus",
+              column_title: "Catégorie_Radinus",
               values: [{ label: "Alimentationss", chosen_id: 0 }],
               choices: [{ id: 1, label: "Alimentation" }, { id: 2, label: "Divers" }],
               structured: window.__structuredImport === true,
@@ -8466,7 +8484,7 @@ async function openWindow(page, url, options) {
     unsorted === "COURSES | └Alimentation | └Complément | SALAIRE",
     unsorted,
   );
-  await page.locator(".list__title-text", { hasText: "Libelle" }).click();
+  await page.locator(".list__title-text", { hasText: "Libellé" }).click();
   await page.waitForTimeout(150);
   const rising = await order();
   check(
@@ -8474,7 +8492,7 @@ async function openWindow(page, url, options) {
     rising === "COURSES | └Alimentation | └Complément | SALAIRE",
     rising,
   );
-  await page.locator(".list__title-text", { hasText: "Libelle" }).click();
+  await page.locator(".list__title-text", { hasText: "Libellé" }).click();
   await page.waitForTimeout(150);
   const falling = await order();
   check(
@@ -8482,7 +8500,7 @@ async function openWindow(page, url, options) {
     falling === "SALAIRE | COURSES | └Alimentation | └Complément",
     falling,
   );
-  await page.locator(".list__title-text", { hasText: "Categorie" }).click();
+  await page.locator(".list__title-text", { hasText: "Catégorie" }).click();
   await page.waitForTimeout(150);
   const byCategory = await order();
   check(
@@ -8560,7 +8578,7 @@ async function openWindow(page, url, options) {
   );
 
   // Triée sur la catégorie : une tête par catégorie, devant ses lignes.
-  await page.locator(".list__title-text", { hasText: "Categorie" }).click();
+  await page.locator(".list__title-text", { hasText: "Catégorie" }).click();
   await page.waitForTimeout(250);
   check("vision par groupe : une tête par catégorie", (await heads()) === 2);
   check("vision par groupe : les opérations ne changent pas", (await lines()) === 2);
@@ -8637,7 +8655,7 @@ async function openWindow(page, url, options) {
     await page.click(`.list__row[role="option"] >> nth=${index}`, { modifiers: ["Meta"] });
   }
   await page.waitForTimeout(100);
-  await page.locator(".list__title-text", { hasText: "Libelle" }).click();
+  await page.locator(".list__title-text", { hasText: "Libellé" }).click();
   await page.waitForTimeout(200);
   check("vision par groupe : un libellé libre ne se regroupe pas", (await heads()) === 0);
   check(
@@ -8654,7 +8672,7 @@ async function openWindow(page, url, options) {
 
   // **Plier et déplier les groupes** (livraison B). Triée de nouveau sur la
   // catégorie : deux groupes, dépliés.
-  await page.locator(".list__title-text", { hasText: "Categorie" }).click();
+  await page.locator(".list__title-text", { hasText: "Catégorie" }).click();
   await page.waitForTimeout(200);
   check(
     "groupes : dépliés à l'activation, chaque tête porte un « − »",
@@ -8828,9 +8846,9 @@ async function openWindow(page, url, options) {
     (await saved()) === JSON.stringify({ active: true, folded: false, column: "", ascending: true }),
     await saved(),
   );
-  await page.locator(".list__title-text", { hasText: "Categorie" }).click();
+  await page.locator(".list__title-text", { hasText: "Catégorie" }).click();
   await page.waitForTimeout(150);
-  await page.locator(".list__title-text", { hasText: "Categorie" }).click();
+  await page.locator(".list__title-text", { hasText: "Catégorie" }).click();
   await page.waitForTimeout(150);
   check(
     "mémoire : la colonne triée et son sens sont enregistrés",
@@ -9136,7 +9154,7 @@ async function openWindow(page, url, options) {
   );
   check(
     "statistiques : la première colonne nomme l'axe",
-    (await page.locator(".matrix__title").first().textContent()) === "NomCategorie",
+    (await page.locator(".matrix__title").first().textContent()) === "Nom catégorie",
   );
 
   // **Toutes les catégories, même vides**, plus la ligne des non classées.
@@ -9412,7 +9430,7 @@ async function openWindow(page, url, options) {
   check(
     "détail : la vérification est entre le libellé et la catégorie",
     // La référence paiement s'est glissée entre les deux (20/10/2026).
-    detailTitles[2] === "Libelle" && detailTitles[3] === "Référence paiement" && detailTitles[4] === "Vérification",
+    detailTitles[2] === "Libellé" && detailTitles[3] === "Référence paiement" && detailTitles[4] === "Vérification",
     JSON.stringify(detailTitles.slice(0, 5)),
   );
   const referenceCell = page.locator(".list--detail .list__row >> nth=1 >> .list__cell >> nth=3");
@@ -9927,7 +9945,7 @@ async function openWindow(page, url, options) {
   );
   check(
     "bord : la légende nomme chaque poste, l'identité ne tient pas à la couleur seule",
-    shown.legend.join(" | ") === "Vie courante | Habitat | Sans poste budgetaire",
+    shown.legend.join(" | ") === "Vie courante | Habitat | Sans poste budgétaire",
     JSON.stringify(shown.legend),
   );
   check(
@@ -10107,7 +10125,7 @@ async function openWindow(page, url, options) {
   check(
     "bilan croisé : les colonnes sont les affectations, pas les mois",
     JSON.stringify(titles) ===
-      JSON.stringify(["Categorie", "Famille", "Animaux", "Sans affectation", "Total"]),
+      JSON.stringify(["Catégorie", "Famille", "Animaux", "Sans affectation", "Total"]),
     JSON.stringify(titles),
   );
 
@@ -10258,10 +10276,10 @@ async function openWindow(page, url, options) {
   // dans **chaque** appel — sans quoi la fenêtre des tiers demanderait la
   // matrice des catégories, et personne ne le verrait.
   for (const [axis, column] of [
-    ["category", "NomCategorie"],
+    ["category", "Nom catégorie"],
     ["assignment", "Affectation"],
-    ["budget-line", "PosteBudget"],
-    ["payment-mode", "ModeOperation"],
+    ["budget-line", "Poste budgétaire"],
+    ["payment-mode", "Mode opération"],
     ["payee", "Tiers"],
     ["project", "Projets"],
     ["verification", "Vérification"],
@@ -11022,7 +11040,7 @@ async function openWindow(page, url, options) {
   await page.click('.context-menu--columns [data-column="category"]');
   await page.waitForTimeout(150);
   check(
-    "colonnes : décocher « Categorie » la retire de l'en-tête et des lignes",
+    "colonnes : décocher « Catégorie » la retire de l'en-tête et des lignes",
     !(await heads(page)).includes("category") &&
       (await page.locator(".list__row >> nth=0 >> .list__cell").count()) === 18,
     await heads(page),
@@ -11133,7 +11151,7 @@ async function openWindow(page, url, options) {
   await page.mouse.up();
   await page.waitForTimeout(200);
   check(
-    "colonnes : lâchée, « Libelle » est passée devant « Date » — le « + » reste en tête",
+    "colonnes : lâchée, « Libellé » est passée devant « Date » — le « + » reste en tête",
     (await heads(page)).startsWith("fold|label|date|clearing-date|"),
     await heads(page),
   );
@@ -11245,7 +11263,7 @@ async function openWindow(page, url, options) {
   );
   check(
     "colonnes : l'export suit l'ordre choisi et laisse de côté les colonnes masquées",
-    heading.startsWith("|Mois|Date|Date Pointage|") && !heading.includes("Libelle"),
+    heading.startsWith("|Mois|Date|Date Pointage|") && !heading.includes("Libellé"),
     heading,
   );
 
@@ -11777,7 +11795,7 @@ async function openWindow(page, url, options) {
     "préférences : la feuille « Colonnes des tableaux » est sous « Affichage »",
     (await page.locator(".tree > *").evaluateAll((all) =>
       all.map((piece) => piece.dataset.leaf ?? piece.textContent).join("|"),
-    )) === "Affichage|language|currency|zoom|appearance|columns|Importation|verification|ofx|qif|Comptes|duplicates|history|Outils|electricity|Réinitialisation|comfort" &&
+    )) === "Affichage|language|dates|currency|zoom|appearance|columns|Importation|verification|ofx|qif|Comptes|duplicates|history|Outils|electricity|Réinitialisation|comfort" &&
       (await page.locator('.tree__leaf[data-leaf="columns"]').textContent()) === "Colonnes des tableaux",
   );
   await page.click('.tree__leaf[data-leaf="columns"]');
@@ -11993,7 +12011,7 @@ async function openWindow(page, url, options) {
     "export : la feuille porte le titre de colonne puis les lignes affichées",
     sheet.sheet.header_rows === 1 &&
       sheet.sheet.rows.length === 4 &&
-      sheet.sheet.rows[0][0].text === "LIBELLE" &&
+      sheet.sheet.rows[0][0].text === "LIBELLÉ" &&
       sheet.sheet.rows[0][0].bold === true,
     JSON.stringify(sheet.sheet.rows[0]),
   );
@@ -12228,7 +12246,7 @@ async function openWindow(page, url, options) {
   await page.waitForTimeout(250);
   check(
     "export : le détail des statistiques s'exporte à part, sous son propre nom",
-    await page.evaluate(() => window.__exported.sheet.name === "Detail des statistiques"),
+    await page.evaluate(() => window.__exported.sheet.name === "Détail des statistiques"),
     await page.evaluate(() => window.__exported.sheet.name),
   );
   await page.close();
@@ -12399,7 +12417,7 @@ async function openWindow(page, url, options) {
   // --- Le bilan croisé a reçu la colonne « Vérification ».
   const crossed = await open("crossed-balance.html?accounts=1,2&year=2026&month=9");
   check(
-    "bilan croisé : « Vérification » suit « Libelle » et « Référence paiement », le mot dans sa couleur",
+    "bilan croisé : « Vérification » suit « Libellé » et « Référence paiement », le mot dans sa couleur",
     (await crossed.locator("#header .list__title >> nth=3").textContent()).startsWith("Référence paiement") &&
       (await crossed.locator("#header .list__title >> nth=4").textContent()).startsWith("Vérification") &&
       (await crossed.evaluate(() => {
@@ -13389,7 +13407,7 @@ async function openWindow(page, url, options) {
   const referenceCell = page.locator(".list__row >> nth=1 >> .list__cell >> nth=2");
   check(
     "classification : la référence paiement suit le libellé, entière au survol",
-    quickTitles[1] === "Libelle" && quickTitles[2] === "Référence paiement" &&
+    quickTitles[1] === "Libellé" && quickTitles[2] === "Référence paiement" &&
       (await referenceCell.textContent()) === "CB 0105 REF/42" &&
       (await referenceCell.getAttribute("title")) === "CB 0105 REF/42",
     JSON.stringify(quickTitles),
@@ -13984,7 +14002,7 @@ async function openWindow(page, url, options) {
   await page.waitForTimeout(250);
   check(
     "relevé : une ligne déjà rapprochée dans la séance est refusée",
-    (await page.textContent("#info-bar")).includes("Vous avez deja rapproché"),
+    (await page.textContent("#info-bar")).includes("Vous avez déjà rapproché"),
     await page.textContent("#info-bar"),
   );
   check(
@@ -14351,7 +14369,7 @@ async function openWindow(page, url, options) {
   );
   check(
     "csv : tant qu'on n'a pas testé, le tableau du bas le dit",
-    (await page.textContent("#result-rows")).includes("Tester les parametres"),
+    (await page.textContent("#result-rows")).includes("Tester les paramètres"),
     await page.textContent("#result-rows"),
   );
 
@@ -14375,7 +14393,7 @@ async function openWindow(page, url, options) {
   await page.waitForTimeout(150);
   check(
     "csv : changer un réglage périme l'essai précédent",
-    (await page.textContent("#info-bar")).includes("Tester les parametres"),
+    (await page.textContent("#info-bar")).includes("Tester les paramètres"),
     await page.textContent("#info-bar"),
   );
   await page.click("#test");
@@ -15651,7 +15669,7 @@ async function openWindow(page, url, options) {
 
 // --- JSON / XML : les étapes 2 et 3 parlent du fichier, pas de la feuille ----
 {
-  // Fabrice, 28/10/2026 : « tu as appelé la première colonne Entete_Excel…
+  // Fabrice, 28/10/2026 : « tu as appelé la première colonne En-tête_Excel…
   // il s'agit d'un fichier json ou xml ».
   const page = await browser.newPage();
   await page.addInitScript(() => {
@@ -15660,9 +15678,9 @@ async function openWindow(page, url, options) {
   await openWindow(page, "http://localhost:4173/ui/windows/excel-fields.html");
   await page.waitForTimeout(150);
   check(
-    "json/xml : l'étape 2 nomme la colonne de gauche Entete_Fichier",
+    "json/xml : l'étape 2 nomme la colonne de gauche En-tête_Fichier",
     (await page.locator("#links-header .list__title-text").first().textContent()) ===
-      "Entete_Fichier",
+      "En-tête_Fichier",
   );
   check(
     "json/xml : son aide parle du fichier",
@@ -15698,9 +15716,9 @@ async function openWindow(page, url, options) {
   await openWindow(excel, "http://localhost:4173/ui/windows/excel-fields.html");
   await excel.waitForTimeout(150);
   check(
-    "excel : l'étape 2 garde Entete_Excel",
+    "excel : l'étape 2 garde En-tête_Excel",
     (await excel.locator("#links-header .list__title-text").first().textContent()) ===
-      "Entete_Excel",
+      "En-tête_Excel",
   );
   await excel.close();
 }
@@ -15798,7 +15816,7 @@ async function openWindow(page, url, options) {
   );
   check(
     "excel : la colonne de droite porte le nom de la nomenclature demandée",
-    ((await page.locator("#header").textContent()) ?? "").includes("Categorie_Radinus"),
+    ((await page.locator("#header").textContent()) ?? "").includes("Catégorie_Radinus"),
   );
 
   // La combo ne propose que l'existant, plus la ligne vide qui laisse la
@@ -15833,7 +15851,7 @@ async function openWindow(page, url, options) {
   check(
     "périodiques : une seule colonne, comme sa capture",
     (await page.locator(".list__title").count()) === 1 &&
-      (await page.locator(".list__title-text").first().textContent()) === "LIBELLE",
+      (await page.locator(".list__title-text").first().textContent()) === "LIBELLÉ",
   );
   // Six icônes : les quatre de toutes les listes, le calendrier, la porte.
   // On ne vérifie pas le nom du fichier d'image : le constructeur le remplace
@@ -16136,7 +16154,7 @@ async function openWindow(page, url, options) {
   check("journal : les lignes du dernier traitement", (await page.locator(".list__row").count()) === 2);
   check(
     "journal : le statut de chaque ligne est écrit",
-    (await page.locator(".list__row").first().textContent())?.includes("SUCCES"),
+    (await page.locator(".list__row").first().textContent())?.includes("SUCCÈS"),
   );
   await page.close();
 }
@@ -16150,8 +16168,8 @@ async function openWindow(page, url, options) {
     (await page.locator(".list__title").count()) === 2,
   );
   check(
-    "pièces jointes : LIBELLE et Identifiant",
-    (await page.locator(".list__title").first().textContent())?.includes("LIBELLE") &&
+    "pièces jointes : LIBELLÉ et Identifiant",
+    (await page.locator(".list__title").first().textContent())?.includes("LIBELLÉ") &&
       (await page.locator(".list__title").nth(1).textContent())?.includes("Identifiant"),
   );
   check(
@@ -17896,6 +17914,84 @@ async function openWindow(page, url, options) {
   await page.waitForTimeout(150);
   check("graphiques d'une période : ceux des statistiques n'ont pas la liste", !(await page.locator("#period").isVisible()));
   await page.close();
+}
+
+// --- Les dates suivent la langue (Fabrice, 27/12/2026, P-91) ---------------
+{
+  for (const [formats, book, tick] of [
+    [{}, "01/08/2020", /^\d\d\/\d\d$/],
+    [{ "date-format": "%d.%m.%Y", "date-format-short": "%d.%m." }, "01.08.2020", /^\d\d\.\d\d\.$/],
+    [{ "date-format": "%Y-%m-%d", "date-format-short": "%m-%d" }, "2020-08-01", /^\d\d-\d\d$/],
+  ]) {
+    const page = await browser.newPage({ viewport: { width: 1500, height: 900 } });
+    await page.addInitScript((texts) => { window.__otherTexts = texts; }, formats);
+    await openWindow(page, "http://localhost:4173/ui/windows/chequebooks-list.html");
+    await page.waitForTimeout(150);
+    check(`dates : la liste des chéquiers écrit ${book}`, (await page.textContent("#rows")).includes(book));
+    await page.goto("http://localhost:4173/ui/windows/balance-analysis.html?accounts=1,2");
+    await page.waitForTimeout(150);
+    const from = await page.textContent("#from");
+    check(`dates : l'analyse du solde aussi (${from})`, from.replace(/\d/g, "0") === book.replace(/\d/g, "0"), from);
+    await page.close();
+  }
+
+  // Le format choisi dans les Préférences (Fabrice, 27/12/2026, P-92).
+  const page = await browser.newPage({ viewport: { width: 1000, height: 700 } });
+  await openWindow(page, "http://localhost:4173/ui/windows/preferences.html");
+  await page.click('.tree__leaf[data-leaf="dates"]');
+  check(
+    "format des dates : six choix, « Selon la langue » d'abord",
+    (await page.locator("#dates option").allTextContents()).join("|") ===
+      "Selon la langue|31/12/2026|12/31/2026|31.12.2026|31-12-2026|2026-12-31" &&
+      (await page.inputValue("#dates")) === "language",
+  );
+  await page.selectOption("#dates", "month-slash");
+  const saved = () => page.evaluate(() => window.__calls.filter(([c]) => c === "save_preferences_date_format"));
+  check("format des dates : rien avant la disquette", (await saved()).length === 0);
+  if (process.env.SHOT) await page.screenshot({ path: `${process.env.SHOT}/dates.png` });
+  await page.click("#save");
+  await page.waitForTimeout(300);
+  check(
+    "format des dates : la disquette l'enregistre, et le choix reste affiché",
+    JSON.stringify(await saved()) === JSON.stringify([["save_preferences_date_format", { choice: "month-slash" }]]) &&
+      (await page.inputValue("#dates")) === "month-slash",
+    JSON.stringify(await saved()),
+  );
+  await page.click("#close");
+  await page.waitForTimeout(150);
+  check(
+    "format des dates : la fenêtre se ferme ensuite sans question",
+    await page.evaluate(() => window.__calls.some(([c]) => c === "close_preferences")),
+  );
+  await page.close();
+
+  // Le mois en premier se lit à l'écran, et n'entre jamais dans un fichier.
+  for (const [format, onScreen, inFile] of [
+    ["%m/%d/%Y", "08/01/2020", "2020-08-01"],
+    ["%d/%m/%Y", "01/08/2020", "01/08/2020"],
+  ]) {
+    const list = await browser.newPage({ viewport: { width: 1500, height: 900 } });
+    await list.addInitScript((pattern) => { window.__otherTexts = { "date-format": pattern }; }, format);
+    await openWindow(list, "http://localhost:4173/ui/windows/chequebooks-list.html");
+    await list.waitForTimeout(150);
+    const shown = (await list.textContent("#rows")).includes(onScreen);
+    await list.locator("#rows .list__cell").first().click({ button: "right" });
+    await list.click(".context-menu > .context-menu__entry:not(.context-menu__entry--head) >> nth=0");
+    await list.waitForTimeout(250);
+    const cells = await list.evaluate(() => (window.__exported?.sheet.rows ?? []).flat().map((cell) => cell.text));
+    check(
+      `format des dates : ${onScreen} à l'écran, ${inFile} dans le fichier`,
+      shown && cells.includes(inFile) && (onScreen === inFile || !cells.includes(onScreen)),
+      cells.join("|"),
+    );
+    await list.close();
+  }
+  const calendar = await browser.newPage();
+  await openWindow(calendar, "http://localhost:4173/ui/windows/recurring-calendar.html?rules=1");
+  await calendar.waitForTimeout(150);
+  const rows = await calendar.textContent("#rows");
+  check("dates : le calendrier périodique écrit 10/08/2026, plus 2026-08-10", rows.includes("10/08/2026") && !rows.includes("2026-08-10"), rows);
+  await calendar.close();
 }
 
 // --- « Vue en 3D » : le cube (Fabrice, 25/12/2026) -------------------------
@@ -19973,8 +20069,8 @@ async function openWindow(page, url, options) {
   await page.waitForTimeout(300);
   const titles = (await page.locator(".list__title").allTextContents()).map((title) => title.trim());
   check(
-    "relevé : la colonne « Référence paiement » suit « Libelle »",
-    titles.indexOf("Référence paiement") === titles.indexOf("Libelle") + 1 && titles.includes("Référence paiement"),
+    "relevé : la colonne « Référence paiement » suit « Libellé »",
+    titles.indexOf("Référence paiement") === titles.indexOf("Libellé") + 1 && titles.includes("Référence paiement"),
     titles.join(" | "),
   );
   const cell = page.locator(".list__row").nth(1).locator(".list__cell", { hasText: "CAISSE INVENTEE" });

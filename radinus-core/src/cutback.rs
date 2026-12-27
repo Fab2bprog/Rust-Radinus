@@ -701,7 +701,7 @@ pub fn pdf(
     let_text("titre", &label("window-cut-title"));
     let_text(
         "sous-titre",
-        &i18n::message_of(language, "loan-report-made-on", &[("date", &today.format("%d/%m/%Y").to_string())], &[]),
+        &i18n::message_of(language, "loan-report-made-on", &[("date", &i18n::date_text(language, today))], &[]),
     );
     let_text("avertissement", &label("goal-disclaimer"));
     let_text("titre-reglages", &label("cut-report-settings"));

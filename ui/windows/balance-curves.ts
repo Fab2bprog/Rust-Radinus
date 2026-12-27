@@ -16,6 +16,7 @@
 // choisies à l'œil — elles restent distinctes pour un daltonien, ce qui n'est
 // pas vrai de n'importe quelle suite de teintes.
 
+import { shownDate, shownDayAndMonth } from "./dates";
 import { live } from "./theme";
 import "./shortcuts";
 import { invoke } from "@tauri-apps/api/core";
@@ -247,7 +248,7 @@ function timeTicks(): { iso: string; label: string }[] {
   const every = Math.max(1, Math.round(span / 8));
   for (let day = first; day <= last; day += every) {
     const date = new Date(day * 86_400_000);
-    push(date, `${pad(date.getUTCDate())}/${pad(date.getUTCMonth() + 1)}`);
+    push(date, shownDayAndMonth(date.toISOString().slice(0, 10)));
   }
   return ticks;
 }
@@ -450,11 +451,9 @@ function followTheMouse(svg: SVGSVGElement, scale: Scale, crosshair: SVGElement)
   });
 }
 
-/// Un jour, écrit comme Radinus l'écrit partout : JJ/MM/AAAA.
+/// Un jour, écrit comme Radinus l'écrit partout dans la langue en cours.
 function formatDay(day: number): string {
-  const date = new Date(day * 86_400_000);
-  const pad = (value: number): string => String(value).padStart(2, "0");
-  return `${pad(date.getUTCDate())}/${pad(date.getUTCMonth() + 1)}/${date.getUTCFullYear()}`;
+  return shownDate(new Date(day * 86_400_000).toISOString().slice(0, 10));
 }
 
 function drawLegend(): void {

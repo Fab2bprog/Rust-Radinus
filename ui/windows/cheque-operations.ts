@@ -17,6 +17,7 @@
 // **La croix rouge détache, elle ne supprime pas.** L'opération reste dans son
 // compte, le chèque reste dans son carnet ; seul `IDCheque` revient à zéro.
 
+import { shownDate } from "./dates";
 import "./shortcuts";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
@@ -51,14 +52,6 @@ let chequeId = 0;
 let accountId = 0;
 /// Lequel des deux visages. `true` : celles déjà associées.
 let showingLinked = true;
-
-function shownDate(iso: string): string {
-  if (!iso) {
-    return "";
-  }
-  const [year, month, day] = iso.split("-");
-  return `${day}/${month}/${year}`;
-}
 
 const table = new Table<Row>({
   container: element<HTMLDivElement>("rows"),

@@ -356,7 +356,7 @@ attachments-folder-warning =
 
 # ---------------------------------------------------------------------
 # Банковские счета — F04, F06, F07, F08.
-# Опечатки версии 1.9.3 («Bank Identifer Code», «Solde initial prevu»,
+# Опечатки версии 1.9.3 («Bank Identifier Code», «Solde initial prevu»,
 # «Est Cloturé», пробел перед скобкой в IBAN) исправлены: решение Fabrice
 # от 25/07/2026.
 # ---------------------------------------------------------------------
@@ -1806,7 +1806,7 @@ rib-field-establishment = Учреждение
 rib-field-branch = Отделение
 rib-field-number = Номер счёта
 rib-field-key = Ключ RIB
-rib-field-bic = BIC (Bank Identifer Code)
+rib-field-bic = BIC (Bank Identifier Code)
 rib-field-iban = IBAN (International Bank Account Number )
 rib-conditions = Важные условия использования, обязательные к соблюдению при печати
 rib-declaration = Я, нижеподписавшийся пользователь программы, заявляю под свою честь:
@@ -2001,7 +2001,7 @@ account-initial-balance-question =
 account-statistics-none = Нет транзакций
 
 # Четырнадцать строк его Info(). Опечатка «pengagés» из оригинала исправлена
-# по решению Fabrice от 02/08/2026 — как и «Bank Identifer Code» на этой же
+# по решению Fabrice от 02/08/2026 — как и «Bank Identifier Code» на этой же
 # карточке.
 account-statistics =
     Общее количество транзакций на этом счёте: { $count }
@@ -3811,3 +3811,100 @@ charts-period-no-earning = В этом периоде нет доходов.
 window-period-charts-title = Графики — { menu-statistics-balance-analysis }
 cube-period-nothing = За этот период показывать нечего.
 window-period-cube-title = Вид в 3D — { menu-statistics-balance-analysis }
+
+initial-category-1 = Продукты
+initial-category-2 = Страхование
+initial-category-3 = Ремонт своими руками
+initial-category-4 = Подарки
+initial-category-5 = Парикмахерская
+initial-category-6 = Интернет
+initial-category-7 = Личные расходы
+initial-category-8 = Разное
+initial-category-9 = Пожертвования
+initial-category-10 = Хозяйственные товары
+initial-category-11 = Вода
+initial-category-12 = Электричество или газ
+initial-category-13 = Кредиты
+initial-category-14 = Обслуживание автомобиля
+initial-category-15 = Сбережения
+initial-category-16 = Топливо
+initial-category-17 = Судебные расходы
+initial-category-18 = Банковские комиссии
+initial-category-19 = Почтовые расходы
+initial-category-20 = Налоги
+initial-category-21 = Компьютеры
+initial-category-22 = Проценты
+initial-category-23 = Садоводство
+initial-category-24 = Книги и газеты
+initial-category-25 = Аренда автомобиля
+initial-category-26 = Жильё
+initial-category-27 = Досуг и зрелища
+initial-category-28 = Мебель
+initial-category-29 = Медицинская страховка
+initial-category-30 = Парковка
+initial-category-31 = Платные дороги
+initial-category-32 = Алименты
+initial-category-33 = Пенсия по инвалидности
+initial-category-34 = Пенсия по старости
+initial-category-35 = Рестораны
+initial-category-36 = Доходы от аренды
+initial-category-37 = Зарплата
+initial-category-38 = Здоровье
+initial-category-39 = Спорт
+initial-category-40 = Телефон
+initial-category-41 = Гербовый сбор
+initial-category-42 = Транспорт
+initial-category-43 = Отпуск
+initial-category-44 = Ветеринар
+initial-category-45 = Одежда
+initial-budget-line-1 = Повседневная жизнь
+initial-budget-line-2 = Страхование
+initial-budget-line-3 = Разное
+initial-budget-line-4 = Транспортные средства
+initial-budget-line-5 = Жильё
+initial-budget-line-6 = Финансы
+initial-budget-line-7 = Налоги
+initial-budget-line-8 = Досуг
+initial-budget-line-9 = Доходы
+initial-budget-line-10 = Здоровье
+initial-payment-mode-1 = Банковская карта
+initial-payment-mode-2 = Чек
+initial-payment-mode-3 = Наличные
+initial-payment-mode-4 = Прямое списание
+initial-payment-mode-5 = Взнос
+initial-payment-mode-6 = Снятие наличных
+initial-payment-mode-7 = Платёжная квитанция
+initial-payment-mode-8 = Перевод
+initial-assignment-1 = Господин
+initial-assignment-2 = Госпожа
+initial-assignment-3 = Дети
+initial-assignment-4 = Семья
+initial-assignment-5 = Дом
+initial-assignment-6 = Автомобиль
+initial-assignment-7 = Животные
+cheque-status-1 = Ещё не использован
+cheque-status-2 = Выписан
+cheque-status-3 = Сдан на инкассо
+cheque-status-4 = На инкассо
+cheque-status-5 = Оплачен / Зачтён
+cheque-status-6 = Отклонён / Не оплачен
+cheque-status-7 = Заблокирован
+cheque-status-8 = Аннулирован / Уничтожен
+cheque-status-9 = Просрочен
+cheque-status-10 = Утерян / Украден
+cheque-status-11 = Оспаривается
+cheque-status-12 = Выдан дубликат
+cheque-status-13 = Возвращён
+cheque-status-14 = Неизвестно
+cheque-status-15 = Другое
+account-type-1 = Текущий счёт
+account-type-6 = Сберегательный счёт
+account-type-10 = Срочный вклад
+account-type-11 = Прочее
+
+date-format = %d.%m.%Y
+date-format-short = %d.%m
+preferences-leaf-dates = Формат даты
+preferences-field-dates = Даты:
+preferences-dates-language = По языку
+preferences-dates-hint = Действует на экране, в отчётах и экспортируемых таблицах. Ваша база данных, резервные копии и банковские файлы не меняются. При формате 12/31/2026 в экспортируемых таблицах пишется 2026-12-31, чтобы день и месяц никогда не путались. Поля для ввода даты следуют настройкам компьютера.

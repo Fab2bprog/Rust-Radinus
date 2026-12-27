@@ -11,6 +11,43 @@ Two version numbers live in this project and they do not move together:
   the line Radinus 1.x walked from 0 to 9 and is at 11 today. A database is
   migrated forward when it is opened, never backward.
 
+## [3.6.1] — 27/12/2026
+
+### Added
+
+- **A date format of one's own** (Fabrice, 27/12/2026, P-92): Préférences ›
+  Affichage › « Format des dates » offers « Selon la langue » — the default —,
+  31/12/2026, 12/31/2026, 31.12.2026, 31-12-2026 and 2026-12-31. Open windows
+  follow at once. With the American order, exported tables write 2026-12-31,
+  so that no day is ever read as a month.
+
+### Fixed
+
+- The calendar of recurring operations shows its dates like the rest of
+  Radinus; it wrote 2026-07-15.
+
+- **A new database speaks the language chosen** (Fabrice, 27/12/2026, P-90).
+  Its categories, budget lines, payment modes and assignments were written in
+  French whatever the language; they are now written in the eighteen. Existing
+  databases and restored archives keep their own names; shops and banks are the
+  same everywhere.
+- **Account types and cheque statuses are shown in the language of the
+  interface**, in every database. French products — Livret A, PEL… — keep their
+  name.
+- **French accents restored** (Fabrice, 27/12/2026): some 110 titles, columns
+  and sentences inherited from 1.9.3 had none — « Libellé », « Statistiques par
+  catégorie », « Contrôle du budget »… The headings of exported tables follow.
+- « Vie de tout les jours » becomes « Vie de tous les jours » in new databases.
+
+### Changed
+
+- **Dates follow the language** (Fabrice, 27/12/2026, P-91): 27.12.2026 in
+  German and its neighbours, 27-12-2026 in Dutch, 2026-12-27 in Swedish; nothing
+  changes in French, English or the southern languages. On screen, in the PDF
+  reports and in the tables one exports. The database, the backups and the OFX,
+  QIF and full exports keep their fixed formats. The Excel import now reads
+  27.12.2026 as well.
+
 ## [3.6.0] — 25/12/2026
 
 ### Added

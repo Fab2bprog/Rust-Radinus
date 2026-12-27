@@ -182,6 +182,36 @@ fn toute_fenetre_qui_lit_la_base_sait_se_relire() {
 /// exemple — lui échappe. Celle-là porte déjà sa clef, mais rien ici ne la
 /// retient.
 #[test]
+fn une_date_montree_ne_part_jamais_dans_un_fichier() {
+    // P-91 : `i18n::date_text` suit la langue. Tout ce que Radinus, ou une
+    // banque, relira doit garder un format fixe.
+    for module in [
+        "operations", "accounts", "statements", "cheques", "chequebooks", "transfers", "recurring_operations",
+        "exports", "sheets", "account_export", "database_export", "ofx_import", "csv_statement",
+        "structured_import", "backup/mod", "backup/writer", "backup/records", "database/mod", "database/schema",
+    ] {
+        let source = read(&format!("radinus-core/src/{module}.rs"));
+        assert!(!source.contains("date_text(") && !source.contains("day_and_month("), "{module}.rs");
+    }
+}
+
+/// P-92 : un classeur bâti par le noyau l'est sous `in_a_file`, sinon le mois
+/// en premier y entrerait et se relirait de travers.
+#[test]
+fn un_classeur_ne_porte_jamais_le_mois_en_premier() {
+    let commands = read("src-tauri/src/commands.rs");
+    let mut seen = 0;
+    for tool in ["tobacco", "regular_study", "cutback", "holiday", "car", "sharing"] {
+        let call = format!("radinus_core::{tool}::book(");
+        for (at, _) in commands.match_indices(&call) {
+            seen += 1;
+            assert!(commands[..at].ends_with("in_a_file(|| "), "{tool}");
+        }
+    }
+    assert!(seen >= 6, "les classeurs ont changé de nom : {seen}");
+}
+
+#[test]
 fn toute_colonne_de_date_dit_sur_quoi_elle_se_trie() {
     let mut muettes: Vec<String> = Vec::new();
     let mut vues = 0;

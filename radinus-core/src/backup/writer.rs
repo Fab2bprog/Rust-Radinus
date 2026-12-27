@@ -792,6 +792,32 @@ mod tests {
         conn
     }
 
+    /// Une sauvegarde garde ses propres noms, même restaurée dans une base née
+    /// dans une autre langue (27/12/2026).
+    #[test]
+    fn a_restored_archive_keeps_its_own_words() {
+        use crate::i18n::Language;
+        let born = |language| {
+            let conn = Connection::open_in_memory().unwrap();
+            crate::database::schema::migrate(&conn).unwrap();
+            crate::database::seed::seed_initial_data_in(&conn, language).unwrap();
+            conn
+        };
+        let first = |conn: &Connection| -> String {
+            conn.query_row("SELECT group_concat(Libelle, '|') FROM Categorie WHERE IDCategorie < 4", [], |row| row.get(0))
+                .unwrap()
+        };
+        let english = born(Language::English);
+        english.execute("UPDATE Categorie SET Libelle = 'Pizza' WHERE IDCategorie = 2", []).unwrap();
+        let path = std::env::temp_dir().join(format!("radinus_words_{}.zip", std::process::id()));
+        write_archive(&english, &path).unwrap();
+        let mut german = born(Language::from_tag("de"));
+        assert_eq!(first(&german), "Lebensmittel|Versicherung|Heimwerken");
+        crate::backup::restore_into(&mut german, &crate::backup::read_archive(&path).unwrap()).unwrap();
+        std::fs::remove_file(&path).ok();
+        assert_eq!(first(&german), "Groceries|Pizza|DIY");
+    }
+
     #[test]
     fn the_writer_and_the_schema_agree_on_every_column() {
         let conn = blank_database();

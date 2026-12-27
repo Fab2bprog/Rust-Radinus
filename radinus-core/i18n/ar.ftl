@@ -365,7 +365,7 @@ attachments-folder-warning =
 
 # ---------------------------------------------------------------------
 # الحسابات المصرفية — F04, F06, F07, F08.
-# أخطاء الطباعة في الإصدار 1.9.3 ("Bank Identifer Code"، "Solde
+# أخطاء الطباعة في الإصدار 1.9.3 ("Bank Identifier Code"، "Solde
 # initial prevu"، "Est Cloturé"، المسافة قبل قوس IBAN) تم تصحيحها:
 # قرار Fabrice بتاريخ 25/07/2026.
 # ---------------------------------------------------------------------
@@ -1845,7 +1845,7 @@ rib-field-establishment = المؤسسة
 rib-field-branch = الفرع
 rib-field-number = رقم الحساب
 rib-field-key = مفتاح RIB
-rib-field-bic = BIC (Bank Identifer Code)
+rib-field-bic = BIC (Bank Identifier Code)
 rib-field-iban = IBAN (International Bank Account Number )
 rib-conditions = شروط استخدام مهمة يجب احترامها إلزامياً في حالة الطباعة
 rib-declaration = أنا الموقع أدناه، مستخدم البرنامج، أصرح بشرفي:
@@ -2041,7 +2041,7 @@ account-initial-balance-question =
 account-statistics-none = لا توجد عمليات
 
 # الأسطر الأربعة عشر في Info() عنده. الخطأ المطبعي "pengagés" في الأصل
-# مصحح، بقرار Fabrice في 02/08/2026 — مثل "Bank Identifer Code" في
+# مصحح، بقرار Fabrice في 02/08/2026 — مثل "Bank Identifier Code" في
 # البطاقة نفسها.
 account-statistics =
     إجمالي عدد العمليات في هذا الحساب: { $count }
@@ -3912,3 +3912,100 @@ charts-period-no-earning = لا توجد إيرادات في هذه الفترة
 window-period-charts-title = رسوم بيانية — { menu-statistics-balance-analysis }
 cube-period-nothing = لا شيء لعرضه في هذه الفترة.
 window-period-cube-title = عرض ثلاثي الأبعاد — { menu-statistics-balance-analysis }
+
+initial-category-1 = المواد الغذائية
+initial-category-2 = التأمين
+initial-category-3 = الأعمال اليدوية
+initial-category-4 = الهدايا
+initial-category-5 = الحلاق
+initial-category-6 = الاتصال بالإنترنت
+initial-category-7 = نفقات شخصية
+initial-category-8 = متفرقات
+initial-category-9 = تبرعات
+initial-category-10 = مواد التنظيف
+initial-category-11 = الماء
+initial-category-12 = الكهرباء أو الغاز
+initial-category-13 = القروض
+initial-category-14 = صيانة المركبة
+initial-category-15 = الادخار
+initial-category-16 = الوقود
+initial-category-17 = المصاريف القضائية
+initial-category-18 = الرسوم المصرفية
+initial-category-19 = الرسوم البريدية
+initial-category-20 = الضرائب
+initial-category-21 = المعلوماتية
+initial-category-22 = الفوائد
+initial-category-23 = البستنة
+initial-category-24 = الكتب والصحف
+initial-category-25 = استئجار مركبة
+initial-category-26 = السكن
+initial-category-27 = الترفيه والعروض
+initial-category-28 = الأثاث
+initial-category-29 = التأمين الصحي
+initial-category-30 = موقف السيارات
+initial-category-31 = رسوم الطرق
+initial-category-32 = النفقة
+initial-category-33 = معاش العجز
+initial-category-34 = معاش التقاعد
+initial-category-35 = المطاعم
+initial-category-36 = إيرادات الإيجار
+initial-category-37 = الراتب
+initial-category-38 = الصحة
+initial-category-39 = الرياضة
+initial-category-40 = الهاتف
+initial-category-41 = الطابع الضريبي
+initial-category-42 = النقل
+initial-category-43 = العطل
+initial-category-44 = الطبيب البيطري
+initial-category-45 = الملابس
+initial-budget-line-1 = الحياة اليومية
+initial-budget-line-2 = التأمينات
+initial-budget-line-3 = متفرقات
+initial-budget-line-4 = المركبات
+initial-budget-line-5 = السكن
+initial-budget-line-6 = المالية
+initial-budget-line-7 = الضرائب
+initial-budget-line-8 = الترفيه
+initial-budget-line-9 = الإيرادات
+initial-budget-line-10 = الصحة
+initial-payment-mode-1 = بطاقة مصرفية
+initial-payment-mode-2 = شيك
+initial-payment-mode-3 = نقدا
+initial-payment-mode-4 = اقتطاع مباشر
+initial-payment-mode-5 = إيداع
+initial-payment-mode-6 = سحب نقدي
+initial-payment-mode-7 = قسيمة دفع
+initial-payment-mode-8 = تحويل
+initial-assignment-1 = السيد
+initial-assignment-2 = السيدة
+initial-assignment-3 = الأطفال
+initial-assignment-4 = العائلة
+initial-assignment-5 = المنزل
+initial-assignment-6 = السيارة
+initial-assignment-7 = الحيوانات
+cheque-status-1 = لم يستخدم بعد
+cheque-status-2 = صادر
+cheque-status-3 = مقدم للتحصيل
+cheque-status-4 = قيد التحصيل
+cheque-status-5 = مدفوع / تمت مقاصته
+cheque-status-6 = مرفوض / غير مدفوع
+cheque-status-7 = موقوف
+cheque-status-8 = ملغى / متلف
+cheque-status-9 = متقادم
+cheque-status-10 = مفقود / مسروق
+cheque-status-11 = متنازع عليه
+cheque-status-12 = صدرت نسخة بديلة
+cheque-status-13 = معاد
+cheque-status-14 = غير معروف
+cheque-status-15 = آخر
+account-type-1 = حساب جار
+account-type-6 = حساب ادخار
+account-type-10 = وديعة لأجل
+account-type-11 = أخرى
+
+date-format = %d/%m/%Y
+date-format-short = %d/%m
+preferences-leaf-dates = تنسيق التاريخ
+preferences-field-dates = التواريخ:
+preferences-dates-language = حسب اللغة
+preferences-dates-hint = ينطبق على الشاشة والتقارير والجداول المصدَّرة. لا تتغير قاعدة بياناتك ولا نسخك الاحتياطية ولا ملفاتك المصرفية. مع 12/31/2026 تكتب الجداول المصدَّرة 2026-12-31 حتى لا يختلط اليوم بالشهر أبدًا. أما الحقول التي يُدخَل فيها التاريخ فتتبع إعدادات حاسوبك.

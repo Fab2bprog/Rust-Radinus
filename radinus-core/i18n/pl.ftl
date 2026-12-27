@@ -356,7 +356,7 @@ attachments-folder-warning =
 
 # ---------------------------------------------------------------------
 # Konta bankowe — F04, F06, F07, F08.
-# Literówki z wersji 1.9.3 („Bank Identifer Code”, „Solde initial
+# Literówki z wersji 1.9.3 („Bank Identifier Code”, „Solde initial
 # prevu”, „Est Cloturé”, spacja przed nawiasem przy IBAN) zostały
 # poprawione: decyzja Fabrice'a z 25/07/2026.
 # ---------------------------------------------------------------------
@@ -1803,7 +1803,7 @@ rib-field-establishment = Instytucja
 rib-field-branch = Oddział
 rib-field-number = Numer konta
 rib-field-key = Klucz RIB
-rib-field-bic = BIC (Bank Identifer Code)
+rib-field-bic = BIC (Bank Identifier Code)
 rib-field-iban = IBAN (International Bank Account Number )
 rib-conditions = Ważne warunki użytkowania, których należy bezwzględnie przestrzegać w razie wydruku
 rib-declaration = Ja, niżej podpisany użytkownik oprogramowania, oświadczam pod słowem honoru:
@@ -1999,7 +1999,7 @@ account-initial-balance-question =
 account-statistics-none = Brak transakcji
 
 # Czternaście wierszy jego Info(). Literówka „pengagés” z oryginału jest
-# poprawiona, decyzją Fabrice'a z 02/08/2026 — tak jak „Bank Identifer Code”
+# poprawiona, decyzją Fabrice'a z 02/08/2026 — tak jak „Bank Identifier Code”
 # na tej samej karcie.
 account-statistics =
     Łączna liczba transakcji na tym koncie: { $count }
@@ -3815,3 +3815,100 @@ charts-period-no-earning = Brak przychodów w tym okresie.
 window-period-charts-title = Wykresy — { menu-statistics-balance-analysis }
 cube-period-nothing = Brak danych do pokazania w tym okresie.
 window-period-cube-title = Widok 3D — { menu-statistics-balance-analysis }
+
+initial-category-1 = Żywność
+initial-category-2 = Ubezpieczenie
+initial-category-3 = Majsterkowanie
+initial-category-4 = Prezenty
+initial-category-5 = Fryzjer
+initial-category-6 = Połączenie internetowe
+initial-category-7 = Wydatki osobiste
+initial-category-8 = Różne
+initial-category-9 = Darowizny
+initial-category-10 = Artykuły gospodarstwa domowego
+initial-category-11 = Woda
+initial-category-12 = Prąd lub gaz
+initial-category-13 = Pożyczki
+initial-category-14 = Utrzymanie pojazdu
+initial-category-15 = Oszczędności
+initial-category-16 = Paliwo
+initial-category-17 = Koszty sądowe
+initial-category-18 = Opłaty bankowe
+initial-category-19 = Opłaty pocztowe
+initial-category-20 = Podatki
+initial-category-21 = Informatyka
+initial-category-22 = Odsetki
+initial-category-23 = Ogrodnictwo
+initial-category-24 = Książki i gazety
+initial-category-25 = Wynajem pojazdu
+initial-category-26 = Mieszkanie
+initial-category-27 = Rozrywka i widowiska
+initial-category-28 = Meble
+initial-category-29 = Ubezpieczenie zdrowotne
+initial-category-30 = Parking
+initial-category-31 = Opłaty drogowe
+initial-category-32 = Alimenty
+initial-category-33 = Renta inwalidzka
+initial-category-34 = Emerytura
+initial-category-35 = Restauracje
+initial-category-36 = Dochody z najmu
+initial-category-37 = Wynagrodzenie
+initial-category-38 = Zdrowie
+initial-category-39 = Sport
+initial-category-40 = Telefon
+initial-category-41 = Opłata skarbowa
+initial-category-42 = Transport
+initial-category-43 = Wakacje
+initial-category-44 = Weterynarz
+initial-category-45 = Odzież
+initial-budget-line-1 = Życie codzienne
+initial-budget-line-2 = Ubezpieczenia
+initial-budget-line-3 = Różne
+initial-budget-line-4 = Pojazdy
+initial-budget-line-5 = Mieszkanie
+initial-budget-line-6 = Finanse
+initial-budget-line-7 = Podatki
+initial-budget-line-8 = Rozrywka
+initial-budget-line-9 = Dochody
+initial-budget-line-10 = Zdrowie
+initial-payment-mode-1 = Karta bankowa
+initial-payment-mode-2 = Czek
+initial-payment-mode-3 = Gotówka
+initial-payment-mode-4 = Polecenie zapłaty
+initial-payment-mode-5 = Wpłata
+initial-payment-mode-6 = Wypłata gotówki
+initial-payment-mode-7 = Blankiet wpłaty
+initial-payment-mode-8 = Przelew
+initial-assignment-1 = Pan
+initial-assignment-2 = Pani
+initial-assignment-3 = Dzieci
+initial-assignment-4 = Rodzina
+initial-assignment-5 = Dom
+initial-assignment-6 = Samochód
+initial-assignment-7 = Zwierzęta
+cheque-status-1 = Jeszcze nieużyty
+cheque-status-2 = Wystawiony
+cheque-status-3 = Złożony do inkasa
+cheque-status-4 = W trakcie inkasa
+cheque-status-5 = Zapłacony / Rozliczony
+cheque-status-6 = Odrzucony / Niezapłacony
+cheque-status-7 = Zastrzeżony
+cheque-status-8 = Anulowany / Zniszczony
+cheque-status-9 = Przedawniony
+cheque-status-10 = Zgubiony / Skradziony
+cheque-status-11 = Sporny
+cheque-status-12 = Wydano duplikat
+cheque-status-13 = Zwrócony
+cheque-status-14 = Nieznany
+cheque-status-15 = Inny
+account-type-1 = Konto osobiste
+account-type-6 = Konto oszczędnościowe
+account-type-10 = Lokata terminowa
+account-type-11 = Inne
+
+date-format = %d.%m.%Y
+date-format-short = %d.%m
+preferences-leaf-dates = Format daty
+preferences-field-dates = Daty:
+preferences-dates-language = Zgodnie z językiem
+preferences-dates-hint = Dotyczy ekranu, raportów i eksportowanych tabel. Baza danych, kopie zapasowe i pliki bankowe się nie zmieniają. Przy 12/31/2026 eksportowane tabele zawierają 2026-12-31, aby nigdy nie pomylić dnia z miesiącem. Pola, w których wpisuje się datę, stosują ustawienia komputera.

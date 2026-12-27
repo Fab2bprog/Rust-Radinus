@@ -1193,6 +1193,12 @@ const CHEQUE_KEYS: &[&str] = &[
     "cube-hint",
     "charts-period-title",
     "charts-subject",
+    "date-format",
+    "date-format-short",
+    "preferences-leaf-dates",
+    "preferences-field-dates",
+    "preferences-dates-language",
+    "preferences-dates-hint",
     "window-cushion-title",
     "cushion-question",
     "cushion-accounts-title",
@@ -1832,6 +1838,10 @@ pub fn dictionary(language: Language, kind: Option<&str>) -> Dictionary {
             i18n::text_with(language, key, "modifier", &modifier),
         );
     }
+    // Le format des dates choisi passe devant celui de la langue (P-92).
+    let (full, short) = i18n::date_format().patterns(language);
+    texts.insert("date-format".to_string(), full);
+    texts.insert("date-format-short".to_string(), short);
     if let Some(kind) = kind {
         for key in ABOUT_KEYS {
             texts.insert((*key).to_string(), i18n::about(language, key, kind));

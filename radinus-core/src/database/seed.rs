@@ -7,7 +7,14 @@
 //! 24/07/2026 after an earlier English-named version broke backup
 //! compatibility). The *label values* below are the original French
 //! nomenclature data, copied verbatim from the dossier.
+//!
+//! **A new database speaks the language chosen** (Fabrice, 27/12/2026, P-90):
+//! assignments, payment modes, budget lines and categories are written from the
+//! `initial-*` messages ([`seed_initial_data_in`]). The ids never change, and
+//! nothing else is translated here: shops and banks are names, and the closed
+//! lists are translated on display, by their id.
 
+use crate::i18n::{self, Language};
 use rusqlite::{Connection, Result};
 
 const TYPES_COMPTE: &[(i64, &str)] = &[
@@ -59,7 +66,7 @@ const MODES_OPERATION: &[(i64, &str)] = &[
 ];
 
 const POSTES_BUDGET: &[(i64, &str)] = &[
-    (1, "Vie de tout les jours"),
+    (1, "Vie de tous les jours"),
     (2, "Assurances"),
     (3, "Divers"),
     (4, "Véhicules"),
@@ -298,11 +305,31 @@ fn insert_pairs(
     Ok(())
 }
 
-fn insert_categories(conn: &Connection) -> Result<()> {
+/// The word of an initial value in `language`; the French one if it is missing.
+fn initial(language: Language, kind: &str, id: i64, french: &str) -> String {
+    Some(i18n::text(language, &format!("initial-{kind}-{id}")))
+        .filter(|word| !word.is_empty())
+        .unwrap_or_else(|| french.to_string())
+}
+
+fn insert_translated(
+    conn: &Connection,
+    (table, id_col, kind): (&str, &str, &str),
+    rows: &[(i64, &str)],
+    language: Language,
+) -> Result<()> {
+    let mut stmt = conn.prepare(&format!("INSERT INTO {table} ({id_col}, Libelle) VALUES (?1, ?2)"))?;
+    for (id, french) in rows {
+        stmt.execute((id, initial(language, kind, *id, french)))?;
+    }
+    Ok(())
+}
+
+fn insert_categories(conn: &Connection, language: Language) -> Result<()> {
     let mut stmt =
         conn.prepare("INSERT INTO Categorie (IDCategorie, Libelle, IDPosteBudget) VALUES (?1, ?2, ?3)")?;
     for (id, label, id_poste_budget) in CATEGORIES {
-        stmt.execute((id, label, id_poste_budget))?;
+        stmt.execute((id, initial(language, "category", *id, label), id_poste_budget))?;
     }
     Ok(())
 }
@@ -366,21 +393,20 @@ fn insert_statuts_cheque(conn: &Connection) -> Result<()> {
 /// user has since edited or added (02_BASE_DE_DONNEES.md §2 "Contenu initial
 /// au premier lancement").
 pub fn seed_initial_data(conn: &Connection) -> Result<()> {
+    seed_initial_data_in(conn, Language::French)
+}
+
+/// The same, with the user's own lists in the language of the new database.
+pub fn seed_initial_data_in(conn: &Connection, language: Language) -> Result<()> {
     seed_types_compte(conn)?;
     seed_statuts_operation(conn)?;
     seed_verifications(conn)?;
-    insert_pairs(conn, "Affectation", "IDAffectation", "Libelle", AFFECTATIONS)?;
-    insert_pairs(
-        conn,
-        "ModeOperation",
-        "IDModeOperation",
-        "Libelle",
-        MODES_OPERATION,
-    )?;
-    insert_pairs(conn, "PosteBudget", "IDPosteBudget", "Libelle", POSTES_BUDGET)?;
+    insert_translated(conn, ("Affectation", "IDAffectation", "assignment"), AFFECTATIONS, language)?;
+    insert_translated(conn, ("ModeOperation", "IDModeOperation", "payment-mode"), MODES_OPERATION, language)?;
+    insert_translated(conn, ("PosteBudget", "IDPosteBudget", "budget-line"), POSTES_BUDGET, language)?;
     insert_pairs(conn, "Tiers", "IDTiers", "Libelle", TIERS)?;
     insert_pairs(conn, "Banques", "IDBanques", "NomBanque", BANQUES)?;
-    insert_categories(conn)?;
+    insert_categories(conn, language)?;
     insert_statuts_cheque(conn)?;
 
     // The single Parametres row. The two version numbers mean different
@@ -392,8 +418,8 @@ pub fn seed_initial_data(conn: &Connection) -> Result<()> {
         "INSERT INTO Parametres \
          (IDParametres, RunOnce, InitValDefaut, VerSoftMajeur, \
           VerSoftMineur, VerSoftDebug, VerDataBase, UtiliseLangue) \
-         VALUES (1, 1, 1, 2, 0, 0, ?1, 5)",
-        [super::schema::CURRENT_SCHEMA_VERSION],
+         VALUES (1, 1, 1, 2, 0, 0, ?1, ?2)",
+        (super::schema::CURRENT_SCHEMA_VERSION, language.code()),
     )?;
 
     Ok(())
@@ -516,5 +542,74 @@ mod tests {
             )
             .unwrap();
         assert_eq!(version, super::super::schema::CURRENT_SCHEMA_VERSION);
+    }
+
+    fn labels(conn: &Connection, table: &str, id: &str, label: &str) -> Vec<(i64, String)> {
+        conn.prepare(&format!("SELECT {id}, {label} FROM {table} ORDER BY {id}"))
+            .unwrap()
+            .query_map([], |row| Ok((row.get(0)?, row.get(1)?)))
+            .unwrap()
+            .map(|row| row.unwrap())
+            .collect()
+    }
+
+    /// Dix-huit bases neuves : rien ne manque, rien n'est en double, et seuls
+    /// les mots changent.
+    #[test]
+    fn a_new_database_speaks_its_language() {
+        let french = seeded_conn();
+        let own = [
+            ("Affectation", "IDAffectation", "assignment"),
+            ("ModeOperation", "IDModeOperation", "payment-mode"),
+            ("PosteBudget", "IDPosteBudget", "budget-line"),
+            ("Categorie", "IDCategorie", "category"),
+        ];
+        for language in crate::i18n::Language::all() {
+            let conn = Connection::open_in_memory().unwrap();
+            migrate(&conn).unwrap();
+            seed_initial_data_in(&conn, language).unwrap();
+            for (table, id, kind) in own {
+                let (found, original) = (labels(&conn, table, id, "Libelle"), labels(&french, table, id, "Libelle"));
+                assert_eq!(found.len(), original.len());
+                let mut seen = std::collections::HashSet::new();
+                for ((key, word), (same, _)) in found.iter().zip(&original) {
+                    assert_eq!(key, same);
+                    assert_eq!(*word, crate::i18n::text(language, &format!("initial-{kind}-{key}")), "{language:?} {kind} {key}");
+                    assert!(!word.is_empty() && word.chars().count() <= 50, "{language:?} {word}");
+                    assert!(seen.insert(word.to_lowercase()), "{language:?} : {word} deux fois");
+                }
+            }
+            // Le poste d'une catégorie, les magasins, les banques : inchangés.
+            assert_eq!(
+                labels(&conn, "Categorie", "IDCategorie", "CAST(IDPosteBudget AS TEXT)"),
+                labels(&french, "Categorie", "IDCategorie", "CAST(IDPosteBudget AS TEXT)")
+            );
+            assert_eq!(labels(&conn, "Tiers", "IDTiers", "Libelle"), labels(&french, "Tiers", "IDTiers", "Libelle"));
+            assert_eq!(labels(&conn, "Banques", "IDBanques", "NomBanque"), labels(&french, "Banques", "IDBanques", "NomBanque"));
+        }
+        assert_eq!(labels(&french, "PosteBudget", "IDPosteBudget", "Libelle")[0].1, "Vie de tous les jours");
+        for (rank, (_, label, _)) in CATEGORIES.iter().enumerate() {
+            assert_eq!(labels(&french, "Categorie", "IDCategorie", "Libelle")[rank].1, *label);
+        }
+    }
+
+    /// Les deux listes fermées, dans les dix-huit langues, par leur clef.
+    #[test]
+    fn the_closed_lists_are_translated_on_display() {
+        use crate::i18n::{account_type_label, cheque_status_label};
+        for language in crate::i18n::Language::all() {
+            assert!(STATUTS_CHEQUE.iter().all(|(id, _, _)| cheque_status_label(language, *id).is_some()), "{language:?}");
+            assert!([1, 6, 10, 11].iter().all(|id| account_type_label(language, *id).is_some()), "{language:?}");
+            // Livret A, PEL… : des produits français, qui gardent leur nom.
+            assert_eq!(account_type_label(language, 2), None);
+        }
+        for (id, label, _) in STATUTS_CHEQUE {
+            assert_eq!(cheque_status_label(Language::French, *id).as_deref(), Some(*label));
+        }
+        for id in [1, 6, 10, 11] {
+            let french = TYPES_COMPTE.iter().find(|(key, _)| *key == id).unwrap().1;
+            assert_eq!(account_type_label(Language::French, id).as_deref(), Some(french));
+        }
+        assert_eq!(cheque_status_label(Language::English, 99), None);
     }
 }

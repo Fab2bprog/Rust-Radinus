@@ -372,8 +372,8 @@ pub struct Written {
     pub payments: Vec<Paid>,
 }
 
-fn written_day(day: NaiveDate) -> String {
-    day.format("%d/%m/%Y").to_string()
+fn written_day(day: NaiveDate, language: Language) -> String {
+    i18n::date_text(language, day)
 }
 
 fn rhythm_key(rhythm: Rhythm) -> String {
@@ -384,7 +384,7 @@ fn rhythm_key(rhythm: Rhythm) -> String {
 fn detail(entry: &Entry, language: Language) -> String {
     let label = |key: &str| i18n::text(language, key);
     let dated = |key: &str, day: NaiveDate| {
-        i18n::message_of(language, key, &[("date", &written_day(day))], &[])
+        i18n::message_of(language, key, &[("date", &written_day(day, language))], &[])
     };
     let Some(found) = &entry.found else {
         return label("regular-manual");
@@ -456,7 +456,7 @@ fn write(reading: Reading, study: &Study, today: NaiveDate, language: Language) 
             .rev()
             .take(PAYMENTS_SHOWN)
             .map(|payment| Paid {
-                day: written_day(payment.day),
+                day: written_day(payment.day, language),
                 amount: write(payment.amount),
                 label: payment.label.clone(),
             })
@@ -694,7 +694,7 @@ fn chart(reading: &Reading, today: NaiveDate, language: Language) -> String {
                 }
                 rows
             };
-            HoverPoint { x: x(day), title: written_day(day), rows }
+            HoverPoint { x: x(day), title: written_day(day, language), rows }
         })
         .collect();
     out.push_str(&loan_charts::hover(&frame, &hovered));
@@ -856,7 +856,7 @@ pub fn pdf(
     let label = |key: &str| i18n::text(language, key);
     let write = |amount: i64| money::format(amount, language);
     let mut out = String::new();
-    let made_on = [("date", &*written_day(today))];
+    let made_on = [("date", &*written_day(today, language))];
     for (name, value) in [
         ("titre", label("window-regular-title")),
         ("sous-titre", i18n::message_of(language, "loan-report-made-on", &made_on, &[])),
@@ -960,7 +960,7 @@ pub fn book(
     let mut result = Sheet::new(label("holiday-sheet-result"));
     result.widths = vec![34.0, 24.0, 28.0];
     let mut rows = settings(&reading, study, language);
-    rows.push(vec![label("tobacco-field-start"), written_day(today)]);
+    rows.push(vec![label("tobacco-field-start"), written_day(today, language)]);
     rows.extend(tiles(&reading, language).into_iter().map(|tile| vec![tile.label, tile.yearly, tile.monthly]));
     for row in rows {
         result.rows.push(
@@ -1112,7 +1112,7 @@ mod tests {
         // phrase, au centime.
         let points = loan_charts::hovered(&result.chart);
         assert_eq!(points[0].1, [format!("déjà payé : {}", euros(0))]);
-        let now = points.iter().find(|(title, _)| *title == written_day(today())).unwrap();
+        let now = points.iter().find(|(title, _)| *title == written_day(today(), Language::French)).unwrap();
         assert!(now.1.len() == 1 && now.1[0].starts_with("déjà payé : "));
         let last = points.last().unwrap();
         assert_eq!(last.1.len(), 3);

@@ -141,6 +141,12 @@ pub struct SoftwareConfig {
     /// taille de l'affichage : il dit l'écran et les yeux, pas les comptes.
     #[serde(default)]
     pub appearance: Option<String>,
+
+    /// **Le format des dates** (Fabrice, 27/12/2026, P-92), par sa clef
+    /// ([`crate::i18n::DateFormat`]). `None`, ou un mot inconnu : celui de la
+    /// langue.
+    #[serde(default)]
+    pub date_format: Option<String>,
 }
 
 /// Les quatre apparences de Radinus (P-80).
@@ -279,6 +285,14 @@ impl SoftwareConfig {
         self.appearance
             .as_deref()
             .and_then(Appearance::from_key)
+            .unwrap_or_default()
+    }
+
+    /// Le format des dates choisi ; celui de la langue si rien n'est choisi.
+    pub fn date_format(&self) -> crate::i18n::DateFormat {
+        self.date_format
+            .as_deref()
+            .and_then(crate::i18n::DateFormat::from_key)
             .unwrap_or_default()
     }
 
@@ -990,6 +1004,7 @@ mod tests {
             duplicates: Some(serde_json::json!({ "max_days": 3, "likeness": "strict" })),
             from_history: None,
             appearance: Some("sepia".to_string()),
+            date_format: Some("month-slash".to_string()),
         };
         write_config(&root, &config).unwrap();
 
@@ -1366,6 +1381,20 @@ mod tests {
         }
         let edited: SoftwareConfig = serde_json::from_str(r#"{"appearance":"rose"}"#).unwrap();
         assert_eq!(edited.appearance(), Appearance::System);
+    }
+
+    /// Un fichier d'avant, ou un mot inconnu : le format de la langue.
+    #[test]
+    fn the_date_format_defaults_to_the_language() {
+        use crate::i18n::DateFormat;
+        for (written, expected) in [
+            ("{}", DateFormat::Language),
+            (r#"{"date_format":"rose"}"#, DateFormat::Language),
+            (r#"{"date_format":"month-slash"}"#, DateFormat::MonthSlash),
+        ] {
+            let config: SoftwareConfig = serde_json::from_str(written).unwrap();
+            assert_eq!(config.date_format(), expected, "{written}");
+        }
     }
 
     /// **Les préférences des doublons** (29/10/2026) : gardées d'un lancement

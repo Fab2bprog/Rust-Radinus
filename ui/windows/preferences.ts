@@ -48,6 +48,7 @@ const languageField = element<HTMLSelectElement>("language");
 const zoomField = element<HTMLInputElement>("zoom");
 /// Le thème (30/10/2026) : « system », « light », « sepia » ou « dark ».
 const appearanceField = element<HTMLSelectElement>("appearance");
+const datesField = element<HTMLSelectElement>("dates");
 const verificationField = element<HTMLSelectElement>("verification");
 
 /// Le zoom que la base porte. Les bornes viennent du noyau : la fenêtre ne
@@ -78,6 +79,7 @@ const CHOICES: [string, string][] = [
 /// « Outils » (09/10/2026) et « Réinitialisation ».
 const LEAVES: [string, string, string][] = [
   ["language", "preferences-leaf-language", "preferences-branch-display"],
+  ["dates", "preferences-leaf-dates", "preferences-branch-display"],
   ["currency", "preferences-leaf-currency", "preferences-branch-display"],
   ["zoom", "preferences-leaf-zoom", "preferences-branch-display"],
   ["appearance", "preferences-leaf-appearance", "preferences-branch-display"],
@@ -126,6 +128,7 @@ let reserve = {
   language: "",
   zoom: "",
   appearance: "",
+  dates: "",
   verification: "",
   electricity: "",
   qifOrder: "",
@@ -150,6 +153,7 @@ function current(): {
   language: string;
   zoom: string;
   appearance: string;
+  dates: string;
   verification: string;
   electricity: string;
   qifOrder: string;
@@ -165,6 +169,7 @@ function current(): {
     language: languageField.value,
     zoom: zoomField.value,
     appearance: appearanceField.value,
+    dates: datesField.value,
     verification: verificationField.value,
     // Les cinq champs du tarif, en un seul texte : la fenêtre se sait
     // modifiée en comparant, comme pour les autres feuilles.
@@ -327,6 +332,7 @@ function modified(): boolean {
     now.language !== reserve.language ||
     now.zoom !== reserve.zoom ||
     now.appearance !== reserve.appearance ||
+    now.dates !== reserve.dates ||
     now.verification !== reserve.verification ||
     now.electricity !== reserve.electricity ||
     now.qifOrder !== reserve.qifOrder ||
@@ -531,6 +537,7 @@ async function load(): Promise<void> {
     showZoom();
     // Le thème : un réglage du logiciel, lu même sans base.
     appearanceField.value = await invoke<string>("preferences_appearance");
+    datesField.value = await invoke<string>("preferences_date_format");
 
     const languages = await invoke<LanguageRow[]>("available_languages");
     // Le même ordre qu'au premier lancement : c'est la même liste, elle se
@@ -669,6 +676,11 @@ async function save(): Promise<void> {
       // bouge sous les yeux de l'utilisateur.
       await invoke("save_preferences_zoom", { factor: Number(now.zoom) });
     }
+    // Le format des dates rhabille toutes les fenêtres, et celle-ci relit alors
+    // ses réglages : il vient après que tous les autres sont écrits.
+    if (now.dates !== reserve.dates) {
+      await invoke("save_preferences_date_format", { choice: now.dates });
+    }
     reserve = now;
     say(t("preferences-saved"));
   } catch (error) {
@@ -782,6 +794,10 @@ async function dress(): Promise<void> {
     ["language-label", "preferences-field-language"],
     ["currency-label", "preferences-field-currency"],
     ["custom-label", "preferences-field-custom"],
+    ["dates-title", "preferences-leaf-dates"],
+    ["dates-label", "preferences-field-dates"],
+    ["dates-language", "preferences-dates-language"],
+    ["dates-hint", "preferences-dates-hint"],
     ["zoom-title", "preferences-leaf-zoom"],
     ["zoom-label", "preferences-field-zoom"],
     ["zoom-hint", "preferences-zoom-hint"],

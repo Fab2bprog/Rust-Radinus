@@ -345,7 +345,7 @@ attachments-folder-warning =
 
 # ---------------------------------------------------------------------
 # Bankkonten — F04, F06, F07, F08.
-# Die Tippfehler der Version 1.9.3 („Bank Identifer Code“, „Solde
+# Die Tippfehler der Version 1.9.3 („Bank Identifier Code“, „Solde
 # initial prevu“, „Est Cloturé“, das Leerzeichen vor der Klammer der IBAN)
 # sind korrigiert: Entscheidung von Fabrice vom 25/07/2026.
 # ---------------------------------------------------------------------
@@ -1750,7 +1750,7 @@ rib-field-establishment = Institut
 rib-field-branch = Filiale
 rib-field-number = Kontonummer
 rib-field-key = RIB-Prüfziffer
-rib-field-bic = BIC (Bank Identifer Code)
+rib-field-bic = BIC (Bank Identifier Code)
 rib-field-iban = IBAN (International Bank Account Number )
 rib-conditions = Wichtige Nutzungsbedingungen, die im Fall eines Ausdrucks zwingend einzuhalten sind
 rib-declaration = Ich, der unterzeichnende Benutzer der Software, erkläre an Eides statt:
@@ -1945,7 +1945,7 @@ account-statistics-none = Keine Transaktion
 
 # Die vierzehn Zeilen seines Info(). Der Tippfehler „pengagés“ des Originals
 # ist korrigiert, nach Entscheidung von Fabrice vom 02/08/2026 — wie „Bank
-# Identifer Code“ auf ebendiesem Blatt.
+# Identifier Code“ auf ebendiesem Blatt.
 account-statistics =
     Gesamtzahl der Transaktionen in diesem Konto: { $count }
     { "" }
@@ -3671,3 +3671,100 @@ charts-period-no-earning = Keine Einnahmen in diesem Zeitraum.
 window-period-charts-title = Diagramme — { menu-statistics-balance-analysis }
 cube-period-nothing = In diesem Zeitraum gibt es nichts anzuzeigen.
 window-period-cube-title = 3D-Ansicht — { menu-statistics-balance-analysis }
+
+initial-category-1 = Lebensmittel
+initial-category-2 = Versicherung
+initial-category-3 = Heimwerken
+initial-category-4 = Geschenke
+initial-category-5 = Friseur
+initial-category-6 = Internetanschluss
+initial-category-7 = Persönliche Ausgaben
+initial-category-8 = Verschiedenes
+initial-category-9 = Spenden
+initial-category-10 = Drogerie
+initial-category-11 = Wasser
+initial-category-12 = Strom oder Gas
+initial-category-13 = Kredite
+initial-category-14 = Fahrzeugwartung
+initial-category-15 = Sparen
+initial-category-16 = Kraftstoff
+initial-category-17 = Gerichtskosten
+initial-category-18 = Bankgebühren
+initial-category-19 = Porto
+initial-category-20 = Steuern
+initial-category-21 = Computer
+initial-category-22 = Zinsen
+initial-category-23 = Garten
+initial-category-24 = Bücher und Zeitungen
+initial-category-25 = Fahrzeugmiete
+initial-category-26 = Wohnen
+initial-category-27 = Freizeit und Veranstaltungen
+initial-category-28 = Möbel
+initial-category-29 = Krankenversicherung
+initial-category-30 = Parken
+initial-category-31 = Maut
+initial-category-32 = Unterhalt
+initial-category-33 = Invalidenrente
+initial-category-34 = Altersrente
+initial-category-35 = Restaurants
+initial-category-36 = Mieteinnahmen
+initial-category-37 = Gehalt
+initial-category-38 = Gesundheit
+initial-category-39 = Sport
+initial-category-40 = Telefon
+initial-category-41 = Gebührenmarke
+initial-category-42 = Verkehrsmittel
+initial-category-43 = Urlaub
+initial-category-44 = Tierarzt
+initial-category-45 = Kleidung
+initial-budget-line-1 = Alltag
+initial-budget-line-2 = Versicherungen
+initial-budget-line-3 = Verschiedenes
+initial-budget-line-4 = Fahrzeuge
+initial-budget-line-5 = Wohnen
+initial-budget-line-6 = Finanzen
+initial-budget-line-7 = Steuern
+initial-budget-line-8 = Freizeit
+initial-budget-line-9 = Einnahmen
+initial-budget-line-10 = Gesundheit
+initial-payment-mode-1 = Bankkarte
+initial-payment-mode-2 = Scheck
+initial-payment-mode-3 = Bargeld
+initial-payment-mode-4 = Lastschrift
+initial-payment-mode-5 = Einzahlung
+initial-payment-mode-6 = Barabhebung
+initial-payment-mode-7 = Zahlschein
+initial-payment-mode-8 = Überweisung
+initial-assignment-1 = Herr
+initial-assignment-2 = Frau
+initial-assignment-3 = Kinder
+initial-assignment-4 = Familie
+initial-assignment-5 = Haus
+initial-assignment-6 = Auto
+initial-assignment-7 = Haustiere
+cheque-status-1 = Noch nicht verwendet
+cheque-status-2 = Ausgestellt
+cheque-status-3 = Zum Einzug eingereicht
+cheque-status-4 = In Einzug
+cheque-status-5 = Bezahlt / Verrechnet
+cheque-status-6 = Abgelehnt / Unbezahlt
+cheque-status-7 = Gesperrt
+cheque-status-8 = Storniert / Vernichtet
+cheque-status-9 = Verjährt
+cheque-status-10 = Verloren / Gestohlen
+cheque-status-11 = Strittig
+cheque-status-12 = Duplikat ausgestellt
+cheque-status-13 = Zurückgegeben
+cheque-status-14 = Unbekannt
+cheque-status-15 = Sonstiges
+account-type-1 = Girokonto
+account-type-6 = Sparkonto
+account-type-10 = Festgeldkonto
+account-type-11 = Sonstige
+
+date-format = %d.%m.%Y
+date-format-short = %d.%m.
+preferences-leaf-dates = Datumsformat
+preferences-field-dates = Datum:
+preferences-dates-language = Je nach Sprache
+preferences-dates-hint = Gilt für den Bildschirm, die Berichte und exportierte Tabellen. Ihre Datenbank, Ihre Sicherungen und Ihre Bankdateien ändern sich nicht. Bei 12/31/2026 steht in exportierten Tabellen 2026-12-31, damit Tag und Monat nie verwechselt werden. Die Felder zur Datumseingabe richten sich nach Ihrem Computer.

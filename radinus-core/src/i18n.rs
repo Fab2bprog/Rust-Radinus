@@ -674,6 +674,119 @@ const MONTHS: [&str; 12] = [
     "month-december",
 ];
 
+/// **Le format des dates choisi** (Fabrice, 27/12/2026, P-92). Un réglage du
+/// logiciel, comme la langue ; `Language` laisse décider le fichier de langue.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum DateFormat {
+    #[default]
+    Language,
+    DaySlash,
+    /// L'ordre américain : le mois d'abord.
+    MonthSlash,
+    DayDot,
+    DayDash,
+    YearDash,
+}
+
+impl DateFormat {
+    pub const ALL: [DateFormat; 6] = [
+        DateFormat::Language,
+        DateFormat::DaySlash,
+        DateFormat::MonthSlash,
+        DateFormat::DayDot,
+        DateFormat::DayDash,
+        DateFormat::YearDash,
+    ];
+
+    /// Le mot qui voyage vers la fenêtre et dans la configuration.
+    pub fn key(self) -> &'static str {
+        match self {
+            DateFormat::Language => "language",
+            DateFormat::DaySlash => "day-slash",
+            DateFormat::MonthSlash => "month-slash",
+            DateFormat::DayDot => "day-dot",
+            DateFormat::DayDash => "day-dash",
+            DateFormat::YearDash => "year-dash",
+        }
+    }
+
+    pub fn from_key(key: &str) -> Option<DateFormat> {
+        DateFormat::ALL.into_iter().find(|one| one.key() == key)
+    }
+
+    /// La date entière, puis le jour et le mois seuls.
+    pub fn patterns(self, language: Language) -> (String, String) {
+        let (full, short) = match self {
+            DateFormat::Language => return (text(language, "date-format"), text(language, "date-format-short")),
+            DateFormat::DaySlash => ("%d/%m/%Y", "%d/%m"),
+            DateFormat::MonthSlash => ("%m/%d/%Y", "%m/%d"),
+            DateFormat::DayDot => ("%d.%m.%Y", "%d.%m."),
+            DateFormat::DayDash => ("%d-%m-%Y", "%d-%m"),
+            DateFormat::YearDash => ("%Y-%m-%d", "%m-%d"),
+        };
+        (full.to_string(), short.to_string())
+    }
+
+    /// **Le même format, dans un fichier.** Le mois d'abord y devient
+    /// 2026-04-03 : 04/03/2026 se relirait 4 mars, sans un mot.
+    pub fn in_a_file(self) -> DateFormat {
+        if self == DateFormat::MonthSlash { DateFormat::YearDash } else { self }
+    }
+}
+
+static DATE_FORMAT: RwLock<DateFormat> = RwLock::new(DateFormat::Language);
+
+thread_local! {
+    static WRITING_A_FILE: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+pub fn set_date_format(format: DateFormat) {
+    if let Ok(mut held) = DATE_FORMAT.write() {
+        *held = format;
+    }
+}
+
+/// Le format en cours — celui des fichiers, le temps de [`in_a_file`].
+pub fn date_format() -> DateFormat {
+    let chosen = DATE_FORMAT.read().map(|held| *held).unwrap_or_default();
+    if WRITING_A_FILE.get() { chosen.in_a_file() } else { chosen }
+}
+
+/// **Bâtit ce qui partira dans un tableur.** Toutes les dates écrites pendant ce
+/// temps prennent le format des fichiers.
+pub fn in_a_file<T>(build: impl FnOnce() -> T) -> T {
+    let before = WRITING_A_FILE.replace(true);
+    let built = build();
+    WRITING_A_FILE.set(before);
+    built
+}
+
+/// **Une date telle qu'on la montre** : le format choisi dans les Préférences,
+/// ou l'habitude de la langue — 27/12/2026 en français, 27.12.2026 en allemand,
+/// 2026-12-27 en suédois (Fabrice, 27/12/2026, P-91 et P-92).
+///
+/// ⚠ **Pour l'écran et le papier seulement.** Une date qui sera relue — la base,
+/// une sauvegarde, un fichier OFX, QIF ou CSV — ne passe jamais par ici.
+pub fn date_text(language: Language, day: time_compute::NaiveDate) -> String {
+    in_pattern(&date_format().patterns(language).0, "%d/%m/%Y", day)
+}
+
+/// Le jour et le mois seuls, sous un graphique : 27/12.
+pub fn day_and_month(language: Language, day: time_compute::NaiveDate) -> String {
+    in_pattern(&date_format().patterns(language).1, "%d/%m", day)
+}
+
+/// Le modèle vient d'un fichier de langue : on n'y remplace que trois signes, et
+/// un modèle absent rend la forme française.
+fn in_pattern(pattern: &str, french: &str, day: time_compute::NaiveDate) -> String {
+    use time_compute::Datelike;
+    let pattern = if pattern.contains("%d") { pattern } else { french };
+    pattern
+        .replace("%d", &format!("{:02}", day.day()))
+        .replace("%m", &format!("{:02}", day.month()))
+        .replace("%Y", &format!("{:04}", day.year()))
+}
+
 /// Les deux-points d'une ligne « nom : montant », avec l'espace que le
 /// français met devant et que les autres langues n'y mettent pas.
 pub fn colon(language: Language) -> &'static str {
@@ -750,9 +863,75 @@ pub fn status_label(language: Language, id: i64) -> Option<String> {
     message(language, key, None)
 }
 
+/// Le mot d'un type de compte, par sa clef (Fabrice, 27/12/2026). « Livret A »,
+/// « PEL » et les autres produits français n'ont pas de traduction : `None`, et
+/// l'appelant garde le nom de la base.
+pub fn account_type_label(language: Language, id: i64) -> Option<String> {
+    match id {
+        1 | 6 | 10 | 11 => message(language, &format!("account-type-{id}"), None),
+        _ => None,
+    }
+}
+
+/// Le mot d'un statut de chèque, par sa clef.
+pub fn cheque_status_label(language: Language, id: i64) -> Option<String> {
+    (1..=15)
+        .contains(&id)
+        .then(|| message(language, &format!("cheque-status-{id}"), None))
+        .flatten()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Le français n'a pas bougé d'un signe ; les autres suivent leur usage.
+    #[test]
+    fn a_date_follows_its_language() {
+        let day = time_compute::NaiveDate::from_ymd_opt(2026, 3, 7).unwrap();
+        for (tag, full, short) in [
+            ("fr", "07/03/2026", "07/03"),
+            ("en", "07/03/2026", "07/03"),
+            ("de", "07.03.2026", "07.03."),
+            ("nl", "07-03-2026", "07-03"),
+            ("sv", "2026-03-07", "03-07"),
+        ] {
+            let language = Language::from_tag(tag);
+            assert_eq!((date_text(language, day).as_str(), day_and_month(language, day).as_str()), (full, short), "{tag}");
+        }
+        for language in Language::all() {
+            let (full, short) = (date_text(language, day), day_and_month(language, day));
+            assert!(full.contains("2026") && full.contains("07") && full.contains("03") && full.len() == 10, "{full}");
+            assert!(short.contains("07") && short.contains("03") && !full.contains('%') && !short.contains('%'), "{short}");
+        }
+    }
+
+    /// Les formats choisis. Sans toucher au réglage : il est commun à tous les
+    /// tests qui tournent en même temps.
+    #[test]
+    fn a_chosen_format_wins_over_the_language() {
+        let day = time_compute::NaiveDate::from_ymd_opt(2026, 4, 3).unwrap();
+        for (format, full, short) in [
+            (DateFormat::DaySlash, "03/04/2026", "03/04"),
+            (DateFormat::MonthSlash, "04/03/2026", "04/03"),
+            (DateFormat::DayDot, "03.04.2026", "03.04."),
+            (DateFormat::DayDash, "03-04-2026", "03-04"),
+            (DateFormat::YearDash, "2026-04-03", "04-03"),
+        ] {
+            for language in [Language::French, Language::from_tag("de"), Language::from_tag("sv")] {
+                let (one, other) = format.patterns(language);
+                assert_eq!((in_pattern(&one, "", day).as_str(), in_pattern(&other, "", day).as_str()), (full, short));
+            }
+        }
+        for format in DateFormat::ALL {
+            assert_eq!(DateFormat::from_key(format.key()), Some(format));
+            // Un fichier ne porte jamais le mois en premier.
+            assert!(!format.in_a_file().patterns(Language::French).0.starts_with("%m"));
+        }
+        assert_eq!(DateFormat::from_key("rose"), None);
+        assert_eq!(in_a_file(|| 7), 7);
+        assert!(!WRITING_A_FILE.get(), "le format des fichiers ne dure que le temps du fichier");
+    }
 
     #[test]
     fn les_quatre_verifications_se_traduisent_par_leur_clef() {

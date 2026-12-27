@@ -87,12 +87,9 @@ fn columns(from: NaiveDate, to: NaiveDate) -> Columns {
     Columns { step, starts, to }
 }
 
-fn date_text(day: NaiveDate) -> String {
-    day.format("%d/%m/%Y").to_string()
-}
-
-fn span_text(from: NaiveDate, to: NaiveDate) -> String {
-    if from == to { date_text(from) } else { format!("{} – {}", date_text(from), date_text(to)) }
+fn span_text(from: NaiveDate, to: NaiveDate, language: Language) -> String {
+    let day = |day| i18n::date_text(language, day);
+    if from == to { day(from) } else { format!("{} – {}", day(from), day(to)) }
 }
 
 impl Columns {
@@ -104,14 +101,14 @@ impl Columns {
         let count = self.starts.len();
         let short = short_months(names, language);
         let label = |day: &NaiveDate| match self.step {
-            Step::Day | Step::Week => day.format("%d/%m").to_string(),
+            Step::Day | Step::Week => i18n::day_and_month(language, *day),
             Step::Month if count <= 12 => short[day.month0() as usize].clone(),
             Step::Month => day.format("%m/%y").to_string(),
             Step::Year => day.year().to_string(),
         };
         let title = |slot: usize, day: &NaiveDate| match self.step {
-            Step::Day => date_text(*day),
-            Step::Week => span_text(*day, self.last_day(slot)),
+            Step::Day => i18n::date_text(language, *day),
+            Step::Week => span_text(*day, self.last_day(slot), language),
             Step::Month => i18n::month_and_year(language, *day),
             Step::Year => day.year().to_string(),
         };
@@ -259,7 +256,7 @@ fn draw<T>(
     let year = crate::balance_curve::year_of(from, to);
     Ok(Drawing {
         view: by(&counted.whole, sides, &columns.slots(&names, language), year),
-        dates: span_text(from, to),
+        dates: span_text(from, to, language),
         shown_year: year,
         subjects: AXES
             .iter()

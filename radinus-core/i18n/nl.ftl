@@ -347,7 +347,7 @@ attachments-folder-warning =
 
 # ---------------------------------------------------------------------
 # Bankrekeningen — F04, F06, F07, F08.
-# De tikfouten van versie 1.9.3 (“Bank Identifer Code”, “Solde
+# De tikfouten van versie 1.9.3 (“Bank Identifier Code”, “Solde
 # initial prevu”, “Est Cloturé”, de spatie vóór het haakje van de IBAN)
 # zijn gecorrigeerd: beslissing van Fabrice van 25/07/2026.
 # ---------------------------------------------------------------------
@@ -1755,7 +1755,7 @@ rib-field-establishment = Instelling
 rib-field-branch = Kantoor
 rib-field-number = Rekeningnummer
 rib-field-key = RIB-controlegetal
-rib-field-bic = BIC (Bank Identifer Code)
+rib-field-bic = BIC (Bank Identifier Code)
 rib-field-iban = IBAN (International Bank Account Number )
 rib-conditions = Belangrijke gebruiksvoorwaarden die bij het afdrukken verplicht in acht moeten worden genomen
 rib-declaration = Ik, ondergetekende gebruiker van de software, verklaar op erewoord:
@@ -1950,7 +1950,7 @@ account-statistics-none = Geen transactie
 
 # De veertien regels van zijn Info(). De schrijffout “pengagés” van het origineel
 # is gecorrigeerd, op beslissing van Fabrice van 02/08/2026 — net als “Bank
-# Identifer Code” op ditzelfde blad.
+# Identifier Code” op ditzelfde blad.
 account-statistics =
     Totaal aantal transacties in deze rekening: { $count }
     { "" }
@@ -3678,3 +3678,100 @@ charts-period-no-earning = Geen inkomsten in deze periode.
 window-period-charts-title = Grafieken — { menu-statistics-balance-analysis }
 cube-period-nothing = Niets te tonen voor deze periode.
 window-period-cube-title = 3D-weergave — { menu-statistics-balance-analysis }
+
+initial-category-1 = Boodschappen
+initial-category-2 = Verzekering
+initial-category-3 = Klussen
+initial-category-4 = Cadeaus
+initial-category-5 = Kapper
+initial-category-6 = Internetverbinding
+initial-category-7 = Persoonlijke uitgaven
+initial-category-8 = Diversen
+initial-category-9 = Giften
+initial-category-10 = Drogisterij
+initial-category-11 = Water
+initial-category-12 = Elektriciteit of gas
+initial-category-13 = Leningen
+initial-category-14 = Onderhoud voertuig
+initial-category-15 = Sparen
+initial-category-16 = Brandstof
+initial-category-17 = Gerechtskosten
+initial-category-18 = Bankkosten
+initial-category-19 = Portokosten
+initial-category-20 = Belastingen
+initial-category-21 = Computer
+initial-category-22 = Rente
+initial-category-23 = Tuinieren
+initial-category-24 = Boeken en kranten
+initial-category-25 = Huur voertuig
+initial-category-26 = Wonen
+initial-category-27 = Vrije tijd en voorstellingen
+initial-category-28 = Meubels
+initial-category-29 = Zorgverzekering
+initial-category-30 = Parkeren
+initial-category-31 = Tolgeld
+initial-category-32 = Alimentatie
+initial-category-33 = Invaliditeitspensioen
+initial-category-34 = Ouderdomspensioen
+initial-category-35 = Restaurants
+initial-category-36 = Huurinkomsten
+initial-category-37 = Salaris
+initial-category-38 = Gezondheid
+initial-category-39 = Sport
+initial-category-40 = Telefoon
+initial-category-41 = Fiscale zegel
+initial-category-42 = Vervoer
+initial-category-43 = Vakantie
+initial-category-44 = Dierenarts
+initial-category-45 = Kleding
+initial-budget-line-1 = Dagelijks leven
+initial-budget-line-2 = Verzekeringen
+initial-budget-line-3 = Diversen
+initial-budget-line-4 = Voertuigen
+initial-budget-line-5 = Wonen
+initial-budget-line-6 = Financiën
+initial-budget-line-7 = Belastingen
+initial-budget-line-8 = Vrije tijd
+initial-budget-line-9 = Inkomsten
+initial-budget-line-10 = Gezondheid
+initial-payment-mode-1 = Bankkaart
+initial-payment-mode-2 = Cheque
+initial-payment-mode-3 = Contant geld
+initial-payment-mode-4 = Automatische incasso
+initial-payment-mode-5 = Storting
+initial-payment-mode-6 = Geldopname
+initial-payment-mode-7 = Acceptgiro
+initial-payment-mode-8 = Overschrijving
+initial-assignment-1 = Meneer
+initial-assignment-2 = Mevrouw
+initial-assignment-3 = Kinderen
+initial-assignment-4 = Gezin
+initial-assignment-5 = Huis
+initial-assignment-6 = Auto
+initial-assignment-7 = Huisdieren
+cheque-status-1 = Nog niet gebruikt
+cheque-status-2 = Uitgeschreven
+cheque-status-3 = Ter incasso aangeboden
+cheque-status-4 = Wordt geïnd
+cheque-status-5 = Betaald / Verrekend
+cheque-status-6 = Geweigerd / Onbetaald
+cheque-status-7 = Geblokkeerd
+cheque-status-8 = Geannuleerd / Vernietigd
+cheque-status-9 = Verjaard
+cheque-status-10 = Verloren / Gestolen
+cheque-status-11 = In geschil
+cheque-status-12 = Duplicaat uitgegeven
+cheque-status-13 = Teruggegeven
+cheque-status-14 = Onbekend
+cheque-status-15 = Overig
+account-type-1 = Betaalrekening
+account-type-6 = Spaarrekening
+account-type-10 = Termijndeposito
+account-type-11 = Overige
+
+date-format = %d-%m-%Y
+date-format-short = %d-%m
+preferences-leaf-dates = Datumnotatie
+preferences-field-dates = Datums:
+preferences-dates-language = Volgens de taal
+preferences-dates-hint = Geldt voor het scherm, de rapporten en geëxporteerde tabellen. Uw database, uw back-ups en uw bankbestanden veranderen niet. Bij 12/31/2026 staat in geëxporteerde tabellen 2026-12-31, zodat dag en maand nooit worden verward. De velden waarin u een datum invoert, volgen uw computer.

@@ -1816,8 +1816,8 @@ fn rule_text(plan: &Plan, language: Language) -> String {
 }
 
 /// Une date comme ailleurs dans Radinus.
-pub fn date_text(day: NaiveDate) -> String {
-    day.format("%d/%m/%Y").to_string()
+pub fn date_text(day: NaiveDate, language: Language) -> String {
+    i18n::date_text(language, day)
 }
 
 /// Le titre d'un rapport : le libellé du partage, ou le nom de l'outil.
@@ -1844,7 +1844,7 @@ fn payments_by_date(plan: &Plan) -> Vec<&Payment> {
 /// Une ligne de règlement : la date, qui, combien, le libellé.
 fn payment_row(plan: &Plan, payment: &Payment, language: Language) -> [String; 4] {
     [
-        payment.date.map(date_text).unwrap_or_default(),
+        payment.date.map(|day| date_text(day, language)).unwrap_or_default(),
         plan.people[payment.person].name.clone(),
         money::format(payment.amount, language),
         payment.label.clone(),
@@ -2089,7 +2089,7 @@ pub fn payments_pdf(computed: &Computed, today: NaiveDate, language: Language) -
     let plan = &computed.plan;
     let written = write(computed, plan, language);
     let title = title_of(plan, language);
-    let subtitle = format!("{} — {}", title, i18n::text_with(language, "sharing-report-as-of", "date", &date_text(today)));
+    let subtitle = format!("{} — {}", title, i18n::text_with(language, "sharing-report-as-of", "date", &date_text(today, language)));
     let mut out = head(language, &text("sharing-report-payments"), &subtitle, &title);
     let mut lines = written.summary.clone();
     if let Some(warning) = &written.warning {
@@ -2149,7 +2149,7 @@ pub fn statement_pdf(computed: &Computed, unit: usize, today: NaiveDate, languag
     let plan = &computed.plan;
     let the_unit = &computed.units[unit];
     let title = title_of(plan, language);
-    let subtitle = format!("{} — {}", title, i18n::text_with(language, "sharing-report-as-of", "date", &date_text(today)));
+    let subtitle = format!("{} — {}", title, i18n::text_with(language, "sharing-report-as-of", "date", &date_text(today, language)));
     let mut out = head(
         language,
         &i18n::text_with(language, "sharing-report-statement", "name", &the_unit.name),
@@ -2329,7 +2329,7 @@ pub fn book(computed: &Computed, language: Language) -> Vec<Sheet> {
     ]);
     for payment in payments_by_date(plan) {
         payments.rows.push(vec![
-            SheetCell::text(payment.date.map(date_text).unwrap_or_default()),
+            SheetCell::text(payment.date.map(|day| date_text(day, language)).unwrap_or_default()),
             SheetCell::text(plan.people[payment.person].name.clone()),
             SheetCell::money(payment.amount),
             SheetCell::text(payment.label.clone()),

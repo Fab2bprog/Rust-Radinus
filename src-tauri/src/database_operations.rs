@@ -32,9 +32,11 @@ use radinus_core::database::Connection;
 /// L'heure, telle que le journal l'écrit dans ses marqueurs de début et de
 /// fin. C'est le contrôleur qui la lit : le noyau n'a pas d'horloge.
 fn stamp() -> String {
-    time_compute::Local::now()
-        .format("%d/%m/%Y %H:%M:%S")
-        .to_string()
+    let now = time_compute::Local::now();
+    let day = now.format("%Y-%m-%d").to_string();
+    // La date dans l'habitude de la langue, l'heure pareille partout.
+    let shown = day.parse().map_or(day, |date| i18n::date_text(i18n::in_use(), date));
+    format!("{shown} {}", now.format("%H:%M:%S"))
 }
 
 /// Un poids d'octets, en kilo-octets à deux décimales — l'unité de son

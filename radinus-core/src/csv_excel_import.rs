@@ -747,6 +747,12 @@ pub fn parse_date(value: &Value) -> Option<NaiveDate> {
         }
         return None;
     }
+    // « 27.12.2026 », comme l'écrivent l'Allemagne et ses voisins — et comme
+    // Radinus l'exporte dans ces langues (P-91). L'année a quatre chiffres,
+    // pour qu'aucun montant ne passe pour une date.
+    if text.matches('.').count() == 2 && text.rsplit('.').next().is_some_and(|year| year.len() == 4) {
+        return NaiveDate::parse_from_str(&text, "%d.%m.%Y").ok();
+    }
     NaiveDate::parse_from_str(&text, "%Y%m%d").ok()
 }
 
@@ -1068,6 +1074,16 @@ mod tests {
     /// **Sa règle du montant, lue par la droite.** Les cas viennent de son
     /// `Extract_Montant_Xls` : la virgule n'est décimale que collée aux deux
     /// derniers chiffres.
+    /// Une date écrite par Radinus se relit, quelle que soit la langue.
+    #[test]
+    fn a_date_shown_in_any_language_is_read_back() {
+        let day = NaiveDate::from_ymd_opt(2026, 3, 7).unwrap();
+        for language in crate::i18n::Language::all() {
+            let shown = crate::i18n::date_text(language, day);
+            assert_eq!(parse_date(&Value::Text(shown.clone())), Some(day), "{shown}");
+        }
+    }
+
     #[test]
     fn le_montant_se_lit_par_la_droite() {
         for (written, expected) in [
@@ -1122,6 +1138,10 @@ mod tests {
         );
         assert_eq!(parse_date(&text("")), None);
         assert_eq!(parse_date(&text("n'importe quoi")), None);
+        assert_eq!(parse_date(&text("03.11.2025")), NaiveDate::from_ymd_opt(2025, 11, 3));
+        for amount in ["12.50", "1.234.567", "1.250.50"] {
+            assert_eq!(parse_date(&text(amount)), None, "{amount}");
+        }
     }
 
     /// Les trois barrières de son `Verif_Parametrage`, et la variante du

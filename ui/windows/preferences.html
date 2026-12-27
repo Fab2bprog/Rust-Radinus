@@ -38,6 +38,25 @@
           </div>
         </section>
 
+        <!-- Feuille « Format des dates » (Fabrice, 27/12/2026, P-92). Un réglage
+             du logiciel, pour toutes les bases. Un format se montre par
+             l'exemple : la même date, écrite des cinq façons. -->
+        <section class="pane" id="pane-dates" hidden>
+          <h2 class="pane__title" id="dates-title"></h2>
+          <div class="form">
+            <label class="form__label" for="dates" id="dates-label"></label>
+            <select class="form__field" id="dates">
+              <option value="language" id="dates-language"></option>
+              <option value="day-slash">31/12/2026</option>
+              <option value="month-slash">12/31/2026</option>
+              <option value="day-dot">31.12.2026</option>
+              <option value="day-dash">31-12-2026</option>
+              <option value="year-dash">2026-12-31</option>
+            </select>
+          </div>
+          <p class="pane__hint" id="dates-hint"></p>
+        </section>
+
         <!-- Feuille « Devise ». -->
         <section class="pane" id="pane-currency" hidden>
           <h2 class="pane__title" id="currency-title"></h2>

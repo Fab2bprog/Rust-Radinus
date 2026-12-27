@@ -666,8 +666,8 @@ fn month_name(date: NaiveDate, language: Language) -> String {
     i18n::text(language, KEYS[index])
 }
 
-fn day(date: Option<NaiveDate>) -> String {
-    date.map(|date| date.format("%d/%m/%Y").to_string())
+fn day(date: Option<NaiveDate>, language: Language) -> String {
+    date.map(|date| i18n::date_text(language, date))
         .unwrap_or_default()
 }
 
@@ -728,8 +728,8 @@ fn operation_row(
             parent_id.to_string()
         },
         row.id.to_string(),
-        day(row.date),
-        day(row.clearing_date),
+        day(row.date, language),
+        day(row.clearing_date, language),
         row.label.clone(),
         row.category.clone(),
         row.assignment.clone(),
@@ -871,7 +871,7 @@ pub fn operations_report(
 
     Ok(Report {
         title: i18n::text(language, "print-operations-title"),
-        printed_on: today.format("%d/%m/%Y").to_string(),
+        printed_on: i18n::date_text(language, today),
         grid,
         closing,
         recap: Some((

@@ -14,6 +14,7 @@
 // deux listes d'association ne montrent que les mères. C'est son `NombreOpChq`,
 // et les deux nombres peuvent donc diverger : fidélité assumée.
 
+import { shownDate } from "./dates";
 import "./shortcuts";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
@@ -56,14 +57,6 @@ let statuses: Item[] = [];
 /// Le second temps de la pêche au chèque : « SEL », et l'opération qui attend.
 let selecting = false;
 let operationId = 0;
-
-function shownDate(iso: string): string {
-  if (!iso) {
-    return "";
-  }
-  const [year, month, day] = iso.split("-");
-  return `${day}/${month}/${year}`;
-}
 
 const table = new Table<Row>({
   container: element<HTMLDivElement>("rows"),

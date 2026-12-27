@@ -913,8 +913,8 @@ pub struct Written {
 }
 
 /// Une date, écrite comme dans tous les outils.
-fn written_day(day: NaiveDate) -> String {
-    day.format("%d/%m/%Y").to_string()
+fn written_day(day: NaiveDate, language: Language) -> String {
+    i18n::date_text(language, day)
 }
 
 /// Le résultat d'une seule personne ; `None`, ou une personne retirée
@@ -1077,7 +1077,7 @@ fn chart(study: &Study, scope: Scope, years: u32, aimed: bool, language: Languag
             "<circle cx=\"{at:.1}\" cy=\"{y:.1}\" r=\"4\" fill=\"#ffffff\" stroke=\"{}\" stroke-width=\"2\">\
              <title>{} : {}</title></circle>",
             loan_charts::RED,
-            written_day(point.date),
+            written_day(point.date, language),
             loan_charts::escape(&prices.join(", "))
         ));
         if raised.len() == 1 && prices.len() == 1 {
@@ -1162,7 +1162,7 @@ fn chart(study: &Study, scope: Scope, years: u32, aimed: bool, language: Languag
             for (_, prices) in raised.iter().filter(|(point, _)| point.date == day) {
                 rows.push(HoverRow::said(loan_charts::RED, prices.join(", ")));
             }
-            HoverPoint { x: x(day), title: written_day(day), rows }
+            HoverPoint { x: x(day), title: written_day(day, language), rows }
         })
         .collect();
     out.push_str(&loan_charts::hover(&frame, &hovered));
@@ -1267,7 +1267,7 @@ fn write(
             .payback_days(scope)
             .and_then(|days| study.start.checked_add_days(Days::new(u64::from(days))));
         let (key, day) = match day {
-            Some(day) => ("tobacco-payback", written_day(day)),
+            Some(day) => ("tobacco-payback", written_day(day, language)),
             None => ("tobacco-payback-never", String::new()),
         };
         i18n::message_of(language, key, &[("amount", &write(bought)), ("date", &day)], &[])
@@ -1318,7 +1318,7 @@ fn write(
         i18n::message_of(language, headline, &[("years", &years_text), ("amount", &write(reached))], &[]);
     let already = if study.now > study.start { study.saved(scope, study.now) } else { 0 };
     let since = (aimed && already > 0).then(|| {
-        let texts = [("date", &*written_day(study.start)), ("amount", &*write(already))];
+        let texts = [("date", &*written_day(study.start, language)), ("amount", &*write(already))];
         i18n::message_of(language, "tobacco-since", &texts, &[])
     });
     Written {
@@ -1373,7 +1373,7 @@ fn report(
         };
         settings.push((label("tobacco-field-scope"), name));
     }
-    settings.push((label("tobacco-field-start"), written_day(study.start)));
+    settings.push((label("tobacco-field-start"), written_day(study.start, language)));
     settings.push((label("cut-horizon-label"), written.years.clone()));
     for (tab, rise) in [
         ("tobacco-tab-tobacco", study.tobacco_yearly_rise),
@@ -1399,7 +1399,7 @@ fn report(
             let what = format!(
                 "{owner}{} · {} : {} → {}",
                 label(product_key(line.product)),
-                written_day(impact.from),
+                written_day(impact.from, language),
                 money::format(impact.old_price, language),
                 money::format(impact.new_price, language)
             );
@@ -1501,7 +1501,7 @@ pub fn pdf(
     let label = |key: &str| i18n::text(language, key);
     let written = &report.written;
     let mut out = String::new();
-    let made_on = [("date", &*written_day(today))];
+    let made_on = [("date", &*written_day(today, language))];
     for (name, value) in [
         ("titre", label("window-tobacco-title")),
         ("sous-titre", i18n::message_of(language, "loan-report-made-on", &made_on, &[])),

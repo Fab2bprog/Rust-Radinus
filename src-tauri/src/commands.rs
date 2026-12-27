@@ -340,7 +340,7 @@ pub fn account_statistics(
 
     let money = |amount: i64| radinus_core::money::format(amount, language);
     let day = |date: Option<radinus_core::domain::NaiveDate>| match date {
-        Some(date) => date.format("%d/%m/%Y").to_string(),
+        Some(date) => radinus_core::i18n::date_text(language, date),
         // Toutes les opérations sans date : il n'y a pas de plus ancienne.
         None => "—".to_string(),
     };
@@ -972,7 +972,8 @@ pub fn list_accounts(state: State<'_, AppState>) -> Result<Vec<AccountRowDto>, S
             id: row.id,
             label: row.label,
             bank: row.bank,
-            account_type: row.account_type,
+            account_type: radinus_core::i18n::account_type_label(language, row.account_type_id)
+                .unwrap_or(row.account_type),
             account_number: row.account_number,
             balance_bank: row.balance_bank,
             balance_real: row.balance_real,
@@ -1027,16 +1028,18 @@ pub fn list_banks(state: State<'_, AppState>) -> Result<Vec<ItemDto>, String> {
 }
 
 /// The account types. A closed list, prefilled by the code
-/// (02_BASE_DE_DONNEES.md §3.1): read as it is, never added to.
+/// (02_BASE_DE_DONNEES.md §3.1), never added to, and shown in the language of
+/// the interface by its id (Fabrice, 27/12/2026).
 #[tauri::command]
 pub fn list_account_types(state: State<'_, AppState>) -> Result<Vec<ItemDto>, String> {
     let conn = state.database()?;
+    let language = ui_language();
     Ok(radinus_core::accounts::account_types(&conn)
         .map_err(to_ipc_error)?
         .into_iter()
         .map(|item| ItemDto {
             id: item.id,
-            label: item.label,
+            label: radinus_core::i18n::account_type_label(language, item.id).unwrap_or(item.label),
         })
         .collect())
 }
@@ -1576,7 +1579,7 @@ fn as_row(
 ) -> OperationRowDto {
     let date = |value: Option<radinus_core::domain::NaiveDate>| {
         value
-            .map(|d| d.format("%d/%m/%Y").to_string())
+            .map(|d| radinus_core::i18n::date_text(language, d))
             .unwrap_or_default()
     };
     // La même date, en ISO : c'est celle sur laquelle la colonne se trie.
@@ -2230,7 +2233,7 @@ const POINTED_STATUS: i64 = 1;
 #[tauri::command]
 pub fn clearing_date_question(date: String) -> String {
     let shown = match a_date(&date) {
-        Some(day) => day.format("%d/%m/%Y").to_string(),
+        Some(day) => radinus_core::i18n::date_text(ui_language(), day),
         None => date.trim().to_string(),
     };
     radinus_core::i18n::message_of(
@@ -5434,7 +5437,7 @@ pub fn export_tobacco(
     path: String,
 ) -> Result<String, String> {
     let language = ui_language();
-    let book = radinus_core::tobacco::book(&study, person, car_today(), language)
+    let book = radinus_core::i18n::in_a_file(|| radinus_core::tobacco::book(&study, person, car_today(), language))
         .map_err(tobacco_refused)?
         .ok_or_else(|| radinus_core::i18n::text(language, "tobacco-empty"))?;
     let file = std::path::PathBuf::from(&path);
@@ -5578,7 +5581,7 @@ pub fn export_regular(
 ) -> Result<String, String> {
     let language = ui_language();
     let conn = state.database()?;
-    let book = radinus_core::regular_study::book(&conn, &study, car_today(), language)
+    let book = radinus_core::i18n::in_a_file(|| radinus_core::regular_study::book(&conn, &study, car_today(), language))
         .map_err(to_ipc_error)?
         .map_err(regular_refused)?
         .ok_or_else(|| radinus_core::i18n::text(language, "regular-none"))?;
@@ -6242,7 +6245,8 @@ pub fn export_cut(state: State<'_, AppState>, request: CutRequestDto, path: Stri
     let (reading, outcome) = cut_read(&state, &asked)??;
     let names = cut_account_labels(&state, &asked.accounts)?;
     let today = time_compute::Local::now().date_naive();
-    let book = radinus_core::cutback::book(&reading, &asked, &outcome, today, &names, language);
+    let book =
+        radinus_core::i18n::in_a_file(|| radinus_core::cutback::book(&reading, &asked, &outcome, today, &names, language));
     let file = std::path::PathBuf::from(&path);
     radinus_core::sheets::write_book(&book, &file).map_err(|error| {
         radinus_core::i18n::text_with(language, "export-failed", "reason", &error.to_string())
@@ -6469,7 +6473,7 @@ pub fn export_holiday(
 ) -> Result<String, String> {
     let language = ui_language();
     let (plan, saved, names) = holiday_read(&state, &input, &accounts)?.map_err(holiday_refused)?;
-    let book = radinus_core::holiday::book(&plan, saved, &names, language);
+    let book = radinus_core::i18n::in_a_file(|| radinus_core::holiday::book(&plan, saved, &names, language));
     let file = std::path::PathBuf::from(&path);
     radinus_core::sheets::write_book(&book, &file).map_err(|error| {
         radinus_core::i18n::text_with(language, "export-failed", "reason", &error.to_string())
@@ -6711,7 +6715,7 @@ pub fn print_car_report(state: State<'_, AppState>) -> Result<String, String> {
 #[tauri::command]
 pub fn export_car(state: State<'_, AppState>, path: String) -> Result<String, String> {
     let language = ui_language();
-    let book = with_car(&state, |book| radinus_core::car::book(book, car_today(), language))?;
+    let book = with_car(&state, |book| radinus_core::i18n::in_a_file(|| radinus_core::car::book(book, car_today(), language)))?;
     let file = std::path::PathBuf::from(&path);
     radinus_core::sheets::write_book(&book, &file).map_err(|error| {
         radinus_core::i18n::text_with(language, "export-failed", "reason", &error.to_string())
@@ -6967,7 +6971,7 @@ pub fn write_sharing_statements(
 pub fn export_sharing(input: radinus_core::sharing::Input, path: String) -> Result<String, String> {
     let language = ui_language();
     let computed = sharing_of(&input).map_err(|refusal| refusal.message)?;
-    let book = radinus_core::sharing::book(&computed, language);
+    let book = radinus_core::i18n::in_a_file(|| radinus_core::sharing::book(&computed, language));
     let file = std::path::PathBuf::from(&path);
     radinus_core::sheets::write_book(&book, &file).map_err(|error| {
         radinus_core::i18n::text_with(language, "export-failed", "reason", &error.to_string())
@@ -7239,7 +7243,7 @@ pub fn quick_classification_lines(
                 id: line.id,
                 date: line
                     .date
-                    .map(|date| date.format("%d/%m/%Y").to_string())
+                    .map(|date| radinus_core::i18n::date_text(language, date))
                     .unwrap_or_default(),
                 date_value: line.date.map(|date| date.to_string()).unwrap_or_default(),
                 label: line.label.clone(),
@@ -7589,7 +7593,7 @@ pub fn duplicates_search(
     let hidden = found.iter().filter(|group| !wanted.contains(&group.level)).count();
     let money = |amount: i64| radinus_core::money::format(amount, language);
     let date = |value: Option<radinus_core::domain::NaiveDate>| {
-        value.map(|d| d.format("%d/%m/%Y").to_string()).unwrap_or_default()
+        value.map(|d| radinus_core::i18n::date_text(language, d)).unwrap_or_default()
     };
 
     let mut rows = Vec::new();
@@ -7775,7 +7779,7 @@ fn duplicates_prepare(
 fn duplicate_line(row: &radinus_core::operations::OperationRow, language: Language) -> String {
     let date = row
         .date
-        .map(|d| d.format("%d/%m/%Y").to_string())
+        .map(|d| radinus_core::i18n::date_text(language, d))
         .unwrap_or_default();
     format!(
         "{date}  {}  {}",
@@ -7879,7 +7883,7 @@ pub fn duplicates_apply<R: Runtime>(
     let money = |amount: i64| radinus_core::money::format(amount, language);
     let day = |text: &str| {
         a_date(text)
-            .map(|d| d.format("%d/%m/%Y").to_string())
+            .map(|d| radinus_core::i18n::date_text(language, d))
             .unwrap_or_else(|| text.to_string())
     };
 
@@ -8134,7 +8138,7 @@ fn statement_view(
 ) -> Result<StatementImportDto, String> {
     let money = |amount: i64| radinus_core::money::format(amount, language);
     let day = |date: Option<radinus_core::domain::NaiveDate>| {
-        date.map(|d| d.format("%d/%m/%Y").to_string()).unwrap_or_default()
+        date.map(|d| radinus_core::i18n::date_text(language, d)).unwrap_or_default()
     };
     let balances = radinus_core::statements::reconciliation(conn, import, after_integration)
         .map_err(to_ipc_error)?;
@@ -8355,7 +8359,7 @@ pub fn statement_file_info(
     let _conn = state.database()?;
     let language = ui_language();
     let day = |date: Option<radinus_core::domain::NaiveDate>| {
-        date.map(|d| d.format("%d/%m/%Y").to_string()).unwrap_or_default()
+        date.map(|d| radinus_core::i18n::date_text(language, d)).unwrap_or_default()
     };
     state.with_import(account_id, |import| {
         // Sans solde lisible, on le dit plutôt que d'écrire 0,00 €.
@@ -8430,7 +8434,7 @@ pub fn statement_integrate_line<R: Runtime>(
                             "date",
                             &line
                                 .date
-                                .map(|date| date.format("%d/%m/%Y").to_string())
+                                .map(|date| radinus_core::i18n::date_text(language, date))
                                 .unwrap_or_default(),
                         ),
                         ("label", &line.label),
@@ -8599,7 +8603,7 @@ pub fn statement_integrate<R: Runtime>(
                             "date",
                             &line
                                 .date
-                                .map(|date| date.format("%d/%m/%Y").to_string())
+                                .map(|date| radinus_core::i18n::date_text(language, date))
                                 .unwrap_or_default(),
                         ),
                         ("label", &line.label),
@@ -8809,7 +8813,7 @@ pub fn csv_statement_extract(
                 number: row.source_line,
                 date: row
                     .date
-                    .map(|date| date.format("%d/%m/%Y").to_string())
+                    .map(|date| radinus_core::i18n::date_text(language, date))
                     .unwrap_or_default(),
                 date_value: row.date.map(|date| date.to_string()).unwrap_or_default(),
                 label: row.label.clone(),
@@ -9252,7 +9256,8 @@ pub fn list_cheques(
                 amount: row.amount,
                 amount_text: radinus_core::money::format(row.amount, language),
                 status_id: row.status_id,
-                status: row.status,
+                status: radinus_core::i18n::cheque_status_label(language, row.status_id)
+                    .unwrap_or(row.status),
                 comments: row.comments,
                 operations: row.operations,
             })
@@ -9265,12 +9270,13 @@ pub fn list_cheques(
 #[tauri::command]
 pub fn list_cheque_statuses(state: State<'_, AppState>) -> Result<Vec<ItemDto>, String> {
     let conn = state.database()?;
+    let language = ui_language();
     Ok(radinus_core::cheques::statuses(&conn)
         .map_err(to_ipc_error)?
         .into_iter()
         .map(|item| ItemDto {
             id: item.id,
-            label: item.label,
+            label: radinus_core::i18n::cheque_status_label(language, item.id).unwrap_or(item.label),
         })
         .collect())
 }
@@ -10299,7 +10305,7 @@ pub fn perform_transfer<R: Runtime>(
                 "date",
                 &transfer
                     .date
-                    .map(|day| day.format("%d/%m/%Y").to_string())
+                    .map(|day| radinus_core::i18n::date_text(language, day))
                     .unwrap_or_default(),
             ),
         ],
@@ -11226,7 +11232,7 @@ fn attachment_dto(
         mime: attachment.mime,
         added: attachment
             .added
-            .map(|date| date.format("%d/%m/%Y").to_string())
+            .map(|date| radinus_core::i18n::date_text(language, date))
             .unwrap_or_default(),
         state: radinus_core::i18n::text(language, state),
     }
@@ -11484,7 +11490,7 @@ pub fn attachments_inventory(state: State<'_, AppState>) -> Result<Vec<Inventory
                 on_disk: line.health != Health::Missing,
                 date: operation
                     .and_then(|found| found.date)
-                    .map(|day| day.format("%d/%m/%Y").to_string())
+                    .map(|day| radinus_core::i18n::date_text(language, day))
                     .unwrap_or_default(),
                 date_key: operation
                     .and_then(|found| found.date)
@@ -11503,7 +11509,7 @@ pub fn attachments_inventory(state: State<'_, AppState>) -> Result<Vec<Inventory
                 size_key: line.size,
                 added: line
                     .added
-                    .map(|day| day.format("%d/%m/%Y").to_string())
+                    .map(|day| radinus_core::i18n::date_text(language, day))
                     .unwrap_or_default(),
                 added_key: line
                     .added
@@ -12704,7 +12710,8 @@ pub fn create_database(
     let slot = radinus_core::location::create_next_database_slot(&root).map_err(to_ipc_error)?;
     let db_path = slot.join(radinus_core::location::DATABASE_FILE_NAME);
 
-    let connection = radinus_core::database::create_new_database(&db_path)
+    // Ses listes de départ naissent dans la langue choisie (27/12/2026).
+    let connection = radinus_core::database::create_new_database_in(&db_path, language)
         .map_err(|error| error.to_string())?;
     radinus_core::i18n::store_language(&connection, language).map_err(to_ipc_error)?;
 
@@ -14101,6 +14108,31 @@ pub fn save_preferences_appearance<R: Runtime>(
     Ok(())
 }
 
+/// Le format des dates choisi (P-92) : la clef de `DateFormat`.
+#[tauri::command]
+pub fn preferences_date_format() -> &'static str {
+    radinus_core::i18n::date_format().key()
+}
+
+/// Enregistre le format des dates dans la configuration du logiciel, et
+/// rhabille les fenêtres ouvertes par l'événement de la langue, comme la devise.
+#[tauri::command]
+pub fn save_preferences_date_format<R: Runtime>(
+    app: AppHandle<R>,
+    state: State<'_, AppState>,
+    choice: String,
+) -> Result<(), String> {
+    let format = radinus_core::i18n::DateFormat::from_key(&choice)
+        .ok_or_else(|| format!("Format des dates : « {choice} » ?"))?;
+    let root = state.data_root.clone();
+    let mut config = radinus_core::location::read_config(&root).map_err(to_ipc_error)?;
+    config.date_format = Some(format.key().to_string());
+    radinus_core::location::write_config(&root, &config).map_err(to_ipc_error)?;
+    radinus_core::i18n::set_date_format(format);
+    app.emit(crate::menu::LANGUAGE_CHANGED_EVENT, ui_language().tag())
+        .map_err(to_ipc_error)
+}
+
 /// Enregistre le zoom d'affichage, et le pose sur toutes les fenêtres ouvertes.
 ///
 /// **Y compris celle des préférences elle-même** : l'utilisateur voit tout de
@@ -14803,7 +14835,7 @@ pub fn mny_preview(
             .enumerate()
             .map(|(id, row)| MnyRowDto {
                 id,
-                date: row.date.format("%d/%m/%Y").to_string(),
+                date: radinus_core::i18n::date_text(language, row.date),
                 date_value: row.date.to_string(),
                 label: row.label.clone(),
                 amount_text: radinus_core::money::format(row.amount, language),
@@ -15168,8 +15200,8 @@ pub fn mny_recap(
                     language,
                     "mny-recap-overlap",
                     &[
-                        ("from", first.format("%d/%m/%Y").to_string().as_str()),
-                        ("to", last.format("%d/%m/%Y").to_string().as_str()),
+                        ("from", radinus_core::i18n::date_text(language, first).as_str()),
+                        ("to", radinus_core::i18n::date_text(language, last).as_str()),
                     ],
                     &[("count", already as i64)],
                 )

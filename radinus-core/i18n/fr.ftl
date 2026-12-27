@@ -68,8 +68,8 @@ ui-key-multiselect = CTRL
 ui-multiselect-help = Info : Utilisez Clic Souris + touche [{ $modifier }] sur le tableau pour sélectionner plusieurs éléments
 ui-no-match = Aucun libellé ne correspond au filtre.
 ui-filter-placeholder = Filtrer les libellés…
-ui-column-label = LIBELLE
-ui-field-label = Libelle
+ui-column-label = LIBELLÉ
+ui-field-label = Libellé
 ui-field-budget-line = Poste budgétaire
 ui-identifier = Identifiant
 ui-deletion-abandoned = Suppression abandonnée : rien n'a été modifié.
@@ -95,12 +95,12 @@ ui-close-failed = Fermeture impossible :
 # --- Phrases propres à chaque nomenclature ---------------------------
 
 nomenclature-identifier = { $kind ->
-    [category] Identifiant de Categorie
+    [category] Identifiant de catégorie
     [assignment] Identifiant d'Affectation
-    [payment-mode] Identifiant de Mode operation
+    [payment-mode] Identifiant de Mode opération
     [payee] Identifiant de Tiers
     [project] Identifiant de Projet
-    [budget-line] Identifiant de Poste budgetaire
+    [budget-line] Identifiant de Poste budgétaire
    *[bank] Identifiant de Banque
 }
 
@@ -208,22 +208,22 @@ nomenclature-duplicate-name = { $kind ->
 # --- Titres de fenêtres, sans accents comme sur les fenêtres d'origine -
 
 window-list-title = { $kind ->
-    [category] Liste des categories
+    [category] Liste des catégories
     [assignment] Liste des affectations
-    [payment-mode] Liste des modes operation
+    [payment-mode] Liste des modes opération
     [payee] Liste des tiers et marchands
     [project] Liste des projets
-    [budget-line] Liste des postes budgetaires
+    [budget-line] Liste des postes budgétaires
    *[bank] Liste des banques
 }
 
 window-form-title = { $kind ->
-    [category] Fiche categorie
+    [category] Fiche catégorie
     [assignment] Fiche affectation
-    [payment-mode] Fiche mode operation
+    [payment-mode] Fiche mode opération
     [payee] Fiche tiers
     [project] Fiche projet
-    [budget-line] Fiche poste budgetaire
+    [budget-line] Fiche poste budgétaire
    *[bank] Fiche banque
 }
 
@@ -343,7 +343,7 @@ attachments-folder-warning =
 
 # ---------------------------------------------------------------------
 # Comptes bancaires — F04, F06, F07, F08.
-# Les coquilles de la version 1.9.3 (« Bank Identifer Code », « Solde
+# Les coquilles de la version 1.9.3 (« Bank Identifier Code », « Solde
 # initial prevu », « Est Cloturé », l'espace avant la parenthèse de l'IBAN)
 # sont corrigées : décision de Fabrice du 25/07/2026.
 # ---------------------------------------------------------------------
@@ -367,7 +367,7 @@ accounts-duplicate-name = Il existe déjà un compte du même nom : « { $label 
 accounts-multiselect-help = Info : Utilisez Clic Souris + touche [{ $modifier }] sur le tableau pour sélectionner plusieurs comptes
 accounts-select-question = Sur quels comptes bancaires doit-on baser les statistiques ?
 
-accounts-column-label = LIBELLE
+accounts-column-label = LIBELLÉ
 accounts-column-bank = Banque
 accounts-column-type = Type compte
 accounts-column-number = Num Compte
@@ -425,7 +425,7 @@ window-operations-title = Liste opérations du compte : { $account }
 
 operations-none = Aucune opération sur cette période.
 operations-bad-period = Les bornes de la période ne sont pas des dates valides.
-operations-from = Date debut
+operations-from = Date début
 operations-to = Date fin
 operations-delete-confirm = { $count ->
     [one] Confirmez-vous la suppression de cette opération ?
@@ -453,16 +453,16 @@ operation-verification-to-verify = À vérifier
 operation-verification-verified = Vérifiée
 operation-verification-doubtful = Douteuse
 operation-verification-disputed = Contestée
-operations-column-label = Libelle
+operations-column-label = Libellé
 operations-column-reference = Référence paiement
-operations-column-category = Categorie
+operations-column-category = Catégorie
 operations-column-assignment = Affectation
-operations-column-payment-mode = ModeOp
+operations-column-payment-mode = Mode opération
 operations-column-payee = Tiers
 operations-column-project = Projets
 operations-column-month = Mois
-operations-column-debit = Debit
-operations-column-credit = Credit
+operations-column-debit = Débit
+operations-column-credit = Crédit
 operations-column-balance = Solde
 operations-column-comments = Commentaires
 operations-column-attachments = Pièces Jointes
@@ -612,7 +612,7 @@ operation-title-attachment = Pièces jointes
 # 26/07/2026 : « dans une sous-opération, comme est le complément, on ne peut
 # pas toucher au mode de paiement, cela serait illogique »).
 
-window-sub-operation-title = Fiche Sous-Operation
+window-sub-operation-title = Fiche Sous-Opération
 
 sub-operation-group-amount = Montant de la sous-opération
 sub-operation-field-label = Nom
@@ -671,32 +671,32 @@ accounts-delete-second-question = Cette suppression est définitive et emporte t
 
 window-statistics-title = { $kind ->
     [assignment] Statistiques par affectation
-    [budget-line] Statistiques par poste budgetaire
+    [budget-line] Statistiques par poste budgétaire
     [payment-mode] Statistiques par moyen de paiement
     [payee] Statistiques par tiers et marchand
     [project] Statistiques par projet
     [verification] Statistiques par vérification
-   *[category] Statistiques par categorie
+   *[category] Statistiques par catégorie
 }
 
 statistics-axis-column = { $kind ->
     [assignment] Affectation
-    [budget-line] PosteBudget
-    [payment-mode] ModeOperation
+    [budget-line] Poste budgétaire
+    [payment-mode] Mode opération
     [payee] Tiers
     [project] Projets
     [verification] Vérification
-   *[category] NomCategorie
+   *[category] Nom catégorie
 }
 
 statistics-unclassified = { $kind ->
     [assignment] Sans affectation
-    [budget-line] Sans poste budgetaire
+    [budget-line] Sans poste budgétaire
     [payment-mode] Sans moyen de paiement
     [payee] Sans tiers
     [project] Sans projet
     [verification] À vérifier
-   *[category] Sans categorie
+   *[category] Sans catégorie
 }
 statistics-total = Total
 statistics-sum = Somme
@@ -724,8 +724,8 @@ statistics-year-next = Année suivante
 statistics-year-previous = Année précédente
 
 statistics-column-date = Date
-statistics-column-clearing-date = DatePointage
-statistics-column-label = Libelle
+statistics-column-clearing-date = Date pointage
+statistics-column-label = Libellé
 statistics-column-amount = Montant
 statistics-column-comments = Commentaires
 
@@ -743,7 +743,7 @@ statistics-year-choose = Choisir l'année
 # Somme, les interrupteurs, « Sans … », les colonnes du détail.
 window-crossed-balance-title = Bilan croisé
 crossed-balance-window-name = Bilan croisé
-crossed-balance-column = Categorie
+crossed-balance-column = Catégorie
 crossed-balance-no-data = Aucune opération sur ce mois pour les comptes choisis.
 crossed-balance-month-question = Sur quel mois voulez-vous travailler ? Un nombre entre { $first } et { $last }.
 crossed-balance-month-choose = Choisir le mois
@@ -786,14 +786,14 @@ export-nothing = Il n'y a rien à exporter.
 export-context = { $window } — { $detail }
 statistics-window-name = { $kind ->
     [assignment] Statistiques par affectation
-    [budget-line] Statistiques par poste budgetaire
+    [budget-line] Statistiques par poste budgétaire
     [payment-mode] Statistiques par moyen de paiement
     [payee] Statistiques par tiers et marchand
     [project] Statistiques par projet
     [verification] Statistiques par vérification
-   *[category] Statistiques par categorie
+   *[category] Statistiques par catégorie
 }
-statistics-detail-name = Detail des statistiques
+statistics-detail-name = Détail des statistiques
 
 # --- F19 — Tableau de bord --------------------------------------------
 # Une période et trois interrupteurs ; deux anneaux par poste budgétaire ;
@@ -813,7 +813,7 @@ dashboard-earning = Gains
 dashboard-debits = Somme opérations débités
 dashboard-credits = Somme opérations crédités
 dashboard-balance = Balance
-dashboard-unclassified = Sans poste budgetaire
+dashboard-unclassified = Sans poste budgétaire
 dashboard-nothing = Aucune opération sur cette période.
 dashboard-no-account = Aucun compte n'a été choisi : le tableau de bord ne porte sur rien.
 dashboard-enlarge = Ouvrir en grand
@@ -823,8 +823,8 @@ dashboard-enlarge = Ouvrir en grand
 # partir de deux comptes (règle de Fabrice, 26/07/2026). Les courbes sont
 # en escalier : le solde garde sa valeur jusqu'à l'opération suivante.
 
-window-curve-title = Evolution du solde
-curve-heading = Evolution du solde par jour
+window-curve-title = Évolution du solde
+curve-heading = Évolution du solde par jour
 curve-menu-period = Période
 curve-total = Total
 curve-from = Date début :
@@ -857,11 +857,11 @@ window-quick-classification-title = Classification rapide des opérations : { $a
 window-duplicates-title-1 = Assistant de recherche des doublons : { $account } (Étape 1/2)
 window-duplicates-title-2 = Assistant de recherche des doublons : { $account } (Étape 2/2)
 quick-dates-title = Dates de début et fin de liste.
-quick-from = Date debut
+quick-from = Date début
 quick-to = Date fin
 quick-menu-period = Période
 quick-change-title = Changer caractéristiques sélection en :
-quick-check-category = Categorie
+quick-check-category = Catégorie
 quick-check-assignment = Affectation
 quick-check-payment-mode = Mode
 quick-check-payee = Tiers
@@ -869,9 +869,9 @@ quick-check-project = Projet
 quick-check-status = Status
 quick-check-verification = Vérification
 quick-column-date = Date
-quick-column-label = Libelle
+quick-column-label = Libellé
 quick-column-amount = Montant
-quick-column-category = Categorie
+quick-column-category = Catégorie
 quick-column-assignment = Affectation
 quick-column-payment-mode = Mode Paiement
 quick-column-payee = Tiers
@@ -920,19 +920,19 @@ window-statement-import-title = Importation de relevés de comptes bancaires : {
 window-statement-form-title = Rapprocher une transaction (Intègre une opération dans l'historique de votre compte)
 statement-menu-filter = Filtre
 statement-filter-all = Toutes les lignes
-statement-filter-pending = A intégrer
+statement-filter-pending = À intégrer
 statement-filter-known = Déjà intégrées
 statement-column-id = ID
 statement-column-reconciled = Rapproché
 statement-column-fitid = FITID
 statement-column-date = Date
-statement-column-label = Libelle
+statement-column-label = Libellé
 statement-column-reference = Référence paiement
-statement-column-debit = Debit
-statement-column-credit = Credit
+statement-column-debit = Débit
+statement-column-credit = Crédit
 statement-account = Compte
 statement-file = Fichier
-statement-difference = Ecart
+statement-difference = Écart
 statement-none = Aucun relevé n'est ouvert : cliquez sur le dossier jaune pour choisir un fichier (OFX, CSV, QIF).
 statement-empty = Ce relevé ne contient aucune opération.
 statement-no-match = Aucune ligne ne correspond au filtre.
@@ -943,7 +943,7 @@ statement-title-open = Ouvrir un fichier de relevé (OFX, QIF, CSV)
 statement-title-info = Informations sur le fichier ouvert
 statement-title-integrate = Intégrer la sélection dans le compte
 statement-title-validate = Intégrer cette opération dans le compte
-statement-duplicate = Attention doublon : cette transaction semble deja avoir été intégrée à la base (Financial Institution Transaction ID existe)
+statement-duplicate = Attention doublon : cette transaction semble déjà avoir été intégrée à la base (Financial Institution Transaction ID existe)
 statement-no-fitid = Attention : ce fichier ne donne aucun identifiant (FITID) pour cette ligne. Un doublon ne pourra pas être détecté.
 statement-loaded = { $count ->
     [0] Ce fichier ne contient aucune opération pour ce compte.
@@ -974,9 +974,9 @@ statement-mass-question =
     Pour les autres type de fichier : vous devrez faire attention aux doublons
 statement-duplicate-question =
     La transaction : { $date } { $label } : { $amount }
-    semble deja avoir été intégré à l'historique des transactions de votre compte banquaire.
+    semble déjà avoir été intégrée à l'historique des transactions de votre compte bancaire.
     Souhaitez-vous vraiment procéder au rapprochement ?
-statement-already-reconciled = Vous avez deja rapproché cette transaction : elle est deja intégré dans l'historique des transactions de votre compte
+statement-already-reconciled = Vous avez déjà rapproché cette transaction : elle est déjà intégrée dans l'historique des transactions de votre compte
 statement-integration-report =
     Fin de l'intégration.
     Nombre d'enregistrements intégrés : { $added }
@@ -1014,12 +1014,12 @@ statement-group-amount = Montant de l'opération
 statement-group-classification = Classement de l'opération pour calcul des statistiques
 statement-group-status = Statut de l'opération
 statement-field-date = Date
-statement-field-label = Libelle
+statement-field-label = Libellé
 statement-field-reference = Référence paiement
 statement-field-type = Type Opération
 statement-field-amount = Montant
-statement-field-mode = Mode Operation
-statement-field-category = Categorie
+statement-field-mode = Mode Opération
+statement-field-category = Catégorie
 statement-field-assignment = Affectation
 statement-field-payee = Tiers
 statement-field-project = Projet
@@ -1033,18 +1033,18 @@ statement-field-clearing = Date pointage
 # fenêtre d'intégration (règle de Fabrice, 27/07/2026).
 
 window-csv-statement-title = Importation de données provenant d'un fichier csv
-csv-preview-title = Apercu du fichier :
-csv-settings-title = Parametres de découpage du fichier en vue de l'extraction des données :
-csv-extraction-title = Visualisation de l'extraction des données selon les parametres de découpage  ( verifier la coherence des données ) :
+csv-preview-title = Aperçu du fichier :
+csv-settings-title = Paramètres de découpage du fichier en vue de l'extraction des données :
+csv-extraction-title = Visualisation de l'extraction des données selon les paramètres de découpage  ( vérifier la cohérence des données ) :
 csv-column-line = N° ligne
 csv-column-content = Contenu
-csv-header-lines = Nombre de lignes de l'entete du fichier à ignorer
-csv-separator = Les données (colonnes) sont séparées par le caractere :
+csv-header-lines = Nombre de lignes de l'en-tête du fichier à ignorer
+csv-separator = Les données (colonnes) sont séparées par le caractère :
 csv-date-at = Position champ date
 csv-label-at = Position champ libellé
-csv-debit-at = Position champ montant debit
-csv-credit-at = Position champ montant credit
-csv-test = Tester les parametres
+csv-debit-at = Position champ montant débit
+csv-credit-at = Position champ montant crédit
+csv-test = Tester les paramètres
 csv-separator-semicolon = Point-virgule   ;
 csv-separator-comma = Virgule   ,
 csv-separator-tab = Tabulation
@@ -1052,12 +1052,12 @@ csv-separator-pipe = Barre verticale   |
 csv-separator-space = Espace
 csv-help = Réglez, testez, regardez : seules les lignes portant une date et un montant lisibles seront importées.
 csv-none = Le fichier est vide.
-csv-not-tested = Cliquez sur « Tester les parametres » pour voir ce que le découpage donne.
+csv-not-tested = Cliquez sur « Tester les paramètres » pour voir ce que le découpage donne.
 csv-extraction = { $count ->
-    [0] Le découpage ne produit aucune ligne : vérifiez le nombre de lignes d'entete et le séparateur.
+    [0] Le découpage ne produit aucune ligne : vérifiez le nombre de lignes d'en-tête et le séparateur.
    *[other] { $count } lignes découpées : { $valid } seront importées, { $dropped } écartées faute de date ou de montant lisible.
 }
-csv-nothing-valid = Aucune ligne ne porte à la fois une date et un montant lisibles : il n'y a rien à importer. Vérifiez le nombre de lignes d'entete, le séparateur et la position des champs.
+csv-nothing-valid = Aucune ligne ne porte à la fois une date et un montant lisibles : il n'y a rien à importer. Vérifiez le nombre de lignes d'en-tête, le séparateur et la position des champs.
 csv-title-validate = Basculer les lignes valides vers l'importation
 
 # --- F13 / F31 / F14 / F12 — Chéquiers et chèques (phase 9) -------------
@@ -1069,17 +1069,17 @@ csv-title-validate = Basculer les lignes valides vers l'importation
 # n'est jamais appelée), le nombre de chèques n'est pas confronté aux bornes,
 # et le compteur d'opérations compte les filles que les listes refusent.
 
-window-chequebooks-title = Liste des chequiers
-window-chequebook-title = Parametres chequier
+window-chequebooks-title = Liste des chéquiers
+window-chequebook-title = Paramètres chéquier
 window-cheques-title = Composition du chéquier : liste des chèques.
 window-cheque-title = Fiche chèques
 window-cheque-operations-title = Liste des opérations.
 
 # La liste des chéquiers (F13) — tous les carnets, tous comptes confondus :
 # ses deux colonnes de compte ne serviraient à rien sur un seul.
-chequebooks-column-reference = LIBELLE
+chequebooks-column-reference = LIBELLÉ
 chequebooks-column-date = Date
-chequebooks-column-account = NomCompte
+chequebooks-column-account = Nom compte
 chequebooks-column-account-number = Num Compte
 chequebooks-column-comments = Commentaires
 chequebooks-none = Aucun chéquier n'est enregistré.
@@ -1190,8 +1190,8 @@ operation-check-none = Cette opération ne porte aucun chèque.
 # il **écrase** ce qui est dans la fiche. Rien ne part sur le disque tant que
 # la fiche opération n'est pas validée (règle de Fabrice, 29/07/2026).
 
-window-operation-templates-title = Liste des modeles d'operations
-window-operation-template-title = Fiche Modele Operation
+window-operation-templates-title = Liste des modèles d'opérations
+window-operation-template-title = Fiche Modèle Opération
 
 operation-templates-none = Aucun modèle d'opération n'est enregistré.
 operation-templates-nothing-to-show = Aucun modèle ne répond à cette recherche.
@@ -1216,9 +1216,9 @@ operation-template-group-amount = Montant par défaut de l'opération prédéfin
 operation-template-field-direction = Type Opération
 operation-template-field-amount = Montant
 operation-template-group-status = Statut de l'opération par défaut dans ce modèle
-operation-template-field-status = Statut Operation
+operation-template-field-status = Statut Opération
 operation-template-group-classification = Informations du modèle pour classement calcul des statistiques
-operation-template-field-category = Categorie
+operation-template-field-category = Catégorie
 operation-template-field-assignment = Affectation
 operation-template-field-mode = Mode
 operation-template-field-payee = Tiers
@@ -1238,10 +1238,10 @@ operation-template-needs-label = Donnez un nom à l'opération avant d'en faire 
 # convention de signe est celle des opérations — une dépense s'écrit négative.
 
 window-budget-entry-title = Saisie Budget : dépenses(-) et revenus(+) prévus sur une année
-window-budget-control-title = Controle du budget
+window-budget-control-title = Contrôle du budget
 
-budget-column-line = Poste budgetaire
-budget-none = Aucun poste budgetaire n'est enregistre : le budget se saisit par poste.
+budget-column-line = Poste budgétaire
+budget-none = Aucun poste budgétaire n'est enregistré : le budget se saisit par poste.
 budget-planned = Prévu
 budget-actual = Réalisé
 budget-sum = Somme
@@ -1276,13 +1276,13 @@ transfer-group-nomenclature = Informations de Nomenclature
 transfer-group-amount = Montant de la somme à transférer
 transfer-field-source = Compte source
 transfer-field-target = Compte destination
-transfer-field-label = Libelle
+transfer-field-label = Libellé
 transfer-field-reference = Référence paiement
 transfer-field-date = Date
-transfer-field-status = Statut Operation
+transfer-field-status = Statut Opération
 transfer-field-clearing = Date pointage
-transfer-field-category = Categorie
-transfer-field-mode = Mode de reglement
+transfer-field-category = Catégorie
+transfer-field-mode = Mode de règlement
 transfer-field-assignment = Affectation
 transfer-field-payee = Tiers / marchands
 transfer-field-project = Projet
@@ -1343,7 +1343,7 @@ structured-not-json = Ce fichier n'est pas un JSON lisible : { $detail }
 structured-not-xml = Ce fichier n'est pas un XML lisible : { $detail }
 structured-not-utf8 = Ce fichier n'est pas écrit en { $detail }.
 structured-encoding = L'encodage « { $detail } » n'est pas pris en charge : seuls l'UTF-8 et l'ISO-8859-1 sont lus.
-structured-column-file = Entete_Fichier
+structured-column-file = En-tête_Fichier
 structured-column-item = Élément
 structured-nothing-refused = Tous les éléments de votre fichier sont entrés : aucun refus.
 structured-links-help = En face de chaque colonne de votre fichier, dites quelle rubrique de Radinus elle alimente. Les colonnes laissées à [IGNORE] ne sont pas importées.
@@ -1507,13 +1507,13 @@ journal-step-mny-end = Fin de l'importation Money
 mny-journal-created = { $destination } : { $label }
 
 excel-group-file = 1 - Désigner le fichier Excel à importer
-excel-pick = Designer le fichier Excel
+excel-pick = Désigner le fichier Excel
 excel-sheet = Feuille du classeur :
-excel-group-header = 2 - Définir : Coordonnées cellules pour ligne d'entête du tableau où sont écris le nom des colonnes.
+excel-group-header = 2 - Définir : Coordonnées cellules pour ligne d'en-tête du tableau où est écrit le nom des colonnes.
 excel-header-row = Numéro 1ere ligne ou est situé le nom des colonnes
-excel-first-column = Colonne début entête ( colonne la plus à gauche ) :
+excel-first-column = Colonne début en-tête ( colonne la plus à gauche ) :
 excel-column-count = Nombres de colonnes du tableau
-excel-group-rows = 3 - Définir : Numéro lignes de début et fin de la liste contenant les données du tableau ( dessous entête et sans inclure celle-ci )
+excel-group-rows = 3 - Définir : Numéro lignes de début et fin de la liste contenant les données du tableau ( dessous en-tête et sans inclure celle-ci )
 excel-first-data-row = Première ligne contenant des données
 excel-last-data-row = Dernière ligne contenant des données :
 excel-group-shape = 4 - Définir : Comment votre fichier écrit les montants
@@ -1522,7 +1522,7 @@ excel-shape-debit-credit = Deux colonnes séparées : une colonne Débit et une 
 excel-shape-note = Dans le mode à deux colonnes, le signe écrit dans la colonne Débit n'est pas pris en compte : un débit sort toujours de l'argent, qu'il soit noté « -50 » ou « 50 ».
 excel-group-test = 5 - Rendu Test : Visualisez la capture effectuée en fonction de votre paramétrage
 excel-test = Testez les paramètres que vous avez définis aux étapes 2, 3 et 4.
-excel-test-note = Indication : Le nom des entêtes et le contenu du tableau ci-dessous doivent correspondre à ceux de votre tableau Excel. La zone de capture ne doit pas déborder en dehors de la zone du tableau.
+excel-test-note = Indication : Le nom des en-têtes et le contenu du tableau ci-dessous doivent correspondre à ceux de votre tableau Excel. La zone de capture ne doit pas déborder en dehors de la zone du tableau.
 
 excel-help = Descendez les cinq groupes dans l'ordre, puis testez : vous ne pourrez passer à l'étape 2 qu'après avoir regardé ce que la zone attrape.
 excel-no-file = Désignez d'abord le fichier Excel à importer.
@@ -1534,11 +1534,11 @@ excel-title-next = Passer à l'étape suivante
 excel-into-account = Importation dans le compte { $account }.
 
 excel-tab-links = Liens entre champs
-excel-tab-settings = Parametres d'importation
-excel-column-excel = Entete_Excel
+excel-tab-settings = Paramètres d'importation
+excel-column-excel = En-tête_Excel
 excel-column-radinus = Rubrique_Radinus
 excel-links-help = En face de chaque colonne de votre feuille, dites quelle rubrique de Radinus elle alimente. Les colonnes laissées à [IGNORE] ne sont pas importées.
-excel-group-category = Categories sans correspondances
+excel-group-category = Catégories sans correspondances
 excel-group-payment-mode = Mode de paiement sans correspondances
 excel-group-assignment = Affectation sans correspondances
 excel-policy-create = { $kind ->
@@ -1581,9 +1581,9 @@ excel-refusal-ask-unset = { $kind ->
 
 excel-column-data = Données_Excel
 excel-column-destination = { $kind ->
-    [payment-mode] MoyenPaiement_Radinus
+    [payment-mode] Moyen de paiement_Radinus
     [assignment] Affectation_Radinus
-   *[category] Categorie_Radinus
+   *[category] Catégorie_Radinus
 }
 excel-association-help = En face de chaque valeur venue de votre feuille, choisissez celle de Radinus dans laquelle elle doit être rangée. Une ligne laissée vide restera sans classement.
 excel-association-none = Aucune valeur inconnue : tout ce que porte votre feuille existe déjà dans Radinus.
@@ -1604,11 +1604,11 @@ excel-refused-amount-missing = Ni débit ni crédit sur cette ligne
 # Phase 16 — les opérations périodiques (F15, F38, F16).
 # ---------------------------------------------------------------------------
 
-window-recurring-list-title = Liste des operations periodiques
-window-recurring-form-title = Fiche définissant la règle de génération d'opération periodique
+window-recurring-list-title = Liste des opérations périodiques
+window-recurring-form-title = Fiche définissant la règle de génération d'opération périodique
 window-recurring-calendar-title = Proposition de calendrier des opérations à insérer dans vos compte bancaires
 
-recurring-column-label = LIBELLE
+recurring-column-label = LIBELLÉ
 recurring-none = Aucune règle périodique enregistrée.
 recurring-help = Choisissez une règle, puis le calendrier pour voir les échéances qu'elle propose.
 recurring-title-calendar = Proposer le calendrier des échéances
@@ -1623,25 +1623,25 @@ recurring-delete-question = Supprimer les règles sélectionnées ? Les opérati
 recurring-group-identity = Identification et compte bancaire concerné
 recurring-group-nomenclature = Nomenclature
 recurring-group-amount = Définition du montant de l'opération
-recurring-group-period = Définition de la periode
+recurring-group-period = Définition de la période
 recurring-group-ending = Conditions de fin de la période
 recurring-group-produced = Informations sur opérations déjà insérés ( pour consultation seulement )
 
-recurring-field-id = Identifiant de Operation
+recurring-field-id = Identifiant de l'opération
 recurring-field-account = Compte cible
-recurring-field-label = Libelle
-recurring-field-category = Categorie
-recurring-field-mode = Mode de reglement
+recurring-field-label = Libellé
+recurring-field-category = Catégorie
+recurring-field-mode = Mode de règlement
 recurring-field-assignment = Affectation
 recurring-field-payee = Tiers / marchands
 recurring-field-project = Projet
 recurring-field-direction = Type Opération
 recurring-field-amount = Montant
 recurring-field-next = Date prochaine opération
-recurring-field-every = Puis tout les
+recurring-field-every = Puis tous les
 recurring-field-end-date = Date fin
 recurring-field-repeat = Nombre répétition
-recurring-field-guid = GUID Operation
+recurring-field-guid = GUID Opération
 recurring-field-produced-count = Nombre d'opérations insérées
 recurring-field-produced-last = Date dernière opération insérée
 recurring-field-produced-total = Total montants générés
@@ -1673,9 +1673,9 @@ recurring-calendar-column-account = Compte
 recurring-calendar-column-date = Date
 recurring-calendar-column-label = Description
 recurring-calendar-column-amount = Montant
-recurring-calendar-column-category = Categorie
+recurring-calendar-column-category = Catégorie
 recurring-calendar-column-assignment = Affectation
-recurring-calendar-column-mode = Mode Reglement
+recurring-calendar-column-mode = Mode Règlement
 recurring-calendar-column-payee = Tiers
 recurring-calendar-column-project = Projets
 recurring-calendar-removed = { $count ->
@@ -1723,12 +1723,12 @@ print-not-opened = État imprimé dans « { $file } », mais votre système n'a 
 
 # --- L'état RIB (F32) --------------------------------------------------
 # Les intitulés du relevé d'identité bancaire, repris du document d'origine.
-rib-title = RELEVE D'IDENTITE BANCAIRE
+rib-title = RELEVÉ D'IDENTITÉ BANCAIRE
 rib-bank = Banque :
 rib-national = RIB - Identifiant national de compte
-rib-establishment = ETABLISSEMENT
+rib-establishment = ÉTABLISSEMENT
 rib-branch = GUICHET
-rib-number = NUMERO DE COMPTE
+rib-number = NUMÉRO DE COMPTE
 rib-key = CLEF RIB
 rib-domiciliation = DOMICILIATION
 rib-iban = IBAN - Identifiant international de compte
@@ -1744,15 +1744,15 @@ rib-field-bank = Nom banque
 rib-field-domiciliation = Domiciliation
 rib-field-holder = Nom du titulaire
 rib-field-address = Adresse
-rib-field-establishment = Etablissement
+rib-field-establishment = Établissement
 rib-field-branch = Guichet
 rib-field-number = Numéro compte
 rib-field-key = Clé RIB
-rib-field-bic = BIC (Bank Identifer Code)
-rib-field-iban = IBAN (International Bank Account Number )
-rib-conditions = Important conditions d'utilisations a respecter obligatoirement en cas d'impression
-rib-declaration = Je soussigné l'utilisateur du logiciel declare sur l'honneur :
-rib-declaration-first = - Confirme avoir vérifié auprès de ma banque que les informations bancaires contenus dans cette fenêtre sont correctes et conformes à ma volonté . Confirme de la même facon que je m'engage à verifier que les informations contenus dans l'etat d'impression du RIB sont correctes et conforme à ma volonté. Cette impression et l'utilisation du RIB se fera sous mon entière responsabilité
+rib-field-bic = BIC (Bank Identifier Code)
+rib-field-iban = IBAN (International Bank Account Number)
+rib-conditions = Important conditions d'utilisation à respecter obligatoirement en cas d'impression
+rib-declaration = Je soussigné l'utilisateur du logiciel déclare sur l'honneur :
+rib-declaration-first = - Confirme avoir vérifié auprès de ma banque que les informations bancaires contenues dans cette fenêtre sont correctes et conformes à ma volonté . Confirme de la même façon que je m'engage à vérifier que les informations contenues dans l'état d'impression du RIB sont correctes et conformes à ma volonté. Cette impression et l'utilisation du RIB se fera sous mon entière responsabilité
 rib-declaration-second = - Être le titulaire du compte dont le RIB sera imprimé, et ne pas se servir des fonctions de ce logiciel dans un but contraire à la loi.
 rib-title-print = Impression sur Imprimante
 rib-title-pdf = Impression dans fichier PDF
@@ -1766,7 +1766,7 @@ rib-printed = RIB envoyé à votre imprimante par défaut.
 rib-print-failed = Impression impossible : { $reason }
 rib-pdf-done = RIB imprimé et ouvert : « { $file } ».
 rib-pdf-not-opened = RIB imprimé dans « { $file } », mais votre système n'a pas su l'ouvrir tout seul.
-menu-accounts-bank-details = Editer un Relevé d'Identité Bancaire
+menu-accounts-bank-details = Éditer un Relevé d'Identité Bancaire
 
 # Le choix de l'imprimante. Radinus pose la question lui-même : aucun des
 # trois webviews n'ouvre le dialogue d'impression du système.
@@ -1807,9 +1807,9 @@ restore-empty-fields = Champs vides lus comme valeur nulle : { $count }.
 
 # --- Le journal des opérations techniques (phase 17) --------------------
 # Les trois statuts de son Ajoute_Log, en capitales comme chez lui.
-journal-status-success = SUCCES
-journal-status-failure = ECHEC
-journal-status-repaired = REPARE
+journal-status-success = SUCCÈS
+journal-status-failure = ÉCHEC
+journal-status-repaired = RÉPARÉ
 journal-step-reindex = Réparation table BDD
 journal-step-refill = Nomenclature système vide : valeurs par défaut rétablies
 journal-step-table-created = Table absente de la base : recréée vide
@@ -1952,7 +1952,7 @@ account-statistics-none = Aucune transaction
 
 # Les quatorze lignes de son Info(). La coquille « pengagés » de l'original
 # est corrigée, sur décision de Fabrice du 02/08/2026 — comme « Bank
-# Identifer Code » sur cette même fiche.
+# Identifier Code » sur cette même fiche.
 account-statistics =
     Nombre de transactions totale dans ce compte : { $count }
     { "" }
@@ -3682,3 +3682,105 @@ charts-period-no-earning = Aucun gain sur cette période.
 window-period-charts-title = Graphiques — { menu-statistics-balance-analysis }
 cube-period-nothing = Rien à montrer sur cette période.
 window-period-cube-title = Vue en 3D — { menu-statistics-balance-analysis }
+
+# Les valeurs initiales d'une base neuve (Fabrice, 27/12/2026, P-90) : écrites
+# une fois, dans la langue choisie ; elles appartiennent ensuite à l'utilisateur.
+initial-category-1 = Alimentation
+initial-category-2 = Assurance
+initial-category-3 = Bricolage
+initial-category-4 = Cadeaux
+initial-category-5 = Coiffeur
+initial-category-6 = Connexion internet
+initial-category-7 = Dépenses personnelles
+initial-category-8 = Divers
+initial-category-9 = Dons
+initial-category-10 = Droguerie
+initial-category-11 = Eau
+initial-category-12 = Électricité ou Gaz
+initial-category-13 = Emprunts
+initial-category-14 = Entretien véhicule
+initial-category-15 = Épargne
+initial-category-16 = Essence
+initial-category-17 = Frais de justice
+initial-category-18 = Frais financiers
+initial-category-19 = Frais postaux
+initial-category-20 = Impôts
+initial-category-21 = Informatique
+initial-category-22 = Intérêts
+initial-category-23 = Jardinage
+initial-category-24 = Livres et journaux
+initial-category-25 = Location véhicule
+initial-category-26 = Logement
+initial-category-27 = Loisirs et spectacles
+initial-category-28 = Meubles
+initial-category-29 = Mutuelle santé
+initial-category-30 = Parking
+initial-category-31 = Péages
+initial-category-32 = Pension alimentaire
+initial-category-33 = Pension invalidité
+initial-category-34 = Pension retraite
+initial-category-35 = Restaurants
+initial-category-36 = Revenus fonciers
+initial-category-37 = Salaire
+initial-category-38 = Santé
+initial-category-39 = Sport
+initial-category-40 = Téléphone
+initial-category-41 = Timbre fiscal
+initial-category-42 = Transports
+initial-category-43 = Vacances
+initial-category-44 = Vétérinaire
+initial-category-45 = Vêtements
+initial-budget-line-1 = Vie de tous les jours
+initial-budget-line-2 = Assurances
+initial-budget-line-3 = Divers
+initial-budget-line-4 = Véhicules
+initial-budget-line-5 = Habitat
+initial-budget-line-6 = Finances
+initial-budget-line-7 = Taxes
+initial-budget-line-8 = Loisirs
+initial-budget-line-9 = Revenus
+initial-budget-line-10 = Santé
+initial-payment-mode-1 = Carte bancaire
+initial-payment-mode-2 = Chèque
+initial-payment-mode-3 = Espèces
+initial-payment-mode-4 = Prélèvement
+initial-payment-mode-5 = Remise
+initial-payment-mode-6 = Retrait espèces
+initial-payment-mode-7 = TIP
+initial-payment-mode-8 = Virement
+initial-assignment-1 = Monsieur
+initial-assignment-2 = Madame
+initial-assignment-3 = Enfants
+initial-assignment-4 = Famille
+initial-assignment-5 = Maison
+initial-assignment-6 = Voiture
+initial-assignment-7 = Animaux
+# Deux listes fermées, montrées dans la langue en cours par leur clef.
+cheque-status-1 = Non encore utilisé
+cheque-status-2 = Émis
+cheque-status-3 = Remis à l’encaissement
+cheque-status-4 = En cours d’encaissement
+cheque-status-5 = Payé / Compensé
+cheque-status-6 = Rejeté / Impayé
+cheque-status-7 = Opposé
+cheque-status-8 = Annulé / Détruit
+cheque-status-9 = Prescrit
+cheque-status-10 = Perdu / Volé
+cheque-status-11 = En litige
+cheque-status-12 = Duplicata émis
+cheque-status-13 = Restitué
+cheque-status-14 = Inconnu
+cheque-status-15 = Autre
+account-type-1 = Chèque
+account-type-6 = Livret épargne
+account-type-10 = Compte à terme (CAT)
+account-type-11 = Autres
+
+# Une date telle qu'on la montre (P-91) : %d le jour, %m le mois, %Y l'année.
+# Les fichiers et la base n'en savent rien.
+date-format = %d/%m/%Y
+date-format-short = %d/%m
+preferences-leaf-dates = Format des dates
+preferences-field-dates = Dates :
+preferences-dates-language = Selon la langue
+preferences-dates-hint = S'applique à l'écran, aux rapports et aux tableaux exportés. Votre base, vos sauvegardes et vos fichiers bancaires ne changent pas. Avec 12/31/2026, les tableaux exportés écrivent 2026-12-31, pour ne jamais confondre le jour et le mois. Les champs où l'on saisit une date suivent votre ordinateur.

@@ -344,7 +344,7 @@ attachments-folder-warning =
 
 # ---------------------------------------------------------------------
 # Pankkitilit — F04, F06, F07, F08.
-# Version 1.9.3 kirjoitusvirheet (”Bank Identifer Code”, ”Solde
+# Version 1.9.3 kirjoitusvirheet (”Bank Identifier Code”, ”Solde
 # initial prevu”, ”Est Cloturé”, IBANin sulkua edeltävä välilyönti)
 # on korjattu: Fabricen päätös 25/07/2026.
 # ---------------------------------------------------------------------
@@ -1746,7 +1746,7 @@ rib-field-establishment = Rahalaitos
 rib-field-branch = Konttori
 rib-field-number = Tilinumero
 rib-field-key = RIB-tarkistusnumero
-rib-field-bic = BIC (Bank Identifer Code)
+rib-field-bic = BIC (Bank Identifier Code)
 rib-field-iban = IBAN (International Bank Account Number )
 rib-conditions = Tärkeät käyttöehdot, joita on ehdottomasti noudatettava tulostettaessa
 rib-declaration = Minä allekirjoittanut, tämän ohjelmiston käyttäjä, vakuutan kunniani kautta:
@@ -1940,7 +1940,7 @@ account-statistics-none = Ei tapahtumia
 
 # Hänen Info()-kutsunsa neljätoista riviä. Alkuperäisen kirjoitusvirhe
 # ”pengagés” on korjattu Fabricen 02/08/2026 tekemällä päätöksellä — kuten
-# ”Bank Identifer Code” samalla lomakkeella.
+# ”Bank Identifier Code” samalla lomakkeella.
 account-statistics =
     Tapahtumien kokonaismäärä tällä tilillä: { $count }
     { "" }
@@ -3665,3 +3665,100 @@ charts-period-no-earning = Ei tuloja tällä jaksolla.
 window-period-charts-title = Kaaviot — { menu-statistics-balance-analysis }
 cube-period-nothing = Ei mitään näytettävää tältä jaksolta.
 window-period-cube-title = 3D-näkymä — { menu-statistics-balance-analysis }
+
+initial-category-1 = Ruokaostokset
+initial-category-2 = Vakuutus
+initial-category-3 = Remontointi
+initial-category-4 = Lahjat
+initial-category-5 = Kampaaja
+initial-category-6 = Internetyhteys
+initial-category-7 = Henkilökohtaiset menot
+initial-category-8 = Sekalaiset
+initial-category-9 = Lahjoitukset
+initial-category-10 = Kodin tarvikkeet
+initial-category-11 = Vesi
+initial-category-12 = Sähkö tai kaasu
+initial-category-13 = Lainat
+initial-category-14 = Ajoneuvon huolto
+initial-category-15 = Säästöt
+initial-category-16 = Polttoaine
+initial-category-17 = Oikeudenkäyntikulut
+initial-category-18 = Pankkikulut
+initial-category-19 = Postikulut
+initial-category-20 = Verot
+initial-category-21 = Tietotekniikka
+initial-category-22 = Korot
+initial-category-23 = Puutarhanhoito
+initial-category-24 = Kirjat ja lehdet
+initial-category-25 = Ajoneuvon vuokraus
+initial-category-26 = Asuminen
+initial-category-27 = Vapaa-aika ja esitykset
+initial-category-28 = Huonekalut
+initial-category-29 = Sairausvakuutus
+initial-category-30 = Pysäköinti
+initial-category-31 = Tietullit
+initial-category-32 = Elatusapu
+initial-category-33 = Työkyvyttömyyseläke
+initial-category-34 = Vanhuuseläke
+initial-category-35 = Ravintolat
+initial-category-36 = Vuokratulot
+initial-category-37 = Palkka
+initial-category-38 = Terveys
+initial-category-39 = Urheilu
+initial-category-40 = Puhelin
+initial-category-41 = Leimavero
+initial-category-42 = Liikenne
+initial-category-43 = Loma
+initial-category-44 = Eläinlääkäri
+initial-category-45 = Vaatteet
+initial-budget-line-1 = Arki
+initial-budget-line-2 = Vakuutukset
+initial-budget-line-3 = Sekalaiset
+initial-budget-line-4 = Ajoneuvot
+initial-budget-line-5 = Asuminen
+initial-budget-line-6 = Raha-asiat
+initial-budget-line-7 = Verot
+initial-budget-line-8 = Vapaa-aika
+initial-budget-line-9 = Tulot
+initial-budget-line-10 = Terveys
+initial-payment-mode-1 = Pankkikortti
+initial-payment-mode-2 = Šekki
+initial-payment-mode-3 = Käteinen
+initial-payment-mode-4 = Suoraveloitus
+initial-payment-mode-5 = Talletus
+initial-payment-mode-6 = Käteisnosto
+initial-payment-mode-7 = Tilisiirtolomake
+initial-payment-mode-8 = Tilisiirto
+initial-assignment-1 = Herra
+initial-assignment-2 = Rouva
+initial-assignment-3 = Lapset
+initial-assignment-4 = Perhe
+initial-assignment-5 = Koti
+initial-assignment-6 = Auto
+initial-assignment-7 = Lemmikit
+cheque-status-1 = Ei vielä käytetty
+cheque-status-2 = Kirjoitettu
+cheque-status-3 = Jätetty lunastettavaksi
+cheque-status-4 = Lunastettavana
+cheque-status-5 = Maksettu / Selvitetty
+cheque-status-6 = Hylätty / Maksamaton
+cheque-status-7 = Suljettu
+cheque-status-8 = Peruttu / Tuhottu
+cheque-status-9 = Vanhentunut
+cheque-status-10 = Kadonnut / Varastettu
+cheque-status-11 = Riitautettu
+cheque-status-12 = Kaksoiskappale annettu
+cheque-status-13 = Palautettu
+cheque-status-14 = Tuntematon
+cheque-status-15 = Muu
+account-type-1 = Käyttötili
+account-type-6 = Säästötili
+account-type-10 = Määräaikaistalletus
+account-type-11 = Muut
+
+date-format = %d.%m.%Y
+date-format-short = %d.%m.
+preferences-leaf-dates = Päivämäärän muoto
+preferences-field-dates = Päivämäärät:
+preferences-dates-language = Kielen mukaan
+preferences-dates-hint = Koskee näyttöä, raportteja ja vietyjä taulukoita. Tietokantasi, varmuuskopiosi ja pankkitiedostosi eivät muutu. Muodolla 12/31/2026 viedyissä taulukoissa lukee 2026-12-31, jotta päivä ja kuukausi eivät koskaan sekoitu. Kentät, joihin päivämäärä syötetään, noudattavat tietokoneesi asetusta.

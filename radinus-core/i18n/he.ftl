@@ -344,7 +344,7 @@ attachments-folder-warning =
 
 # ---------------------------------------------------------------------
 # חשבונות בנק — F04, F06, F07, F08.
-# שגיאות הכתיב של גרסה 1.9.3 ("Bank Identifer Code", "Solde
+# שגיאות הכתיב של גרסה 1.9.3 ("Bank Identifier Code", "Solde
 # initial prevu", "Est Cloturé", הרווח לפני הסוגריים של ה-IBAN)
 # תוקנו: החלטה של Fabrice מ-25/07/2026.
 # ---------------------------------------------------------------------
@@ -1768,7 +1768,7 @@ rib-field-establishment = מוסד
 rib-field-branch = סניף
 rib-field-number = מספר חשבון
 rib-field-key = ספרת ביקורת RIB
-rib-field-bic = BIC (Bank Identifer Code)
+rib-field-bic = BIC (Bank Identifier Code)
 rib-field-iban = IBAN (International Bank Account Number )
 rib-conditions = תנאי שימוש חשובים שיש להקפיד עליהם בהכרח בעת ההדפסה
 rib-declaration = אני החתום מטה, המשתמש בתוכנה, מצהיר בזאת:
@@ -1964,7 +1964,7 @@ account-statistics-none = אין תנועות
 
 # ארבע-עשרה השורות של ה-Info() שלו. שגיאת הכתיב "pengagés" שבמקור
 # מתוקנת, לפי החלטת Fabrice מ-02/08/2026 — כמו "Bank
-# Identifer Code" באותו כרטיס.
+# Identifier Code" באותו כרטיס.
 account-statistics =
     מספר התנועות הכולל בחשבון זה: { $count }
     { "" }
@@ -3724,3 +3724,100 @@ charts-period-no-earning = אין הכנסות בתקופה זו.
 window-period-charts-title = תרשימים — { menu-statistics-balance-analysis }
 cube-period-nothing = אין מה להציג בתקופה זו.
 window-period-cube-title = תצוגת תלת־ממד — { menu-statistics-balance-analysis }
+
+initial-category-1 = מזון
+initial-category-2 = ביטוח
+initial-category-3 = עשה זאת בעצמך
+initial-category-4 = מתנות
+initial-category-5 = מספרה
+initial-category-6 = חיבור לאינטרנט
+initial-category-7 = הוצאות אישיות
+initial-category-8 = שונות
+initial-category-9 = תרומות
+initial-category-10 = מוצרי ניקיון ובית
+initial-category-11 = מים
+initial-category-12 = חשמל או גז
+initial-category-13 = הלוואות
+initial-category-14 = תחזוקת רכב
+initial-category-15 = חיסכון
+initial-category-16 = דלק
+initial-category-17 = הוצאות משפט
+initial-category-18 = עמלות בנק
+initial-category-19 = דמי דואר
+initial-category-20 = מסים
+initial-category-21 = מחשבים
+initial-category-22 = ריבית
+initial-category-23 = גינון
+initial-category-24 = ספרים ועיתונים
+initial-category-25 = השכרת רכב
+initial-category-26 = דיור
+initial-category-27 = פנאי ומופעים
+initial-category-28 = רהיטים
+initial-category-29 = ביטוח בריאות
+initial-category-30 = חניה
+initial-category-31 = אגרות כביש
+initial-category-32 = דמי מזונות
+initial-category-33 = קצבת נכות
+initial-category-34 = קצבת זקנה
+initial-category-35 = מסעדות
+initial-category-36 = הכנסות משכירות
+initial-category-37 = משכורת
+initial-category-38 = בריאות
+initial-category-39 = ספורט
+initial-category-40 = טלפון
+initial-category-41 = מס בולים
+initial-category-42 = תחבורה
+initial-category-43 = חופשות
+initial-category-44 = וטרינר
+initial-category-45 = ביגוד
+initial-budget-line-1 = חיי היומיום
+initial-budget-line-2 = ביטוחים
+initial-budget-line-3 = שונות
+initial-budget-line-4 = כלי רכב
+initial-budget-line-5 = דיור
+initial-budget-line-6 = כספים
+initial-budget-line-7 = מסים
+initial-budget-line-8 = פנאי
+initial-budget-line-9 = הכנסות
+initial-budget-line-10 = בריאות
+initial-payment-mode-1 = כרטיס בנק
+initial-payment-mode-2 = המחאה
+initial-payment-mode-3 = מזומן
+initial-payment-mode-4 = הוראת קבע
+initial-payment-mode-5 = הפקדה
+initial-payment-mode-6 = משיכת מזומן
+initial-payment-mode-7 = שובר תשלום
+initial-payment-mode-8 = העברה
+initial-assignment-1 = אדון
+initial-assignment-2 = גברת
+initial-assignment-3 = ילדים
+initial-assignment-4 = משפחה
+initial-assignment-5 = בית
+initial-assignment-6 = מכונית
+initial-assignment-7 = חיות מחמד
+cheque-status-1 = טרם נעשה שימוש
+cheque-status-2 = הונפקה
+cheque-status-3 = הוגשה לגבייה
+cheque-status-4 = בתהליך גבייה
+cheque-status-5 = שולמה / נפרעה
+cheque-status-6 = נדחתה / לא שולמה
+cheque-status-7 = נחסמה
+cheque-status-8 = בוטלה / הושמדה
+cheque-status-9 = התיישנה
+cheque-status-10 = אבדה / נגנבה
+cheque-status-11 = במחלוקת
+cheque-status-12 = הונפק עותק
+cheque-status-13 = הוחזרה
+cheque-status-14 = לא ידוע
+cheque-status-15 = אחר
+account-type-1 = חשבון עובר ושב
+account-type-6 = חשבון חיסכון
+account-type-10 = פיקדון לזמן קצוב
+account-type-11 = אחר
+
+date-format = %d/%m/%Y
+date-format-short = %d/%m
+preferences-leaf-dates = תבנית תאריך
+preferences-field-dates = תאריכים:
+preferences-dates-language = לפי השפה
+preferences-dates-hint = חל על המסך, על הדוחות ועל הטבלאות המיוצאות. מסד הנתונים, הגיבויים וקובצי הבנק שלכם אינם משתנים. עם 12/31/2026, הטבלאות המיוצאות כותבות 2026-12-31, כדי שלא יתבלבלו לעולם בין היום לחודש. השדות שבהם מזינים תאריך פועלים לפי הגדרות המחשב.

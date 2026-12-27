@@ -841,8 +841,8 @@ pub fn read(text: &str, account: usize, file_name: &str, options: Options) -> Re
 
 // --- Les phrases ----------------------------------------------------------
 
-fn day_text(date: NaiveDate) -> String {
-    date.format("%d/%m/%Y").to_string()
+fn day_text(date: NaiveDate, language: Language) -> String {
+    i18n::date_text(language, date)
 }
 
 /// **Ce que la lecture a écarté ou signalé**, en phrases : la barre
@@ -855,7 +855,7 @@ pub fn notes(read: &Read, language: Language) -> Vec<String> {
             Some(date) => i18n::message_of(
                 language,
                 "statement-qif-opening",
-                &[("amount", &amount), ("date", &day_text(date))],
+                &[("amount", &amount), ("date", &day_text(date, language))],
                 &[],
             ),
             None => i18n::message_of(language, "statement-qif-opening-undated", &[("amount", &amount)], &[]),

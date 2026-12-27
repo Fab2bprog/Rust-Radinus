@@ -342,7 +342,7 @@ attachments-folder-warning =
 
 # ---------------------------------------------------------------------
 # Bankkontoer — F04, F06, F07, F08.
-# Skrivefeilene i versjon 1.9.3 («Bank Identifer Code», «Solde
+# Skrivefeilene i versjon 1.9.3 («Bank Identifier Code», «Solde
 # initial prevu», «Est Cloturé», mellomrommet foran IBAN-parentesen)
 # er rettet: avgjørelse tatt av Fabrice 25/07/2026.
 # ---------------------------------------------------------------------
@@ -1741,7 +1741,7 @@ rib-field-establishment = Bankinstitusjon
 rib-field-branch = Filial
 rib-field-number = Kontonummer
 rib-field-key = RIB-kontrollsiffer
-rib-field-bic = BIC (Bank Identifer Code)
+rib-field-bic = BIC (Bank Identifier Code)
 rib-field-iban = IBAN (International Bank Account Number )
 rib-conditions = Viktige bruksvilkår som må følges ved utskrift
 rib-declaration = Jeg, undertegnede bruker av programvaren, erklærer på ære og samvittighet:
@@ -1935,7 +1935,7 @@ account-initial-balance-question =
 account-statistics-none = Ingen transaksjon
 
 # De fjorten linjene i hans Info(). Skrivefeilen «pengagés» i originalen er
-# rettet, etter avgjørelse av Fabrice 02/08/2026 — likeså «Bank Identifer
+# rettet, etter avgjørelse av Fabrice 02/08/2026 — likeså «Bank Identifier
 # Code» i det samme skjemaet.
 account-statistics =
     Totalt antall transaksjoner på denne kontoen: { $count }
@@ -3659,3 +3659,100 @@ charts-period-no-earning = Ingen inntekter i denne perioden.
 window-period-charts-title = Diagrammer — { menu-statistics-balance-analysis }
 cube-period-nothing = Ingenting å vise for denne perioden.
 window-period-cube-title = 3D-visning — { menu-statistics-balance-analysis }
+
+initial-category-1 = Dagligvarer
+initial-category-2 = Forsikring
+initial-category-3 = Gjør det selv
+initial-category-4 = Gaver
+initial-category-5 = Frisør
+initial-category-6 = Internettilkobling
+initial-category-7 = Personlige utgifter
+initial-category-8 = Diverse
+initial-category-9 = Donasjoner
+initial-category-10 = Husholdningsartikler
+initial-category-11 = Vann
+initial-category-12 = Strøm eller gass
+initial-category-13 = Lån
+initial-category-14 = Vedlikehold av kjøretøy
+initial-category-15 = Sparing
+initial-category-16 = Drivstoff
+initial-category-17 = Saksomkostninger
+initial-category-18 = Bankgebyrer
+initial-category-19 = Porto
+initial-category-20 = Skatter
+initial-category-21 = Data
+initial-category-22 = Renter
+initial-category-23 = Hagearbeid
+initial-category-24 = Bøker og aviser
+initial-category-25 = Leie av kjøretøy
+initial-category-26 = Bolig
+initial-category-27 = Fritid og forestillinger
+initial-category-28 = Møbler
+initial-category-29 = Helseforsikring
+initial-category-30 = Parkering
+initial-category-31 = Bompenger
+initial-category-32 = Barnebidrag
+initial-category-33 = Uførepensjon
+initial-category-34 = Alderspensjon
+initial-category-35 = Restauranter
+initial-category-36 = Leieinntekter
+initial-category-37 = Lønn
+initial-category-38 = Helse
+initial-category-39 = Sport
+initial-category-40 = Telefon
+initial-category-41 = Stempelavgift
+initial-category-42 = Transport
+initial-category-43 = Ferie
+initial-category-44 = Dyrlege
+initial-category-45 = Klær
+initial-budget-line-1 = Hverdagsliv
+initial-budget-line-2 = Forsikringer
+initial-budget-line-3 = Diverse
+initial-budget-line-4 = Kjøretøy
+initial-budget-line-5 = Bolig
+initial-budget-line-6 = Økonomi
+initial-budget-line-7 = Skatter
+initial-budget-line-8 = Fritid
+initial-budget-line-9 = Inntekter
+initial-budget-line-10 = Helse
+initial-payment-mode-1 = Bankkort
+initial-payment-mode-2 = Sjekk
+initial-payment-mode-3 = Kontanter
+initial-payment-mode-4 = Direkte debitering
+initial-payment-mode-5 = Innskudd
+initial-payment-mode-6 = Kontantuttak
+initial-payment-mode-7 = Betalingsblankett
+initial-payment-mode-8 = Overføring
+initial-assignment-1 = Herr
+initial-assignment-2 = Fru
+initial-assignment-3 = Barn
+initial-assignment-4 = Familie
+initial-assignment-5 = Hus
+initial-assignment-6 = Bil
+initial-assignment-7 = Kjæledyr
+cheque-status-1 = Ennå ikke brukt
+cheque-status-2 = Utstedt
+cheque-status-3 = Levert til innløsning
+cheque-status-4 = Under innløsning
+cheque-status-5 = Betalt / Avregnet
+cheque-status-6 = Avvist / Ubetalt
+cheque-status-7 = Sperret
+cheque-status-8 = Annullert / Ødelagt
+cheque-status-9 = Foreldet
+cheque-status-10 = Tapt / Stjålet
+cheque-status-11 = Omtvistet
+cheque-status-12 = Duplikat utstedt
+cheque-status-13 = Returnert
+cheque-status-14 = Ukjent
+cheque-status-15 = Annet
+account-type-1 = Brukskonto
+account-type-6 = Sparekonto
+account-type-10 = Tidsinnskudd
+account-type-11 = Annet
+
+date-format = %d.%m.%Y
+date-format-short = %d.%m.
+preferences-leaf-dates = Datoformat
+preferences-field-dates = Datoer:
+preferences-dates-language = Etter språket
+preferences-dates-hint = Gjelder skjermen, rapportene og eksporterte tabeller. Databasen, sikkerhetskopiene og bankfilene dine endres ikke. Med 12/31/2026 skriver eksporterte tabeller 2026-12-31, slik at dag og måned aldri forveksles. Feltene der du skriver inn en dato, følger datamaskinen din.

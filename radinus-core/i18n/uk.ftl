@@ -355,7 +355,7 @@ attachments-folder-warning =
 
 # ---------------------------------------------------------------------
 # Банківські рахунки — F04, F06, F07, F08.
-# Друкарські помилки версії 1.9.3 («Bank Identifer Code», «Solde
+# Друкарські помилки версії 1.9.3 («Bank Identifier Code», «Solde
 # initial prevu», «Est Cloturé», пробіл перед дужкою в IBAN)
 # виправлено: рішення Fabrice від 25/07/2026.
 # ---------------------------------------------------------------------
@@ -1804,7 +1804,7 @@ rib-field-establishment = Установа
 rib-field-branch = Відділення
 rib-field-number = Номер рахунку
 rib-field-key = Ключ RIB
-rib-field-bic = BIC (Bank Identifer Code)
+rib-field-bic = BIC (Bank Identifier Code)
 rib-field-iban = IBAN (International Bank Account Number )
 rib-conditions = Важливі умови використання, обов'язкові до дотримання в разі друку
 rib-declaration = Я, користувач програми, що нижче підписався, заявляю під слово честі:
@@ -2001,7 +2001,7 @@ account-statistics-none = Немає транзакцій
 
 # Чотирнадцять рядків його Info(). Друкарську помилку «pengagés» в оригіналі
 # виправлено за рішенням Fabrice від 02/08/2026 — як і «Bank
-# Identifer Code» на цій самій картці.
+# Identifier Code» на цій самій картці.
 account-statistics =
     Загальна кількість транзакцій на цьому рахунку: { $count }
     { "" }
@@ -3811,3 +3811,100 @@ charts-period-no-earning = У цьому періоді немає доході�
 window-period-charts-title = Графіки — { menu-statistics-balance-analysis }
 cube-period-nothing = За цей період немає що показати.
 window-period-cube-title = Вигляд у 3D — { menu-statistics-balance-analysis }
+
+initial-category-1 = Продукти
+initial-category-2 = Страхування
+initial-category-3 = Ремонт власноруч
+initial-category-4 = Подарунки
+initial-category-5 = Перукарня
+initial-category-6 = Інтернет
+initial-category-7 = Особисті витрати
+initial-category-8 = Різне
+initial-category-9 = Пожертви
+initial-category-10 = Господарські товари
+initial-category-11 = Вода
+initial-category-12 = Електрика або газ
+initial-category-13 = Кредити
+initial-category-14 = Обслуговування автомобіля
+initial-category-15 = Заощадження
+initial-category-16 = Пальне
+initial-category-17 = Судові витрати
+initial-category-18 = Банківські комісії
+initial-category-19 = Поштові витрати
+initial-category-20 = Податки
+initial-category-21 = Комп'ютери
+initial-category-22 = Відсотки
+initial-category-23 = Садівництво
+initial-category-24 = Книги та газети
+initial-category-25 = Оренда автомобіля
+initial-category-26 = Житло
+initial-category-27 = Дозвілля та видовища
+initial-category-28 = Меблі
+initial-category-29 = Медичне страхування
+initial-category-30 = Паркування
+initial-category-31 = Платні дороги
+initial-category-32 = Аліменти
+initial-category-33 = Пенсія по інвалідності
+initial-category-34 = Пенсія за віком
+initial-category-35 = Ресторани
+initial-category-36 = Доходи від оренди
+initial-category-37 = Зарплата
+initial-category-38 = Здоров'я
+initial-category-39 = Спорт
+initial-category-40 = Телефон
+initial-category-41 = Гербовий збір
+initial-category-42 = Транспорт
+initial-category-43 = Відпустка
+initial-category-44 = Ветеринар
+initial-category-45 = Одяг
+initial-budget-line-1 = Повсякденне життя
+initial-budget-line-2 = Страхування
+initial-budget-line-3 = Різне
+initial-budget-line-4 = Транспортні засоби
+initial-budget-line-5 = Житло
+initial-budget-line-6 = Фінанси
+initial-budget-line-7 = Податки
+initial-budget-line-8 = Дозвілля
+initial-budget-line-9 = Доходи
+initial-budget-line-10 = Здоров'я
+initial-payment-mode-1 = Банківська картка
+initial-payment-mode-2 = Чек
+initial-payment-mode-3 = Готівка
+initial-payment-mode-4 = Пряме списання
+initial-payment-mode-5 = Внесок
+initial-payment-mode-6 = Зняття готівки
+initial-payment-mode-7 = Платіжна квитанція
+initial-payment-mode-8 = Переказ
+initial-assignment-1 = Пан
+initial-assignment-2 = Пані
+initial-assignment-3 = Діти
+initial-assignment-4 = Родина
+initial-assignment-5 = Дім
+initial-assignment-6 = Автомобіль
+initial-assignment-7 = Тварини
+cheque-status-1 = Ще не використаний
+cheque-status-2 = Виписаний
+cheque-status-3 = Поданий на інкасо
+cheque-status-4 = На інкасо
+cheque-status-5 = Оплачений / Зарахований
+cheque-status-6 = Відхилений / Неоплачений
+cheque-status-7 = Заблокований
+cheque-status-8 = Анульований / Знищений
+cheque-status-9 = Прострочений
+cheque-status-10 = Загублений / Викрадений
+cheque-status-11 = Оспорюється
+cheque-status-12 = Видано дублікат
+cheque-status-13 = Повернений
+cheque-status-14 = Невідомо
+cheque-status-15 = Інше
+account-type-1 = Поточний рахунок
+account-type-6 = Ощадний рахунок
+account-type-10 = Строковий вклад
+account-type-11 = Інше
+
+date-format = %d.%m.%Y
+date-format-short = %d.%m
+preferences-leaf-dates = Формат дати
+preferences-field-dates = Дати:
+preferences-dates-language = Відповідно до мови
+preferences-dates-hint = Діє на екрані, у звітах та експортованих таблицях. Ваша база даних, резервні копії та банківські файли не змінюються. З форматом 12/31/2026 в експортованих таблицях пишеться 2026-12-31, щоб день і місяць ніколи не плуталися. Поля для введення дати відповідають налаштуванням комп'ютера.

@@ -350,7 +350,7 @@ attachments-folder-warning =
 
 # ---------------------------------------------------------------------
 # Conturi bancare — F04, F06, F07, F08.
-# Greșelile de tipar din versiunea 1.9.3 („Bank Identifer Code”, „Solde
+# Greșelile de tipar din versiunea 1.9.3 („Bank Identifier Code”, „Solde
 # initial prevu”, „Est Cloturé”, spațiul dinaintea parantezei IBAN-ului)
 # sunt corectate: decizia lui Fabrice din 25/07/2026.
 # ---------------------------------------------------------------------
@@ -1781,7 +1781,7 @@ rib-field-establishment = Instituție
 rib-field-branch = Ghișeu
 rib-field-number = Număr cont
 rib-field-key = Cheie RIB
-rib-field-bic = BIC (Bank Identifer Code)
+rib-field-bic = BIC (Bank Identifier Code)
 rib-field-iban = IBAN (International Bank Account Number )
 rib-conditions = Condiții de utilizare importante, de respectat obligatoriu în caz de tipărire
 rib-declaration = Subsemnatul, utilizator al programului, declar pe propria răspundere:
@@ -1977,7 +1977,7 @@ account-statistics-none = Nicio tranzacție
 
 # Cele paisprezece rânduri ale funcției sale Info(). Greșeala de tipar
 # „pengagés” din original este corectată, prin decizia lui Fabrice din
-# 02/08/2026 — ca și „Bank Identifer Code” de pe aceeași fișă.
+# 02/08/2026 — ca și „Bank Identifier Code” de pe aceeași fișă.
 account-statistics =
     Numărul total de tranzacții din acest cont: { $count }
     { "" }
@@ -3746,3 +3746,100 @@ charts-period-no-earning = Niciun venit în această perioadă.
 window-period-charts-title = Grafice — { menu-statistics-balance-analysis }
 cube-period-nothing = Nimic de afișat pentru această perioadă.
 window-period-cube-title = Vedere 3D — { menu-statistics-balance-analysis }
+
+initial-category-1 = Alimente
+initial-category-2 = Asigurare
+initial-category-3 = Bricolaj
+initial-category-4 = Cadouri
+initial-category-5 = Coafor
+initial-category-6 = Conexiune la internet
+initial-category-7 = Cheltuieli personale
+initial-category-8 = Diverse
+initial-category-9 = Donații
+initial-category-10 = Produse de menaj
+initial-category-11 = Apă
+initial-category-12 = Electricitate sau gaz
+initial-category-13 = Împrumuturi
+initial-category-14 = Întreținere vehicul
+initial-category-15 = Economii
+initial-category-16 = Combustibil
+initial-category-17 = Cheltuieli de judecată
+initial-category-18 = Comisioane bancare
+initial-category-19 = Taxe poștale
+initial-category-20 = Impozite
+initial-category-21 = Informatică
+initial-category-22 = Dobânzi
+initial-category-23 = Grădinărit
+initial-category-24 = Cărți și ziare
+initial-category-25 = Închiriere vehicul
+initial-category-26 = Locuință
+initial-category-27 = Timp liber și spectacole
+initial-category-28 = Mobilă
+initial-category-29 = Asigurare de sănătate
+initial-category-30 = Parcare
+initial-category-31 = Taxe de drum
+initial-category-32 = Pensie alimentară
+initial-category-33 = Pensie de invaliditate
+initial-category-34 = Pensie pentru limită de vârstă
+initial-category-35 = Restaurante
+initial-category-36 = Venituri din chirii
+initial-category-37 = Salariu
+initial-category-38 = Sănătate
+initial-category-39 = Sport
+initial-category-40 = Telefon
+initial-category-41 = Timbru fiscal
+initial-category-42 = Transport
+initial-category-43 = Vacanțe
+initial-category-44 = Veterinar
+initial-category-45 = Îmbrăcăminte
+initial-budget-line-1 = Viața de zi cu zi
+initial-budget-line-2 = Asigurări
+initial-budget-line-3 = Diverse
+initial-budget-line-4 = Vehicule
+initial-budget-line-5 = Locuință
+initial-budget-line-6 = Finanțe
+initial-budget-line-7 = Taxe
+initial-budget-line-8 = Timp liber
+initial-budget-line-9 = Venituri
+initial-budget-line-10 = Sănătate
+initial-payment-mode-1 = Card bancar
+initial-payment-mode-2 = Cec
+initial-payment-mode-3 = Numerar
+initial-payment-mode-4 = Debitare directă
+initial-payment-mode-5 = Depunere
+initial-payment-mode-6 = Retragere de numerar
+initial-payment-mode-7 = Ordin de plată
+initial-payment-mode-8 = Virament
+initial-assignment-1 = Domnul
+initial-assignment-2 = Doamna
+initial-assignment-3 = Copii
+initial-assignment-4 = Familie
+initial-assignment-5 = Casă
+initial-assignment-6 = Mașină
+initial-assignment-7 = Animale
+cheque-status-1 = Încă nefolosit
+cheque-status-2 = Emis
+cheque-status-3 = Depus la încasare
+cheque-status-4 = În curs de încasare
+cheque-status-5 = Plătit / Compensat
+cheque-status-6 = Respins / Neplătit
+cheque-status-7 = Blocat
+cheque-status-8 = Anulat / Distrus
+cheque-status-9 = Prescris
+cheque-status-10 = Pierdut / Furat
+cheque-status-11 = În litigiu
+cheque-status-12 = Duplicat emis
+cheque-status-13 = Restituit
+cheque-status-14 = Necunoscut
+cheque-status-15 = Altul
+account-type-1 = Cont curent
+account-type-6 = Cont de economii
+account-type-10 = Depozit la termen
+account-type-11 = Altele
+
+date-format = %d.%m.%Y
+date-format-short = %d.%m
+preferences-leaf-dates = Formatul datei
+preferences-field-dates = Date:
+preferences-dates-language = După limbă
+preferences-dates-hint = Se aplică ecranului, rapoartelor și tabelelor exportate. Baza de date, copiile de siguranță și fișierele bancare nu se schimbă. Cu 12/31/2026, tabelele exportate conțin 2026-12-31, pentru a nu confunda niciodată ziua cu luna. Câmpurile în care se introduce o dată urmează setările calculatorului.
