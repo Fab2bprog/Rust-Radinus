@@ -298,16 +298,20 @@ function electricityFields(): ElectricityTariff["fields"] {
   };
 }
 
+function placeElectricityFields(fields: ElectricityTariff["fields"]): void {
+  electricityOption.value = fields.option;
+  electricityField("base").value = fields.base;
+  electricityField("peak").value = fields.peak;
+  electricityField("off-peak").value = fields.off_peak;
+  electricityField("off-peak-hours").value = fields.off_peak_hours;
+  showElectricityOption();
+}
+
 function placeElectricity(tariff: ElectricityTariff): void {
-  electricityOption.value = tariff.fields.option;
-  electricityField("base").value = tariff.fields.base;
-  electricityField("peak").value = tariff.fields.peak;
-  electricityField("off-peak").value = tariff.fields.off_peak;
-  electricityField("off-peak-hours").value = tariff.fields.off_peak_hours;
+  placeElectricityFields(tariff.fields);
   for (const unit of document.querySelectorAll<HTMLElement>("[data-price-unit]")) {
     unit.textContent = tariff.price_unit;
   }
-  showElectricityOption();
 }
 
 /// En Base, un seul prix ; en heures pleines / heures creuses, deux prix et
@@ -494,36 +498,145 @@ async function showTableLayouts(): Promise<void> {
   const field = element<HTMLSelectElement>("columns-window");
   // La fenêtre se relit en revenant à l'écran : ce qu'on avait choisi reste
   // choisi.
-  const chosen = field.value;
   const windows = databaseOpen
     ? await invoke<{ name: string; label: string }[]>("windows_with_table_layouts")
     : [];
-  field.replaceChildren();
-  for (const { name, label } of windows) {
-    const option = document.createElement("option");
-    option.value = name;
-    option.textContent = label;
-    field.append(option);
-  }
+  const chosen = field.value;
+  fillOptions(
+    field,
+    windows.map(({ name, label }): [string, string] => [name, label]),
+  );
   if (windows.some((one) => one.name === chosen)) {
     field.value = chosen;
   }
 }
 
-async function load(): Promise<void> {
-  try {
-    await showTableLayouts();
+/// Remplit une liste, sans la rebâtir quand elle dit déjà la même chose.
+///
+/// Sous Linux, la liste déroulée est une fenêtre à elle : l'élément choisi
+/// n'arrive qu'à sa fermeture, au moment même où la page se relit.
+function fillOptions(field: HTMLSelectElement, options: [string, string][]): void {
+  const same =
+    field.options.length === options.length &&
+    options.every(
+      ([value, label], rank) =>
+        field.options[rank].value === value && field.options[rank].textContent === label,
+    );
+  if (same) {
+    return;
+  }
+  field.replaceChildren();
+  for (const [value, label] of options) {
+    const option = document.createElement("option");
+    option.value = value;
+    option.textContent = label;
+    field.append(option);
+  }
+}
 
-    const currency = await invoke<Currency>("preferences_currency");
-    systemSign = currency.system;
+/// La fenêtre a-t-elle déjà lu ses réglages ? Avant, `reserve` est vide et
+/// tout y paraîtrait modifié.
+let alreadyRead = false;
 
-    currencyField.replaceChildren();
-    for (const [value, label] of CHOICES) {
-      const option = document.createElement("option");
-      option.value = value;
-      option.textContent = t(label);
-      currencyField.append(option);
+/// Monte à chaque réglage écrit : une lecture commencée avant n'est plus bonne.
+let writes = 0;
+
+/// **Remet ce que l'utilisateur a changé sans l'enregistrer** (29/12/2026).
+///
+/// `mine` : ce que les champs disaient juste avant la relecture ; `before` :
+/// ce qui était enregistré alors. Un champ où les deux diffèrent a été touché.
+function putBack(mine: typeof reserve, before: typeof reserve): void {
+  // Le choix de la devise et son signe vont ensemble.
+  if (
+    mine.choice !== before.choice ||
+    (mine.choice === "perso" && mine.custom !== before.custom)
+  ) {
+    currencyField.value = mine.choice;
+    customField.value = mine.custom;
+  }
+  for (const [key, field] of [
+    ["language", languageField],
+    ["zoom", zoomField],
+    ["appearance", appearanceField],
+    ["dates", datesField],
+    ["verification", verificationField],
+    ["qifOrder", qifOrderField],
+    ["qifLabel", qifLabelField],
+    ["ofxLabel", ofxLabelField],
+    ["ofxReference", ofxReferenceField],
+  ] as const) {
+    if (mine[key] !== before[key]) {
+      field.value = mine[key];
     }
+  }
+  if (mine.electricity !== before.electricity) {
+    placeElectricityFields(JSON.parse(mine.electricity) as ElectricityTariff["fields"]);
+  }
+  if (mine.duplicates !== before.duplicates) {
+    placeDuplicates(JSON.parse(mine.duplicates) as DuplicatesPreferences);
+  }
+  if (mine.history !== before.history) {
+    placeHistory(JSON.parse(mine.history) as HistoryPreferences);
+  }
+}
+
+/// Relit les réglages enregistrés, **sans toucher à ce que l'utilisateur a
+/// changé et pas encore enregistré**.
+///
+/// Sous Linux, refermer une liste déroulante rend le focus à la fenêtre, qui
+/// se relit : le choix qu'on venait de faire était aussitôt effacé, et aucun
+/// réglage à liste ne pouvait changer (Fabrice, 29/12/2026).
+///
+/// **Tout est lu d'abord, tout est posé ensuite, d'un seul geste** : entre les
+/// deux, l'utilisateur peut encore choisir, et c'est au moment de poser qu'on
+/// regarde ce qu'il a changé.
+async function load(keepChanges = true): Promise<void> {
+  try {
+    const started = writes;
+    await showTableLayouts();
+    const currency = await invoke<Currency>("preferences_currency");
+    // Le thème : un réglage du logiciel, lu même sans base.
+    const appearance = await invoke<string>("preferences_appearance");
+    const dates = await invoke<string>("preferences_date_format");
+    const languages = await invoke<LanguageRow[]>("available_languages");
+    const language = await invoke<LanguageRow>("current_language");
+    // La vérification des opérations importées. Ses deux mots sont ceux de la
+    // colonne, lus à la même source ; sans base, la feuille est grise et l'on
+    // ne lit rien.
+    const ofTheDatabase = databaseOpen
+      ? {
+          words: await invoke<{ id: number; label: string }[]>("list_operation_verifications"),
+          verification: await invoke<number>("preferences_import_verification"),
+          tariff: await invoke<ElectricityTariff>("electricity_tariff"),
+        }
+      : null;
+    // Les relevés QIF : des réglages du logiciel, lus même sans base.
+    const qif = await invoke<{ order: string; label: string }>("preferences_qif");
+    // Les relevés OFX : réglages du logiciel aussi.
+    const ofx = await invoke<{ label: string; reference: string }>("preferences_ofx");
+    // Les doublons : réglages du logiciel aussi.
+    const duplicates = await invoke<{
+      value: DuplicatesPreferences;
+      defaults: DuplicatesPreferences;
+    }>("preferences_duplicates");
+    const history = await invoke<{ value: HistoryPreferences; defaults: HistoryPreferences }>(
+      "preferences_history",
+    );
+    // Un enregistrement s'est fini pendant la lecture : elle est périmée.
+    if (writes !== started) {
+      await load(keepChanges);
+      return;
+    }
+
+    // --- À partir d'ici, plus aucune attente. ---
+    const mine = current();
+    const before = reserve;
+
+    systemSign = currency.system;
+    fillOptions(
+      currencyField,
+      CHOICES.map(([value, label]): [string, string] => [value, t(label)]),
+    );
     currencyField.value = currency.choice;
     customField.value = currency.custom;
 
@@ -534,64 +647,49 @@ async function load(): Promise<void> {
     zoomField.step = String(currency.zoom_step);
     zoomField.value = String(currency.zoom);
     zoomDefault = currency.zoom_default;
-    showZoom();
-    // Le thème : un réglage du logiciel, lu même sans base.
-    appearanceField.value = await invoke<string>("preferences_appearance");
-    datesField.value = await invoke<string>("preferences_date_format");
+    appearanceField.value = appearance;
+    datesField.value = dates;
 
-    const languages = await invoke<LanguageRow[]>("available_languages");
     // Le même ordre qu'au premier lancement : c'est la même liste, elle se
     // lit pareil. Voir `sortByOwnName` dans `languages.ts`.
     sortByOwnName(languages);
-    const now = await invoke<LanguageRow>("current_language");
-    languageField.replaceChildren();
-    for (const language of languages) {
-      const option = document.createElement("option");
-      option.value = String(language.code);
-      // Chaque langue écrite dans la sienne — la règle du premier lancement.
-      option.textContent = language.name;
-      languageField.append(option);
-    }
-    languageField.value = String(now.code);
+    // Chaque langue écrite dans la sienne — la règle du premier lancement.
+    fillOptions(
+      languageField,
+      languages.map((one): [string, string] => [String(one.code), one.name]),
+    );
+    languageField.value = String(language.code);
 
-    // La vérification des opérations importées. Ses deux mots sont ceux de la
-    // colonne, lus à la même source ; sans base, la feuille est grise et l'on
-    // ne lit rien.
-    verificationField.replaceChildren();
-    if (databaseOpen) {
-      const words = await invoke<{ id: number; label: string }[]>("list_operation_verifications");
-      for (const id of IMPORT_VERIFICATIONS) {
-        const option = document.createElement("option");
-        option.value = String(id);
-        option.textContent = words.find((word) => word.id === id)?.label ?? String(id);
-        verificationField.append(option);
-      }
-      verificationField.value = String(await invoke<number>("preferences_import_verification"));
-      placeElectricity(await invoke<ElectricityTariff>("electricity_tariff"));
+    if (ofTheDatabase === null) {
+      fillOptions(verificationField, []);
+    } else {
+      const { words, verification, tariff } = ofTheDatabase;
+      fillOptions(
+        verificationField,
+        IMPORT_VERIFICATIONS.map((id): [string, string] => [
+          String(id),
+          words.find((word) => word.id === id)?.label ?? String(id),
+        ]),
+      );
+      verificationField.value = String(verification);
+      placeElectricity(tariff);
     }
 
-    // Les relevés QIF : des réglages du logiciel, lus même sans base.
-    const qif = await invoke<{ order: string; label: string }>("preferences_qif");
     qifOrderField.value = qif.order;
     qifLabelField.value = qif.label;
-    // Les relevés OFX : réglages du logiciel aussi.
-    const ofx = await invoke<{ label: string; reference: string }>("preferences_ofx");
     ofxLabelField.value = ofx.label;
     ofxReferenceField.value = ofx.reference;
-    // Les doublons : réglages du logiciel aussi.
-    const duplicates = await invoke<{
-      value: DuplicatesPreferences;
-      defaults: DuplicatesPreferences;
-    }>("preferences_duplicates");
     duplicatesDefaults = duplicates.defaults;
     placeDuplicates(duplicates.value);
-    const history = await invoke<{ value: HistoryPreferences; defaults: HistoryPreferences }>(
-      "preferences_history",
-    );
     historyDefaults = history.defaults;
     placeHistory(history.value);
 
     reserve = current();
+    if (keepChanges && alreadyRead) {
+      putBack(mine, before);
+    }
+    alreadyRead = true;
+    showZoom();
     showCustomIfNeeded();
     showHint();
     say(t("preferences-help"));
@@ -682,6 +780,7 @@ async function save(): Promise<void> {
       await invoke("save_preferences_date_format", { choice: now.dates });
     }
     reserve = now;
+    writes += 1;
     say(t("preferences-saved"));
   } catch (error) {
     say(tError("ui-save-failed", error), true);
@@ -692,7 +791,10 @@ async function leave(): Promise<void> {
   if (modified() && !(await askYesNo(t("ui-discard-question"), t("ui-yes"), t("ui-no")))) {
     return;
   }
-  void invoke("close_preferences");
+  await invoke("close_preferences");
+  // La fenêtre se cache, elle ne se ferme pas : ce qu'on vient d'abandonner ne
+  // doit pas être là quand elle reviendra.
+  await load(false);
 }
 
 // `input` et non `keydown` : il attrape la frappe, mais aussi le collage, la
@@ -738,6 +840,7 @@ async function resetComfort(): Promise<void> {
   }
   try {
     await invoke("reset_comfort_settings");
+    writes += 1;
     zoomField.value = String(zoomDefault);
     reserve.zoom = zoomField.value;
     showZoom();

@@ -26,6 +26,10 @@ Two version numbers live in this project and they do not move together:
   Radinus. A label in one of these scripts prints in every language.
 - While a Chinese character is being typed, Enter and Escape no longer save or
   close the window: they choose or give up the character.
+- **On Linux, the drop-down lists of the Préférences** went back to the saved
+  setting as soon as another was chosen: neither the language nor the dark mode
+  could be changed there (P-94). On every system, a choice not yet saved now
+  survives a detour by another application.
 
 ## [3.6.1] — 27/12/2026
 

@@ -3824,6 +3824,23 @@ Asked by Fabrice: simplified, not traditional.
 4. **A test reads every language file** and demands a glyph for each letter.
 5. Lists sort Chinese labels by character code, not by pronunciation.
 
+## P-94 — Coming back to a window never undoes a choice (29/12/2026)
+
+Reported by Fabrice: on Linux, no drop-down list of the Préférences kept what
+was chosen. An open list is a window of its own there; closing it gives the
+focus back to the page, and the page read its settings again over the choice.
+
+1. **A field changed and not yet saved is left alone** when the window reads
+   itself again; the others follow what is stored.
+2. **Everything is read first, then placed in one go.** What the user changed is
+   looked at when placing, not when the reading starts: the choice may arrive
+   after the focus.
+3. A list that already says the right thing is not rebuilt.
+4. Changes given up on leaving are forgotten at once: the window is hidden, not
+   destroyed.
+5. The test plays the focus before and after the choice, on every list. It was
+   seen in the real application on Linux, before and after.
+
 ---
 
 ## How to add to this file

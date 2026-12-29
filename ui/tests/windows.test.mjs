@@ -9016,6 +9016,85 @@ async function openWindow(page, url, options) {
   await page.close();
 }
 
+// --- Préférences : une liste déroulante sous Linux ------------------------
+{
+  // Fabrice, 29/12/2026 : sous Linux, « on sélectionne l'élément x et d'un coup
+  // cela revient au premier ». La liste déroulée y est une fenêtre à elle : la
+  // refermer rend le focus à la page, qui relisait ses réglages par-dessus le
+  // choix. Le choix arrive avant ou après le focus : les deux sont essayés.
+  const page = await browser.newPage();
+  await openWindow(page, "http://localhost:4173/ui/windows/preferences.html");
+  const lists = await page.evaluate(() =>
+    [...document.querySelectorAll("select")].filter((one) => one.options.length > 1).map((one) => one.id),
+  );
+  check("préférences sous Linux : toutes les listes sont essayées", lists.length >= 16, lists.join("|"));
+  const lost = [];
+  for (const id of lists) {
+    for (const choiceFirst of [true, false]) {
+      const [wanted, got] = await page.evaluate(
+        async ([list, first]) => {
+          const field = document.getElementById(list);
+          const other = [...field.options].map((one) => one.value).find((one) => one !== field.value);
+          const choose = () => {
+            field.value = other;
+            field.dispatchEvent(new Event("change", { bubbles: true }));
+          };
+          if (first) choose();
+          window.dispatchEvent(new Event("focus"));
+          if (!first) choose();
+          await new Promise((done) => setTimeout(done, 200));
+          return [other, field.value];
+        },
+        [id, choiceFirst],
+      );
+      if (wanted !== got) lost.push(`${id} (${choiceFirst ? "avant" : "après"})`);
+    }
+  }
+  check("préférences sous Linux : le choix fait dans une liste y reste", lost.length === 0, lost.join("|"));
+
+  // Quitter en abandonnant : au retour, les réglages enregistrés.
+  await page.reload();
+  await page.waitForTimeout(300);
+  const stored = await page.inputValue("#appearance");
+  await page.click('.tree__leaf[data-leaf="appearance"]');
+  await page.selectOption("#appearance", stored === "dark" ? "sepia" : "dark");
+  await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+  await page.waitForTimeout(200);
+  await page.click("#close");
+  await page.waitForTimeout(150);
+  await page.locator(".dialog-overlay button", { hasText: "Oui" }).click();
+  await page.waitForTimeout(250);
+  await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+  await page.waitForTimeout(250);
+  check(
+    "préférences : un choix abandonné n'est plus là quand la fenêtre revient",
+    (await page.evaluate(() => window.__calls.some(([c]) => c === "close_preferences"))) &&
+      (await page.inputValue("#appearance")) === stored,
+    await page.inputValue("#appearance"),
+  );
+
+  // Et le choix gardé s'enregistre.
+  await page.reload();
+  await page.waitForTimeout(300);
+  await page.click('.tree__leaf[data-leaf="appearance"]');
+  await page.selectOption("#appearance", "dark");
+  await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+  await page.waitForTimeout(200);
+  await page.click("#save");
+  await page.waitForTimeout(300);
+  await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+  await page.waitForTimeout(200);
+  await page.click("#close");
+  await page.waitForTimeout(200);
+  check(
+    "préférences sous Linux : le choix s'enregistre, et la fenêtre se ferme sans question",
+    (await page.evaluate(() =>
+      window.__calls.some(([c, a]) => c === "save_preferences_appearance" && a.choice === "dark"),
+    )) && (await page.evaluate(() => window.__calls.some(([c]) => c === "close_preferences"))),
+  );
+  await page.close();
+}
+
 // --- L'ascenseur horizontal du détail, statistiques et bilan croisé -------
 {
   // **Le détail du bas déborde au lieu de se serrer** (Fabrice, 03/10/2026 :
