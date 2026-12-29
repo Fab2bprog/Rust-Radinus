@@ -45,6 +45,7 @@ const IS_FTL: &str = include_str!("../i18n/is.ftl");
 const HE_FTL: &str = include_str!("../i18n/he.ftl");
 const AR_FTL: &str = include_str!("../i18n/ar.ftl");
 const EL_FTL: &str = include_str!("../i18n/el.ftl");
+const ZH_FTL: &str = include_str!("../i18n/zh.ftl");
 
 /// Une langue que Radinus sait parler.
 ///
@@ -189,6 +190,11 @@ const KNOWN: &[Known] = &[
         tag: "el",
         source: EL_FTL,
     },
+    Known {
+        code: 23,
+        tag: "zh",
+        source: ZH_FTL,
+    },
 ];
 
 /// Une des langues de [`KNOWN`], désignée par son rang.
@@ -320,6 +326,13 @@ impl Language {
     /// d'interrogation grec s'écrit `;`**, et le point-virgule `·`.
     #[allow(non_upper_case_globals)]
     pub const Greek: Language = Language(17);
+    /// Le chinois **simplifié** — ajouté le 29/12/2026 à la demande de Fabrice
+    /// (P-93). 23 est `nationChinois` ; le 22, `nationChinoisTraditionnel`, est
+    /// une autre écriture et n'est pas celle-ci. Une seule forme de pluriel.
+    /// Première langue dont les caractères ne sont pas dans Lato : ses polices
+    /// sont dans `printing.rs`.
+    #[allow(non_upper_case_globals)]
+    pub const Chinese: Language = Language(18);
 
     /// La langue que porte un numéro WinDev — ce que la base et l'archive
     /// stockent. Un numéro que ce logiciel ne sait pas parler retombe sur le
@@ -1129,6 +1142,7 @@ mod tests {
         assert_eq!(Language::Hebrew.code(), 28);
         assert_eq!(Language::Arabic.code(), 19);
         assert_eq!(Language::Greek.code(), 27);
+        assert_eq!(Language::Chinese.code(), 23);
         assert_eq!(Language::French.tag(), "fr");
         assert_eq!(Language::English.tag(), "en");
         assert_eq!(Language::Spanish.tag(), "es");
@@ -1147,6 +1161,7 @@ mod tests {
         assert_eq!(Language::Hebrew.tag(), "he");
         assert_eq!(Language::Arabic.tag(), "ar");
         assert_eq!(Language::Greek.tag(), "el");
+        assert_eq!(Language::Chinese.tag(), "zh");
     }
 
     #[test]
@@ -1169,6 +1184,9 @@ mod tests {
         assert_eq!(Language::from_id(28), Language::Hebrew);
         assert_eq!(Language::from_id(19), Language::Arabic);
         assert_eq!(Language::from_id(27), Language::Greek);
+        assert_eq!(Language::from_id(23), Language::Chinese);
+        // 22 = chinois traditionnel, que nous ne parlons pas.
+        assert_eq!(Language::from_id(22), Language::French);
         // 15 = portugais brésilien : une nation de plus, que nous ne parlons
         // pas encore. Elle ne se confond pas avec le portugais du Portugal.
         assert_eq!(Language::from_id(15), Language::French);
@@ -1209,6 +1227,7 @@ mod tests {
         // `el`, et non `gr` : `gr` est le code du pays, pas de la langue.
         assert_eq!(Language::from_tag("el"), Language::Greek);
         assert_eq!(Language::from_tag("gr"), Language::French);
+        assert_eq!(Language::from_tag("zh"), Language::Chinese);
         assert_eq!(Language::from_tag("nn"), Language::French);
         // `da` = danois, nation 6 : une étiquette que nous ne parlons pas.
         // Cette ligne a déjà dit `de`, puis `nl` — et les deux langues sont
@@ -1240,20 +1259,21 @@ mod tests {
         assert_eq!(Language::Hebrew.name(), "עברית");
         assert_eq!(Language::Arabic.name(), "العربية");
         assert_eq!(Language::Greek.name(), "Ελληνικά");
+        assert_eq!(Language::Chinese.name(), "简体中文");
     }
 
     /// La liste des langues n'est écrite qu'à un seul endroit, et le menu la
-    /// lit là. Dix-huit aujourd'hui ; une de plus se verra ici sans que
+    /// lit là. Dix-neuf aujourd'hui ; une de plus se verra ici sans que
     /// personne ait à y penser.
     #[test]
     fn les_langues_du_logiciel_se_comptent_a_un_seul_endroit() {
         let all = Language::all();
-        assert_eq!(all.len(), 18);
+        assert_eq!(all.len(), 19);
         assert_eq!(all[0], Language::French);
         let codes: Vec<i64> = all.iter().map(|l| l.code()).collect();
         assert_eq!(
             codes,
-            vec![5, 3, 7, 14, 11, 1, 16, 34, 100, 12, 17, 13, 35, 8, 10, 28, 19, 27]
+            vec![5, 3, 7, 14, 11, 1, 16, 34, 100, 12, 17, 13, 35, 8, 10, 28, 19, 27, 23]
         );
         // Deux langues ne peuvent pas porter le même numéro : ce serait deux
         // bases indiscernables l'une de l'autre.

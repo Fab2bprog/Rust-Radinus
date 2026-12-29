@@ -11,6 +11,22 @@ Two version numbers live in this project and they do not move together:
   the line Radinus 1.x walked from 0 to 9 and is at 11 today. A database is
   migrated forward when it is opened, never backward.
 
+## [3.6.2] — 29/12/2026
+
+### Added
+
+- **Radinus speaks simplified Chinese** (Fabrice, 29/12/2026, P-93), its
+  nineteenth language: every window, the reports and the initial lists of a new
+  database. Its translation has not been read over by a native speaker.
+
+### Fixed
+
+- **PDFs in Hebrew and in Arabic** showed empty boxes: the font of the reports
+  holds neither script. Fonts for both, and for Chinese, now travel with
+  Radinus. A label in one of these scripts prints in every language.
+- While a Chinese character is being typed, Enter and Escape no longer save or
+  close the window: they choose or give up the character.
+
 ## [3.6.1] — 27/12/2026
 
 ### Added

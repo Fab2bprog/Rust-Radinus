@@ -3806,6 +3806,24 @@ Briton reads them as he does, an American does not. Radinus has one English.
 4. **Copying to the clipboard keeps what is on the screen.**
 5. The windows follow through the language event, as they do for the currency.
 
+## P-93 — Simplified Chinese, and the fonts it needs (29/12/2026)
+
+Asked by Fabrice: simplified, not traditional.
+
+1. **Number 23**, `nationChinois` in WinDev's table; 22 is the traditional
+   script, which Radinus does not speak. Tag `zh`.
+2. **P-28 holds**: one `.ftl` file, one line in `KNOWN`, no window touched. Two
+   things it did not foresee are common to all windows: the page tells the
+   system which characters to draw (`texts.ts`), and Enter or Escape typed while
+   composing a character stays in the field (`shortcuts.ts`).
+3. **Fonts, accepted by Fabrice** for some 4 MB: Lato has neither Chinese, nor
+   Hebrew, nor Arabic, so the PDFs of these last two had always been empty
+   boxes. Noto Sans, same licence, sits behind Lato: Typst looks there, letter
+   by letter, for what Lato lacks. Chinese is cut down to the 7,445 characters
+   of GB 2312; a rarer one, in a name for instance, still prints as a box.
+4. **A test reads every language file** and demands a glyph for each letter.
+5. Lists sort Chinese labels by character code, not by pronunciation.
+
 ---
 
 ## How to add to this file

@@ -29,6 +29,12 @@ let askedFor: string | null = null;
 export async function loadTexts(kind: string | null): Promise<void> {
   askedFor = kind;
   dictionary = await invoke<Dictionary>("ui_texts", { kind });
+  // Le chinois et le japonais partagent des caractères qui se dessinent
+  // autrement : la page dit au système lequel des deux elle parle (P-93).
+  const tag = t("ui-language-tag");
+  if (tag.startsWith("zh")) {
+    document.documentElement.lang = tag;
+  }
 }
 
 /// A word or a sentence, by its Fluent key. An unknown key comes back as the

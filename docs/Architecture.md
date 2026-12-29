@@ -613,6 +613,7 @@ six steps you forgot.
 asks for it directly. Never in a `.ts` file.
 
 **A new language.** One line in the `KNOWN` table of `i18n.rs`, one `.ftl`
-file beside the others. Nothing else in the whole application.
+file beside the others. A script the embedded fonts do not hold needs its font in
+`printing.rs` too; a test says so. Nothing else in the whole application.
 
 **A new dependency.** Ask the author. See `About_dependencies.md`.

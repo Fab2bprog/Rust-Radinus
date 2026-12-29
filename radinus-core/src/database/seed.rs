@@ -553,7 +553,7 @@ mod tests {
             .collect()
     }
 
-    /// Dix-huit bases neuves : rien ne manque, rien n'est en double, et seuls
+    /// Dix-neuf bases neuves : rien ne manque, rien n'est en double, et seuls
     /// les mots changent.
     #[test]
     fn a_new_database_speaks_its_language() {
@@ -593,7 +593,7 @@ mod tests {
         }
     }
 
-    /// Les deux listes fermées, dans les dix-huit langues, par leur clef.
+    /// Les deux listes fermées, dans toutes les langues, par leur clef.
     #[test]
     fn the_closed_lists_are_translated_on_display() {
         use crate::i18n::{account_type_label, cheque_status_label};

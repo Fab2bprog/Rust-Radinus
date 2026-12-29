@@ -17994,6 +17994,66 @@ async function openWindow(page, url, options) {
   await calendar.close();
 }
 
+// --- Le chinois (Fabrice, 29/12/2026, P-93) --------------------------------
+{
+  // Les mots simples du vrai fichier de langue, posés sur les vraies fenêtres.
+  const source = fs.readFileSync(new URL("../../radinus-core/i18n/zh.ftl", import.meta.url), "utf8");
+  const chinese = Object.fromEntries(
+    [...source.matchAll(/^([a-z][a-z0-9-]*) = ([^{\n]+)$/gm)].map(([, key, value]) => [key, value]),
+  );
+  const speak = (page) => page.addInitScript((texts) => { window.__otherTexts = texts; }, chinese);
+  const page = await browser.newPage();
+  await speak(page);
+  await openWindow(page, "http://localhost:4173/ui/windows/nomenclature-form.html?kind=category&mode=M&id=1");
+  check(
+    "chinois : la page dit au système quels caractères dessiner",
+    (await page.evaluate(() => document.documentElement.lang)) === "zh-Hans",
+  );
+  // Entrée choisit un caractère, Échap l'abandonne : ni l'une ni l'autre ne
+  // doit enregistrer ou fermer la fiche pendant qu'on écrit.
+  const press = (key, composing) =>
+    page.evaluate(
+      ([key, composing]) =>
+        document.querySelector("#label").dispatchEvent(
+          new KeyboardEvent("keydown", { key, isComposing: composing, bubbles: true, cancelable: true }),
+        ),
+      [key, composing],
+    );
+  const calls = () => page.evaluate(() => window.__calls.length);
+  await page.fill("#label", "食品");
+  const before = await calls();
+  await press("Enter", true);
+  await press("Escape", true);
+  await page.waitForTimeout(100);
+  check(
+    "chinois : Entrée et Échap pendant l'écriture d'un caractère ne touchent pas à la fiche",
+    (await calls()) === before && (await page.locator(".dialog").count()) === 0,
+  );
+  await press("Enter", false);
+  await page.waitForTimeout(150);
+  check("chinois : Entrée enregistre comme avant, une fois le mot écrit", (await calls()) > before);
+  await page.close();
+  if (process.env.SHOT) {
+    for (const [name, address] of [
+      ["operations", "operations-list.html?account=1"],
+      ["preferences", "preferences.html"],
+      ["credit", "loan-simulation.html"],
+      ["tabac", "tobacco.html"],
+      ["statistiques", "statistics.html?axis=category&accounts=1,2&year=2026"],
+      ["compte", "account-form.html?mode=M&id=1"],
+      ["voiture", "car-logbook.html"],
+      ["choix", "language-choice.html"],
+    ]) {
+      const shot = await browser.newPage({ viewport: { width: 1400, height: 860 } });
+      await speak(shot);
+      await openWindow(shot, `http://localhost:4173/ui/windows/${address}`);
+      await shot.waitForTimeout(500);
+      await shot.screenshot({ path: `${process.env.SHOT}/zh-${name}.png` });
+      await shot.close();
+    }
+  }
+}
+
 // --- « Vue en 3D » : le cube (Fabrice, 25/12/2026) -------------------------
 {
   const table = await browser.newPage({ viewport: { width: 1500, height: 900 } });

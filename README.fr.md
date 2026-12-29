@@ -11,10 +11,10 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-3.6.1-24506e" alt="Version 3.6.1">
+  <img src="https://img.shields.io/badge/version-3.6.2-24506e" alt="Version 3.6.2">
   <img src="https://img.shields.io/badge/licence-GPL%20v3-2e9a6a" alt="Licence GPL v3">
   <img src="https://img.shields.io/badge/macOS%20%7C%20Windows%20%7C%20Linux-6b7a88" alt="macOS, Windows, Linux">
-  <img src="https://img.shields.io/badge/langues-18-c39a3c" alt="18 langues">
+  <img src="https://img.shields.io/badge/langues-19-c39a3c" alt="19 langues">
 </p>
 
 <p align="center">
@@ -44,7 +44,7 @@ qui se passe vraiment. À vous ensuite de décider.
   vrai chiffrement AES-256.
 - **Jamais prisonnier.** Vous pouvez tout exporter, en neuf formats, le jour où
   vous le souhaitez.
-- **Dans votre langue.** Dix-huit langues, que l'on change en un clic.
+- **Dans votre langue.** Dix-neuf langues, que l'on change en un clic.
 - **Libre.** Le code est public, sous licence GPL v3 : chacun peut vérifier ce
   que fait le logiciel.
 
@@ -125,7 +125,7 @@ Calc, CSV, JSON, XML, SQL, SQLite, QIF et OFX.
 
 ## Radinus parle votre langue
 
-Dix-huit langues, dont l'arabe et l'hébreu. Le changement est immédiat, sans
+Dix-neuf langues, dont le chinois, l'arabe et l'hébreu. Le changement est immédiat, sans
 redémarrer.
 
 <table>
@@ -135,6 +135,7 @@ redémarrer.
   <tr><td>Suomi (finnois)</td><td>Íslenska (islandais)</td><td>Română (roumain)</td></tr>
   <tr><td>Polski (polonais)</td><td>Русский (russe)</td><td>Українська (ukrainien)</td></tr>
   <tr><td>Ελληνικά (grec)</td><td>עברית (hébreu)</td><td>العربية (arabe)</td></tr>
+  <tr><td>简体中文 (chinois simplifié)</td><td></td><td></td></tr>
 </table>
 
 ## Installer Radinus

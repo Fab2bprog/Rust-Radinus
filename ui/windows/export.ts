@@ -72,7 +72,7 @@ export const empty = (fill?: string | null): SheetCell => ({ kind: "empty", fill
 /// `name` est le nom du format tout seul, pour un menu qui a déjà dit
 /// « Exporter vers » : « Excel (.xlsx) » sous cette entrée, et non « Exporter
 /// vers Excel (.xlsx) » une seconde fois. **Ce sont des noms propres, et ils
-/// ne se traduisent pas** — Excel s'appelle Excel dans les dix-huit langues —
+/// ne se traduisent pas** — Excel s'appelle Excel dans toutes les langues —
 /// c'est pourquoi ils sont écrits ici, et non dans les fichiers de langue.
 export const FORMATS = [
   { key: "export-to-excel", extension: "xlsx", name: "Excel (.xlsx)" },

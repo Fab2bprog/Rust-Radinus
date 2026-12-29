@@ -11,10 +11,10 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-3.6.1-24506e" alt="Version 3.6.1">
+  <img src="https://img.shields.io/badge/version-3.6.2-24506e" alt="Version 3.6.2">
   <img src="https://img.shields.io/badge/license-GPL%20v3-2e9a6a" alt="GPL v3 license">
   <img src="https://img.shields.io/badge/macOS%20%7C%20Windows%20%7C%20Linux-6b7a88" alt="macOS, Windows, Linux">
-  <img src="https://img.shields.io/badge/languages-18-c39a3c" alt="18 languages">
+  <img src="https://img.shields.io/badge/languages-19-c39a3c" alt="19 languages">
 </p>
 
 <p align="center">
@@ -44,7 +44,7 @@ going on. The decisions are then yours.
   encryption.
 - **Never locked in.** You can export everything, in nine formats, whenever you
   like.
-- **In your language.** Eighteen of them, switched in one click.
+- **In your language.** Nineteen of them, switched in one click.
 - **Open.** The code is public, under the GPL v3: anyone can check what the
   software does.
 
@@ -123,7 +123,7 @@ Excel, Calc, CSV, JSON, XML, SQL, SQLite, QIF and OFX.
 
 ## Radinus speaks your language
 
-Eighteen languages, Arabic and Hebrew included. The change is immediate, with no
+Nineteen languages, Chinese, Arabic and Hebrew included. The change is immediate, with no
 restart. The screenshots on this page are in French.
 
 <table>
@@ -133,6 +133,7 @@ restart. The screenshots on this page are in French.
   <tr><td>Suomi (Finnish)</td><td>Íslenska (Icelandic)</td><td>Română (Romanian)</td></tr>
   <tr><td>Polski (Polish)</td><td>Русский (Russian)</td><td>Українська (Ukrainian)</td></tr>
   <tr><td>Ελληνικά (Greek)</td><td>עברית (Hebrew)</td><td>العربية (Arabic)</td></tr>
+  <tr><td>简体中文 (Simplified Chinese)</td><td></td><td></td></tr>
 </table>
 
 ## Install Radinus

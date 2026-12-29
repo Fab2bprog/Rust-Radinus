@@ -300,6 +300,7 @@ fn code_of(stored: &str) -> i64 {
         "he" | "iw" => 28,
         "ar" => 19,
         "el" => 27,
+        "zh" => 23,
         _ => 5,
     }
 }
@@ -1248,6 +1249,7 @@ mod migration_langue_tests {
             ("iw", 28),
             ("ar", 19),
             ("el", 27),
+            ("zh", 23),
         ] {
             let conn = base_avec_la_colonne_texte(etiquette);
             migrate(&conn).unwrap();

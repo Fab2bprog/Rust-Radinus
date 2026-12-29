@@ -77,3 +77,19 @@ window.addEventListener(
   },
   true,
 );
+
+// **Une touche qui compose un caractère n'est pas une commande** (P-93). Pour
+// écrire le chinois, on tape des lettres, puis Entrée ou Échap choisit ou
+// abandonne le caractère proposé. Sans ce garde, cette même Entrée enregistrait
+// la fiche, et cet Échap la fermait. En capture, donc avant toute fenêtre ; la
+// touche garde son effet dans le champ. 229 est ce que Safari rend à la place
+// de `isComposing` pour la dernière frappe.
+window.addEventListener(
+  "keydown",
+  (event) => {
+    if ((event.isComposing || event.keyCode === 229) && (event.key === "Enter" || event.key === "Escape")) {
+      event.stopImmediatePropagation();
+    }
+  },
+  true,
+);

@@ -45,7 +45,7 @@ use typst_pdf::PdfOptions;
 // Les fontes
 // ---------------------------------------------------------------------------
 
-/// Les deux fontes de tous les états de Radinus, embarquées dans le binaire.
+/// Les deux fontes ordinaires des états de Radinus, embarquées dans le binaire.
 ///
 /// **Embarquées, et non prises sur la machine** : c'est la condition de
 /// l'identité entre les trois systèmes. Une fonte cherchée sur le poste de
@@ -57,6 +57,39 @@ use typst_pdf::PdfOptions;
 /// parent libre. La licence accompagne les fichiers dans `fonts/OFL.txt`.
 const REGULAR: &[u8] = include_bytes!("../fonts/Lato-Regular.ttf");
 const BOLD: &[u8] = include_bytes!("../fonts/Lato-Bold.ttf");
+
+/// **Les écritures que Lato ne connaît pas** (P-93, 29/12/2026) : le chinois
+/// simplifié, l'hébreu et l'arabe. Typst va y chercher, lettre par lettre, ce
+/// que Lato n'a pas ; un document latin n'en porte rien. Un libellé chinois
+/// s'imprime donc aussi dans un Radinus réglé en français.
+///
+/// Noto Sans, sous la même licence que Lato (`fonts/OFL-Noto.txt`). Le chinois est réduit aux
+/// caractères du jeu GB 2312 : complet, il pèserait vingt mégaoctets.
+const OTHER_SCRIPTS: [&[u8]; 6] = [
+    include_bytes!("../fonts/NotoSansSC-Regular.otf"),
+    include_bytes!("../fonts/NotoSansSC-Bold.otf"),
+    include_bytes!("../fonts/NotoSansHebrew-Regular.ttf"),
+    include_bytes!("../fonts/NotoSansHebrew-Bold.ttf"),
+    include_bytes!("../fonts/NotoSansArabic-Regular.ttf"),
+    include_bytes!("../fonts/NotoSansArabic-Bold.ttf"),
+];
+
+/// Les polices, ouvertes une fois pour tous les états.
+fn fonts() -> &'static [Font] {
+    static OPENED: std::sync::OnceLock<Vec<Font>> = std::sync::OnceLock::new();
+    OPENED.get_or_init(|| {
+        [REGULAR, BOLD]
+            .into_iter()
+            .chain(OTHER_SCRIPTS)
+            .flat_map(|raw| {
+                let bytes = Bytes::new(raw);
+                (0..FontInfo::iter(&bytes).count())
+                    .filter_map(|index| Font::new(bytes.clone(), index as u32))
+                    .collect::<Vec<_>>()
+            })
+            .collect()
+    })
+}
 
 /// Le nom de la famille tel que Typst la désignera dans le document.
 pub(crate) const FAMILY: &str = "Lato";
@@ -189,7 +222,7 @@ impl From<rusqlite::Error> for Failure {
 struct Workshop {
     library: LazyHash<Library>,
     book: LazyHash<FontBook>,
-    fonts: Vec<Font>,
+    fonts: &'static [Font],
     source: Source,
     logo: Bytes,
     logo_id: FileId,
@@ -197,16 +230,8 @@ struct Workshop {
 
 impl Workshop {
     fn new(text: String) -> Self {
-        let mut fonts = Vec::new();
-        for raw in [REGULAR, BOLD] {
-            let bytes = Bytes::new(raw.to_vec());
-            for index in 0..FontInfo::iter(&bytes).count() {
-                if let Some(font) = Font::new(bytes.clone(), index as u32) {
-                    fonts.push(font);
-                }
-            }
-        }
-        let book = FontBook::from_fonts(&fonts);
+        let fonts = fonts();
+        let book = FontBook::from_fonts(fonts);
         let path = VirtualPath::new("/etat.typ").expect("chemin virtuel constant");
         let id = RootedPath::new(VirtualRoot::Project, path).intern();
         let logo_path = VirtualPath::new(LOGO_PATH).expect("chemin virtuel constant");
@@ -1096,6 +1121,24 @@ fn multiline(text: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// **Ce que Radinus dit, Radinus sait l'imprimer** (P-93). Jusqu'à la 3.6.1,
+    /// les PDF en hébreu et en arabe étaient faits de carrés vides : Lato ne
+    /// connaît pas ces écritures, et rien ne le disait.
+    #[test]
+    fn toute_langue_a_ses_lettres_dans_les_polices() {
+        for language in Language::all() {
+            let file = format!("{}/i18n/{}.ftl", env!("CARGO_MANIFEST_DIR"), language.tag());
+            let missing: std::collections::BTreeSet<char> = std::fs::read_to_string(file)
+                .unwrap()
+                .lines()
+                .filter(|line| !line.starts_with('#'))
+                .flat_map(str::chars)
+                .filter(|c| c.is_alphanumeric() && !fonts().iter().any(|font| font.info().coverage.contains(*c as u32)))
+                .collect();
+            assert!(missing.is_empty(), "{} : {missing:?}", language.tag());
+        }
+    }
 
     fn grid() -> Grid {
         Grid {
