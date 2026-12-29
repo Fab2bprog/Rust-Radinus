@@ -2036,6 +2036,15 @@ database-delete-question =
 database-in-use = Deze database is geopend: Radinus kan haar niet verwijderen. Open eerst een andere.
 database-deleted = De database “{ $label }” staat in de prullenbak.
 
+# **Only in the snap** (29/12/2026, P-95): a database is erased for good there,
+# and the question says so.
+database-delete-question-forever =
+    Weet u zeker dat u de database “{ $label }” wilt verwijderen?
+    { "" }
+    Haar hele map wordt definitief verwijderd, zonder via de prullenbak te gaan: de boekingen, de rekeningen en de bijlagen. Niets kan worden hersteld.
+    Schrijf ter bevestiging { $word } in het veld hieronder en bevestig.
+database-deleted-forever = De database “{ $label }” is definitief verwijderd.
+
 # De keuzelijst heeft twee standen (Fabrice, 02/08/2026). Tijdens het werken
 # geopend, kan zij niet meer openen: een venster van Radinus wordt één keer
 # gebouwd en nooit afgebroken, en niets kan het de database doen vergeten die

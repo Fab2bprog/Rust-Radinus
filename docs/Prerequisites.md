@@ -176,6 +176,9 @@ The result lands in `src-tauri/target/release/bundle/`: a `.app` and a `.dmg`
 on macOS, an `.msi` and an `.exe` on Windows, a `.deb` and an `.AppImage` on
 Linux.
 
+The package of the Snap Store has its own command, `npm run snap`, on Linux
+only: see [Snap.md](Snap.md).
+
 **Cross-compilation is not part of the workflow.** Each platform is built on
 itself: a macOS build needs a Mac. Building the three from one machine would
 mean signing and notarising elsewhere, and none of that is set up.

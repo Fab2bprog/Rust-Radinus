@@ -70,6 +70,8 @@ Radinus-2/
 │   ├── icons/
 │   └── src/                 10 modules
 │
+├── snap/                    the Snap Store package, see docs/Snap.md
+│
 ├── ui/                      ── THE VIEW ──
 │   ├── main.ts              the home window's script
 │   ├── styles.css           the home window's style

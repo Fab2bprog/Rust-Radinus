@@ -18,6 +18,10 @@ Two version numbers live in this project and they do not move together:
 - **Radinus speaks simplified Chinese** (Fabrice, 29/12/2026, P-93), its
   nineteenth language: every window, the reports and the initial lists of a new
   database. Its translation has not been read over by a native speaker.
+- **The recipe of the snap** (Fabrice, 29/12/2026, P-95): `npm run snap` builds
+  the package of the Snap Store from this same folder. What it changes exists
+  only in that package. The other versions, and `npm run tauri build`, are
+  unchanged. See `docs/Snap.md`.
 
 ### Fixed
 

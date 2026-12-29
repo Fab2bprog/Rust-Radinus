@@ -13,6 +13,12 @@ description = "Radinus 3.6.2 — personal finance manager. Tauri controller (thi
 name = "radinus_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
+[features]
+# **La version snap de Radinus** (Fabrice, 29/12/2026, P-95), pour le Snap Store.
+# Éteinte par défaut : `npm run tauri build` n'en contient rien. Seule la recette
+# du paquet, `snap/snapcraft.yaml`, l'allume.
+snap = []
+
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
 

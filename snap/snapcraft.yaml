@@ -1,0 +1,128 @@
+# La version snap de Radinus, pour le Snap Store (Fabrice, 29/12/2026, P-95).
+#
+#   npm run snap        sous Linux ; voir docs/Snap.md
+#
+# Rien d'ici ne sert à `npm run tauri build` : les versions du site n'en ont
+# aucune trace.
+
+name: radinus
+title: Radinus
+summary: Free personal finance manager, without any cloud
+description: |
+  Understand at last where your money goes. Radinus gathers your bank
+  accounts, sorts your spending and shows you clearly what is going on.
+
+  - Several accounts and banks, categories, budgets, transfers, recurring
+    operations, bank reconciliation
+  - Statistics and charts, in 2D and 3D
+  - Ten tools: loan simulation, savings goal, safety cushion, holidays, car...
+  - Imports OFX, QIF, CSV, Excel, JSON, XML and Microsoft Money (.mny) files
+  - Optional AES-256 encryption of each database
+  - 19 languages, light, sepia and dark themes
+
+  No account to create, no advertising, no paid version: your data stays on
+  your computer.
+
+  IMPORTANT: your data is stored in ~/snap/radinus/common/radinus. Removing
+  the snap removes this folder too. Save a backup elsewhere first, for
+  instance in your Documents folder.
+
+  To print directly from Radinus: sudo snap connect radinus:cups-control
+  To use files on a USB drive: sudo snap connect radinus:removable-media
+
+  ---
+
+  Comprenez enfin où part votre argent. Radinus rassemble vos comptes, range
+  vos dépenses et vous montre, en clair, ce qui se passe vraiment. Gratuit,
+  libre, sans publicité et sans cloud : vos données restent sur votre
+  ordinateur.
+
+  IMPORTANT : vos données sont dans ~/snap/radinus/common/radinus. Désinstaller
+  le snap supprime aussi ce dossier. Enregistrez d'abord une sauvegarde
+  ailleurs, par exemple dans vos Documents.
+website: https://www.radinus.fr
+contact: https://www.radinus.fr/contact/
+license: GPL-3.0-or-later
+icon: snap/gui/radinus.png
+
+# Le numéro de version est lu dans Radinus pendant la construction.
+adopt-info: radinus
+
+base: core24
+grade: stable
+confinement: strict
+# Un paquet plus gros, mais lu plus vite qu'avec la compression ordinaire.
+compression: lzo
+platforms:
+  amd64:
+
+apps:
+  radinus:
+    command: usr/bin/radinus
+    command-chain: [bin/radinus-env]
+    extensions: [gnome]
+    plugs:
+      - home
+      - network
+      # Ces deux-là, l'utilisateur les autorise lui-même.
+      - cups-control
+      - removable-media
+
+parts:
+  radinus:
+    plugin: nil
+    # Sans `source: .` : il copierait aussi `target` et `node_modules`, soit
+    # des dizaines de gigaoctets.
+    override-pull: |
+      rsync -a --delete \
+        --exclude /.git --exclude /target --exclude /node_modules --exclude /dist \
+        --exclude /screenshots --exclude /parts --exclude /stage --exclude /prime \
+        --exclude '*.snap' \
+        "$CRAFT_PROJECT_DIR/" "$CRAFT_PART_SRC/"
+      craftctl set version="$(sed -n 's/^  "version": "\(.*\)",$/\1/p' src-tauri/tauri.conf.json)"
+    build-snaps:
+      - node/22/stable
+    build-packages:
+      - build-essential
+      - ca-certificates
+      - curl
+      - libssl-dev
+      - pkg-config
+      - rsync
+    stage-packages:
+      # `lp` et `lpstat`, pour imprimer.
+      - cups-client
+    build-environment:
+      - PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+    override-build: |
+      # Le même Rust que sur la machine de l'auteur : celui d'Ubuntu est trop
+      # ancien. Dans la machine de construction, jamais dans le paquet.
+      export PATH="$HOME/.cargo/bin:$PATH"
+      if ! command -v rustup >/dev/null; then
+        curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs |
+          sh -s -- -y --no-modify-path --profile minimal --default-toolchain stable
+      fi
+
+      npm ci
+      npm run tauri build -- --no-bundle --features snap
+
+      # Un Radinus ordinaire dans ce paquet mettrait les pièces jointes dans une
+      # corbeille invisible : on vérifie que c'est bien la version snap.
+      grep -q GIO_USE_PORTALS target/release/radinus || {
+        echo "Ce Radinus n'est pas la version snap." >&2
+        exit 1
+      }
+
+      install -Dm755 target/release/radinus "$CRAFT_PART_INSTALL/usr/bin/radinus"
+      install -Dm755 snap/local/bin/radinus-env "$CRAFT_PART_INSTALL/bin/radinus-env"
+      install -Dm644 snap/local/etc/radinus-fonts.conf "$CRAFT_PART_INSTALL/etc/radinus-fonts.conf"
+      # Les polices des PDF, pour que les fenêtres les aient aussi.
+      install -Dm644 -t "$CRAFT_PART_INSTALL/usr/share/radinus/fonts" \
+        radinus-core/fonts/Noto* radinus-core/fonts/OFL-Noto.txt
+    prime:
+      - usr/bin/radinus
+      - bin/radinus-env
+      - etc/radinus-fonts.conf
+      - usr/share/radinus/fonts
+      - usr/bin/lp
+      - usr/bin/lpstat

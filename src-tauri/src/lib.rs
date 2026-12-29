@@ -5,6 +5,12 @@
 //! an IPC call into a `radinus_core` call and forwards the result — no
 //! business logic lives here.
 
+// La version snap efface une base au lieu de la mettre à la corbeille : elle ne
+// doit pas pouvoir naître ailleurs que dans son paquet, qui n'existe que sous
+// Linux.
+#[cfg(all(feature = "snap", not(target_os = "linux")))]
+compile_error!("the `snap` feature is only for the Linux snap package");
+
 mod commands;
 #[cfg(test)]
 mod crossings;

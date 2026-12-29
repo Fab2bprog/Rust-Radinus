@@ -2087,6 +2087,15 @@ database-delete-question =
 database-in-use = Ta baza jest otwarta: Radinus nie może jej usunąć. Otwórz najpierw inną.
 database-deleted = Baza „{ $label }” jest w koszu.
 
+# **Only in the snap** (29/12/2026, P-95): a database is erased for good there,
+# and the question says so.
+database-delete-question-forever =
+    Czy na pewno chcesz usunąć bazę „{ $label }”?
+    { "" }
+    Cały jej folder zostanie trwale usunięty, z pominięciem kosza: operacje, konta i załączniki. Niczego nie będzie można odzyskać.
+    Aby to potwierdzić, wpisz { $word } w polu poniżej i zatwierdź.
+database-deleted-forever = Baza „{ $label }” została trwale usunięta.
+
 # Selektor ma dwa tryby (Fabrice, 02/08/2026). Otwarty w trakcie pracy, nie
 # umie już otwierać: okno programu Radinus jest budowane raz i nigdy nie
 # niszczone, i nic nie zdoła sprawić, by zapomniało bazę, którą pokazuje.

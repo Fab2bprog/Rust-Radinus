@@ -12861,7 +12861,11 @@ pub fn database_delete_question(
     Ok(DeleteOperationsPromptDto {
         question: radinus_core::i18n::text_with_all(
             language,
-            "database-delete-question",
+            if cfg!(feature = "snap") {
+                "database-delete-question-forever"
+            } else {
+                "database-delete-question"
+            },
             &[("label", &label), ("word", &word)],
         ),
         word,
@@ -12896,6 +12900,8 @@ fn database_label(state: &AppState, relative: &str) -> String {
 /// revanche, se supprime — la configuration oublie son chemin, et le
 /// sélecteur reparaîtra au lancement suivant, ce qui est exactement ce qu'il
 /// faut qu'il fasse.
+///
+/// **Dans le snap, elle est effacée pour de bon** (P-95), et la question le dit.
 #[tauri::command]
 pub fn delete_database(state: State<'_, AppState>, path: String) -> Result<String, String> {
     let language = window_language(&state);
@@ -12919,7 +12925,8 @@ pub fn delete_database(state: State<'_, AppState>, path: String) -> Result<Strin
     }
 
     let label = database_label(&state, &path);
-    crate::system::move_to_trash(&slot).map_err(|error| error.to_string())?;
+    crate::system::discard_database(&slot, &root.join(radinus_core::location::DATABASES_DIR))
+        .map_err(|error| error.to_string())?;
 
     // La configuration ne doit plus la désigner : un chemin mort rouvrirait
     // le sélecteur au démarrage suivant — ce qui n'est pas grave, mais une
@@ -12934,7 +12941,11 @@ pub fn delete_database(state: State<'_, AppState>, path: String) -> Result<Strin
 
     Ok(radinus_core::i18n::text_with(
         language,
-        "database-deleted",
+        if cfg!(feature = "snap") {
+            "database-deleted-forever"
+        } else {
+            "database-deleted"
+        },
         "label",
         &label,
     ))

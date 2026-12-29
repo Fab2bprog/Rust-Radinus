@@ -2063,6 +2063,15 @@ database-delete-question =
 database-in-use = Această bază este deschisă: Radinus nu o poate șterge. Deschideți mai întâi alta.
 database-deleted = Baza „{ $label }” este la coșul de gunoi.
 
+# **Only in the snap** (29/12/2026, P-95): a database is erased for good there,
+# and the question says so.
+database-delete-question-forever =
+    Sunteți sigur că doriți să ștergeți baza „{ $label }”?
+    { "" }
+    Tot folderul ei va fi șters definitiv, fără a trece prin coșul de gunoi: operațiunile, conturile și atașamentele. Nimic nu va putea fi recuperat.
+    Pentru a confirma, scrieți { $word } în câmpul de mai jos și confirmați.
+database-deleted-forever = Baza „{ $label }” a fost ștearsă definitiv.
+
 # Selectorul are două moduri (Fabrice, 02/08/2026). Deschis în timpul
 # utilizării, el nu mai știe să deschidă: o fereastră a lui Radinus este
 # construită o dată și niciodată distrusă, și nimic nu ar putea s-o facă să

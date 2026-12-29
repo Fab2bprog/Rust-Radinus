@@ -1,0 +1,33 @@
+#!/bin/sh
+# Ce que Radinus doit trouver en place avant de démarrer dans son snap.
+# Lancé par `snap/snapcraft.yaml`, après le lanceur de GNOME et avant Radinus.
+
+# ⚠ LE DOSSIER DES DONNÉES : NE JAMAIS LE CHANGER.
+# Radinus y ajoute « radinus » : les bases sont dans
+# ~/snap/radinus/common/radinus, le même dossier pour toutes les versions. Un
+# autre chemin, et les utilisateurs du Snap Store ne retrouvent plus leurs
+# comptes à la mise à jour suivante.
+export XDG_DATA_HOME="$SNAP_USER_COMMON"
+
+# Les PDF que Radinus ouvre : la visionneuse est hors du snap et ne voit pas
+# son /tmp. Ils contiennent des données bancaires : le dossier est fermé aux
+# autres, et ceux de plus d'un jour s'effacent.
+if mkdir -p "$SNAP_USER_COMMON/tmp" && chmod 700 "$SNAP_USER_COMMON/tmp"; then
+  export TMPDIR="$SNAP_USER_COMMON/tmp"
+  find "$TMPDIR" -mindepth 1 -maxdepth 1 -type f -mtime +0 -delete 2>/dev/null || true
+fi
+
+# Les règles de polices allégées. SANS CETTE LIGNE, CHAQUE FENÊTRE S'OUVRE EN
+# PLUSIEURS SECONDES : voir l'explication dans le fichier.
+export FONTCONFIG_FILE="$SNAP/etc/radinus-fonts.conf"
+
+# « Devise système ». Le socle des snaps répond à « fr_FR.UTF-8 » par une langue
+# neutre, sans monnaie : un Américain verrait des euros. GNOME a les vraies, sous
+# le nom « fr_FR.utf8 ». Seule la monnaie est concernée.
+money="${LC_ALL:-${LC_MONETARY:-${LANG:-}}}"
+money="${money%.UTF-8}.utf8"
+if [ -d "$SNAP/gnome-platform/usr/lib/locale/$money" ]; then
+  export LC_MONETARY="$money"
+fi
+
+exec "$@"

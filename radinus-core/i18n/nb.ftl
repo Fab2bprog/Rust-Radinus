@@ -2021,6 +2021,15 @@ database-delete-question =
 database-in-use = Denne databasen er åpen: Radinus kan ikke slette den. Åpne en annen først.
 database-deleted = Databasen «{ $label }» ligger i papirkurven.
 
+# **Only in the snap** (29/12/2026, P-95): a database is erased for good there,
+# and the question says so.
+database-delete-question-forever =
+    Er du sikker på at du vil slette databasen «{ $label }»?
+    { "" }
+    Hele mappen slettes for godt, uten å gå via papirkurven: transaksjonene, kontoene og vedleggene. Ingenting kan gjenopprettes.
+    Skriv { $word } i feltet nedenfor for å bekrefte, og bekreft.
+database-deleted-forever = Databasen «{ $label }» er slettet for godt.
+
 # Velgeren har to modi (Fabrice, 02/08/2026). Åpnet midt under bruken kan den
 # ikke lenger åpne: et Radinus-vindu bygges én gang og rives aldri, og
 # ingenting kan få det til å glemme databasen det viser. Man ser, man

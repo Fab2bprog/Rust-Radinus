@@ -2037,6 +2037,15 @@ database-delete-question =
 database-in-use = Cette base est ouverte : Radinus ne peut pas la supprimer. Ouvrez-en une autre d'abord.
 database-deleted = La base « { $label } » est à la corbeille.
 
+# **Seulement dans le snap** (Fabrice, 29/12/2026, P-95) : une base y est effacée
+# pour de bon, et la question l'annonce.
+database-delete-question-forever =
+    Êtes-vous certain de supprimer la base « { $label } » ?
+    { "" }
+    Tout son dossier sera effacé définitivement, sans passer par la corbeille : les opérations, les comptes et les pièces jointes. Rien ne pourra être récupéré.
+    Pour le confirmer, écrivez { $word } dans le champ ci-dessous et validez.
+database-deleted-forever = La base « { $label } » est définitivement effacée.
+
 # Le sélecteur a deux modes (Fabrice, 02/08/2026). Ouvert en cours
 # d'utilisation, il ne sait plus ouvrir : une fenêtre de Radinus est bâtie une
 # fois et jamais détruite, et rien ne saurait lui faire oublier la base qu'elle

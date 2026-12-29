@@ -2026,6 +2026,15 @@ database-delete-question =
 database-in-use = Tämä tietokanta on auki: Radinus ei voi poistaa sitä. Avaa ensin jokin toinen.
 database-deleted = Tietokanta ”{ $label }” on roskakorissa.
 
+# **Only in the snap** (29/12/2026, P-95): a database is erased for good there,
+# and the question says so.
+database-delete-question-forever =
+    Haluatko varmasti poistaa tietokannan ”{ $label }”?
+    { "" }
+    Koko sen kansio poistetaan pysyvästi, ilman roskakoria: tapahtumat, tilit ja liitteet. Mitään ei voi palauttaa.
+    Kirjoita vahvistukseksi { $word } alla olevaan kenttään ja vahvista.
+database-deleted-forever = Tietokanta ”{ $label }” on poistettu pysyvästi.
+
 # Valitsimella on kaksi tilaa (Fabrice, 02/08/2026). Kesken käytön avattuna se
 # ei enää osaa avata: Radinuksen ikkuna rakennetaan kerran eikä sitä koskaan
 # pureta, eikä mikään saa sitä unohtamaan tietokantaa, jota se näyttää. Voit

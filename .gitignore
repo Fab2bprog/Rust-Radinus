@@ -12,6 +12,12 @@ dist/
 /src-tauri/gen/
 /src-tauri/target/
 
+# Snap build artifacts (snap/snapcraft.yaml, docs/Snap.md)
+*.snap
+/parts/
+/stage/
+/prime/
+
 # OS
 .DS_Store
 Thumbs.db

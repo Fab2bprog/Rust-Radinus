@@ -2022,6 +2022,15 @@ database-delete-question =
 database-in-use = Þessi gagnagrunnur er opinn: Radinus getur ekki eytt honum. Opnaðu annan fyrst.
 database-deleted = Gagnagrunnurinn „{ $label }“ er kominn í ruslakörfuna.
 
+# **Only in the snap** (29/12/2026, P-95): a database is erased for good there,
+# and the question says so.
+database-delete-question-forever =
+    Ertu viss um að þú viljir eyða gagnagrunninum „{ $label }“?
+    { "" }
+    Allri möppunni hans verður eytt endanlega, án viðkomu í ruslakörfunni: færslunum, reikningunum og viðhengjunum. Ekkert verður hægt að endurheimta.
+    Til að staðfesta það skaltu skrifa { $word } í reitinn hér að neðan og staðfesta.
+database-deleted-forever = Gagnagrunninum „{ $label }“ hefur verið eytt endanlega.
+
 # Veljarinn hefur tvo hætti (Fabrice, 02/08/2026). Sé hann opnaður meðan á
 # notkun stendur kann hann ekki lengur að opna: Radinus-gluggi er byggður einu
 # sinni og aldrei rifinn, og ekkert fær hann til að gleyma gagnagrunninum sem

@@ -23,6 +23,10 @@ use std::path::Path;
 use std::process::Command;
 #[cfg(target_os = "windows")]
 use std::os::windows::process::CommandExt;
+// Le snap passe par la corbeille du bureau, voir `hand_to_the_desktop_trash` :
+// cargo signalerait sinon une bibliothèque sans emploi.
+#[cfg(feature = "snap")]
+use trash as _;
 
 /// **Une commande qui ne fait pas surgir de console noire.**
 ///
@@ -553,11 +557,92 @@ fn ask_the_system_for_its_currency_sign() -> String {
 /// Un fichier déjà absent n'est pas une faute : la ligne a peut-être été
 /// effacée deux fois, ou le fichier perdu par ailleurs. Ce qui compte est
 /// qu'il ne soit plus là.
+///
+/// **Le snap a son propre chemin** (P-95), voir `hand_to_the_desktop_trash`.
 pub fn move_to_trash(path: &Path) -> std::io::Result<()> {
     if !path.exists() {
         return Ok(());
     }
-    trash::delete(path).map_err(std::io::Error::other)
+    #[cfg(feature = "snap")]
+    {
+        hand_to_the_desktop_trash(path)
+    }
+    #[cfg(not(feature = "snap"))]
+    {
+        trash::delete(path).map_err(std::io::Error::other)
+    }
+}
+
+/// Confie un fichier à la corbeille **du bureau**, depuis l'intérieur du snap.
+///
+/// Un snap a son propre dossier personnel : la bibliothèque `trash` y rangerait
+/// le fichier dans une corbeille cachée, que l'utilisateur ne verrait jamais.
+/// Le bureau tend une porte pour cela, le portail `org.freedesktop.portal.Trash`,
+/// et `gio`, livré avec le socle GNOME, sait y frapper.
+///
+/// **Il faut l'y pousser** : `GIO_USE_PORTALS` n'est écouté que si `gio` ne se
+/// croit pas dans un snap, d'où `SNAP` retiré. Avec lui, `gio` réussit — et
+/// range dans la corbeille cachée. `GTK_USE_PORTAL` est l'ancien nom.
+///
+/// Si le portail refuse, le fichier reste en place et la fenêtre le dit.
+#[cfg(feature = "snap")]
+fn hand_to_the_desktop_trash(path: &Path) -> std::io::Result<()> {
+    let output = silent_command("gio")
+        .arg("trash")
+        .arg("--")
+        .arg(path)
+        .env_remove("SNAP")
+        .env("GIO_USE_PORTALS", "1")
+        .env("GTK_USE_PORTAL", "1")
+        .output()?;
+    if output.status.success() && !path.exists() {
+        return Ok(());
+    }
+    let reason = String::from_utf8_lossy(&output.stderr).trim().to_string();
+    eprintln!("[radinus] The desktop trash refused a file: {reason}");
+    Err(std::io::Error::other(reason))
+}
+
+/// Se défait du dossier d'une base : `slot`, dans le dossier `databases`.
+///
+/// À la corbeille partout, **effacé pour de bon dans le snap** (P-95), comme
+/// dans les versions déjà publiées sur le Snap Store. La question le dit avant.
+pub fn discard_database(slot: &Path, databases: &Path) -> std::io::Result<()> {
+    #[cfg(feature = "snap")]
+    {
+        erase_database_folder(slot, databases)
+    }
+    #[cfg(not(feature = "snap"))]
+    {
+        let _ = databases;
+        move_to_trash(slot)
+    }
+}
+
+/// **Efface sans retour, et seulement un dossier posé directement dans
+/// `databases`.** Tout le reste est refusé avant que rien ne soit touché : ce
+/// dossier lui-même, ce qui est plus haut, plus bas ou ailleurs, un chemin qui
+/// remonte par `..`, et un lien qui mènerait dehors.
+///
+/// Compilée aussi pour les tests, afin que la version ordinaire la vérifie à
+/// chaque fois : c'est la seule fonction de Radinus qui efface une base.
+#[cfg(any(feature = "snap", test))]
+fn erase_database_folder(slot: &Path, databases: &Path) -> std::io::Result<()> {
+    let refused = || {
+        std::io::Error::new(
+            std::io::ErrorKind::PermissionDenied,
+            "this folder is not a Radinus database",
+        )
+    };
+    // Sans suivre le lien : `is_dir` de `symlink_metadata` est faux pour lui.
+    if !std::fs::symlink_metadata(slot)?.is_dir() {
+        return Err(refused());
+    }
+    let slot = slot.canonicalize()?;
+    if slot.parent() != Some(databases.canonicalize()?.as_path()) {
+        return Err(refused());
+    }
+    std::fs::remove_dir_all(&slot)
 }
 
 /// Un nom de fichier acceptable sur les trois systèmes.
@@ -589,6 +674,53 @@ mod tests {
     #[test]
     fn les_caracteres_interdits_de_windows_disparaissent() {
         assert_eq!(safe_file_name("a/b:c*d?e"), "a-b-c-d-e");
+    }
+
+    /// **Ce que le snap efface pour de bon, et ce qu'il refuse** (P-95).
+    #[test]
+    fn seul_le_dossier_d_une_base_peut_etre_efface() {
+        let root = std::env::temp_dir().join(format!("radinus-erase-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let databases = root.join("databases");
+        let slot = databases.join("Radinus_00001");
+        let other = databases.join("Radinus_00002");
+        let outside = root.join("backups");
+        for folder in [&slot.join("attachments"), &other, &outside] {
+            std::fs::create_dir_all(folder).unwrap();
+            std::fs::write(folder.join("precieux.txt"), "x").unwrap();
+        }
+        std::fs::write(databases.join("seul.txt"), "x").unwrap();
+
+        for refused in [
+            root.clone(),
+            databases.clone(),
+            outside.clone(),
+            slot.join("attachments"),
+            slot.join("..").join("..").join("backups"),
+            slot.join(".."),
+            databases.join("seul.txt"),
+            databases.join("Radinus_00009"),
+        ] {
+            assert!(
+                erase_database_folder(&refused, &databases).is_err(),
+                "{} aurait dû être refusé",
+                refused.display()
+            );
+        }
+        #[cfg(unix)]
+        {
+            let link = databases.join("Radinus_00003");
+            std::os::unix::fs::symlink(&outside, &link).unwrap();
+            assert!(erase_database_folder(&link, &databases).is_err(), "un lien doit être refusé");
+        }
+        assert!(slot.join("attachments/precieux.txt").is_file());
+        assert!(outside.join("precieux.txt").is_file());
+
+        erase_database_folder(&slot, &databases).unwrap();
+        assert!(!slot.exists(), "la base doit être partie, pièces jointes comprises");
+        assert!(other.join("precieux.txt").is_file(), "la base voisine ne bouge pas");
+        assert!(outside.join("precieux.txt").is_file());
+        std::fs::remove_dir_all(&root).unwrap();
     }
 
     #[test]

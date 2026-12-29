@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Radinus
+GenericName=Personal finance manager
+GenericName[fr]=Gestion de finances personnelles
+Comment=Manage your bank accounts and your budget
+Comment[fr]=Gérez vos comptes bancaires et votre budget
+Exec=radinus
+Icon=${SNAP}/meta/gui/radinus.png
+Terminal=false
+Categories=Office;Finance;
+StartupWMClass=radinus

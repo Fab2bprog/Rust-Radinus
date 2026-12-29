@@ -2031,6 +2031,15 @@ database-delete-question =
 database-in-use = Diese Datenbank ist geöffnet: Radinus kann sie nicht löschen. Öffnen Sie zuerst eine andere.
 database-deleted = Die Datenbank „{ $label }“ ist im Papierkorb.
 
+# **Only in the snap** (29/12/2026, P-95): a database is erased for good there,
+# and the question says so.
+database-delete-question-forever =
+    Möchten Sie die Datenbank „{ $label }“ wirklich löschen?
+    { "" }
+    Ihr ganzer Ordner wird endgültig gelöscht, ohne Umweg über den Papierkorb: die Buchungen, die Konten und die Anhänge. Nichts davon lässt sich wiederherstellen.
+    Schreiben Sie zur Bestätigung { $word } in das Feld unten und bestätigen Sie.
+database-deleted-forever = Die Datenbank „{ $label }“ wurde endgültig gelöscht.
+
 # Die Auswahl hat zwei Modi (Fabrice, 02/08/2026). Während der Arbeit
 # geöffnet, kann sie nicht mehr öffnen: ein Fenster von Radinus wird einmal
 # gebaut und nie zerstört, und nichts könnte es die Datenbank vergessen

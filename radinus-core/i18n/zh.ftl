@@ -1598,6 +1598,15 @@ database-delete-question =
     如要确认，请在下方输入 { $word } 并确定。
 database-in-use = 此数据库正在使用：Radinus 无法删除它。请先打开另一个数据库。
 database-deleted = 数据库“{ $label }”已在回收站中。
+
+# **Only in the snap** (29/12/2026, P-95): a database is erased for good there,
+# and the question says so.
+database-delete-question-forever =
+    确定要删除数据库“{ $label }”吗？
+    { "" }
+    其整个文件夹将被永久删除，不经过回收站：包括交易、账户和附件。删除后无法恢复。
+    如要确认，请在下方输入 { $word } 并确定。
+database-deleted-forever = 数据库“{ $label }”已永久删除。
 database-quit-first = 要打开此数据库，请退出 Radinus 再重新启动：启动时可在选择窗口中选择它。
 
 window-main-title = Radinus

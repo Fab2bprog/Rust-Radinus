@@ -1850,6 +1850,15 @@ database-delete-question =
 database-in-use = This database is open: Radinus cannot delete it. Open another one first.
 database-deleted = The database “{ $label }” is in the trash.
 
+# **Only in the snap** (29/12/2026, P-95): a database is erased for good there,
+# and the question says so.
+database-delete-question-forever =
+    Are you sure you want to delete the database “{ $label }”?
+    { "" }
+    Its whole folder will be permanently deleted, without going through the trash: the operations, the accounts and the attachments. Nothing can be recovered.
+    To confirm, write { $word } in the field below and validate.
+database-deleted-forever = The database “{ $label }” has been permanently deleted.
+
 # The selector has two modes (Fabrice, 02/08/2026). Opened while Radinus is
 # running, it can no longer open: a Radinus window is built once and never
 # destroyed, and nothing could make it forget the database it is showing. You

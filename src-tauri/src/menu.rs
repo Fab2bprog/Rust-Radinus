@@ -54,6 +54,9 @@ pub const CALCULATOR_ITEM_ID: &str = "misc-calculator";
 pub const WEBSITE_ITEM_ID: &str = "misc-website";
 /// « Rechercher des mises à jour » (Fabrice, 22/12/2026), juste sous le site.
 pub const UPDATES_ITEM_ID: &str = "misc-updates";
+/// **Grisée dans le snap** (Fabrice, 29/12/2026, P-95) : le Snap Store y met
+/// Radinus à jour tout seul, et un `.deb` téléchargé n'y servirait à rien.
+const UPDATES_ENABLED: bool = !cfg!(feature = "snap");
 /// « Simulation de crédit » (Fabrice, 08/10/2026). D'abord dans Divers, sous
 /// la calculatrice ; **déplacée le lendemain dans un menu à elle, Outils**,
 /// inséré entre Nomenclatures et Paramètres (Fabrice, 09/10/2026). Elle
@@ -1110,7 +1113,7 @@ pub fn build<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<Menu<R>> {
         app,
         UPDATES_ITEM_ID,
         t("menu-misc-updates"),
-        true,
+        UPDATES_ENABLED,
         None::<&str>,
     )?);
     // **Le trait suit ce qu'il sépare.** Il était dans Paramètres, devant les

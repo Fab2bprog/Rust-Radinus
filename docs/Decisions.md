@@ -3841,6 +3841,34 @@ focus back to the page, and the page read its settings again over the choice.
 5. The test plays the focus before and after the choice, on every list. It was
    seen in the real application on Linux, before and after.
 
+## P-95 — One folder, and a snap beside it (29/12/2026)
+
+Asked by Fabrice: the folder must keep building on macOS, Windows and Linux as
+it always did, **and** give the package of the Snap Store, whose particularities
+« n'apparaissent que si on crée le snap ».
+
+1. **Decided when compiling, not when running.** Radinus could recognise the
+   snap from its environment; the code would then sleep in every version, one of
+   whose effects is to erase a database for good. The Cargo feature `snap` is off
+   by default, turned on by `snap/snapcraft.yaml` alone, and refused outside
+   Linux by the compiler. No new dependency.
+2. **What it changes**: « Rechercher des mises à jour » is greyed; a deleted
+   database is erased for good, and the question says so; an attachment is handed
+   to the desktop's trash. Only a folder sitting directly in `databases` can be
+   erased, and a test run by every build proves it.
+3. **`gio trash` with `SNAP` removed and `GIO_USE_PORTALS=1`.** With `SNAP`, it
+   succeeds and files the document in a trash hidden inside the snap: seen here
+   with the real GNOME base.
+4. **The data folder never moves**: `~/snap/radinus/common/radinus`, that of the
+   versions already published.
+5. **Fonts.** The 114 rule files of the GNOME base made each window open in
+   seconds: `radinus-fonts.conf` replaces them all and includes none. The Noto
+   fonts of the PDFs are laid beside it, so that Chinese, Hebrew and Arabic read
+   on a computer without them.
+6. **« Devise système »** answered nothing in a snap: its base knows `fr_FR.UTF-8`
+   but not its currency. GNOME's `fr_FR.utf8` does, and `LC_MONETARY` points
+   there.
+
 ---
 
 ## How to add to this file
